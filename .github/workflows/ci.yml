@@ -93,7 +93,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Check spelling
-        uses: crate-ci/typos@master
+        uses: crate-ci/typos@main
 
       - run: cargo doc --no-deps
 

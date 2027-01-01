@@ -193,7 +193,7 @@ Probably:
 
 1. [x] Define high level diagram structure based on concepts we want to display.
 2. [x] Define intermediate diagram structure based on `dot_ix`'s learnings.
-3. [ ] Compute the rendered content text.
+3. [x] Compute the rendered content text.
 4. [x] Map the IR to [`taffy`][`taffy`]'s nodes with `NodeContext`.
 
     Taffy nodes know their `x/y/w/h/content_w/content_h/border/padding`.
