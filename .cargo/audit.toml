@@ -1,8 +1,5 @@
 [advisories]
 ignore = [
-  # `derivative` is unmaintained.
-  #
-  # Transitive dependency of `log4rs`.
-  # Pending <https://github.com/estk/log4rs/issues/391>.
-  "RUSTSEC-2024-0388",
+  # `dioxus` still uses `chrono`: <https://github.com/DioxusLabs/dioxus/issues/5759>
+  "RUSTSEC-2026-0543",
 ]

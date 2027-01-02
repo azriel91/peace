@@ -70,8 +70,8 @@ yanked = "warn"
 # A list of advisory IDs to ignore. Note that ignored advisories will still
 # output a note when they are encountered.
 ignore = [
-    # `paste` is no longer maintained, Mainly used by `leptos`.
-    "RUSTSEC-2024-0436",
+    # `dioxus` still uses `chrono`: <https://github.com/DioxusLabs/dioxus/issues/5759>
+    "RUSTSEC-2026-0543",
 ]
 
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
