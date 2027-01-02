@@ -41,7 +41,7 @@ pub fn impl_try_from_params_partial_for_params(
             )
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_try_map_from_value(
                 params_name,
@@ -74,7 +74,7 @@ pub fn impl_try_from_params_partial_for_params(
             )
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_try_map_from_value(
                 params_name,

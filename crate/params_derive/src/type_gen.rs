@@ -143,7 +143,7 @@ impl TypeGen {
                 }
             }
             syn::Data::Union(data_union) => {
-                let mut fields = Fields::from(data_union.fields.clone());
+                let mut fields = Fields::Named(data_union.fields.clone());
                 fields_map(&mut fields);
 
                 quote! {

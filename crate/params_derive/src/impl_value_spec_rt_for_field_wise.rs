@@ -42,7 +42,7 @@ pub fn impl_value_spec_rt_for_field_wise(
             )
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_resolve(
                 params_name,
@@ -78,7 +78,7 @@ pub fn impl_value_spec_rt_for_field_wise(
             )
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_resolve(
                 params_name,

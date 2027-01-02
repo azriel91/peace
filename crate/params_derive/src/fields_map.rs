@@ -18,12 +18,12 @@ where
             let fields_named: FieldsNamed = parse_quote!({
                 #(#fields_mapped,)*
             });
-            Fields::from(fields_named)
+            Fields::Named(fields_named)
         }
         Fields::Unnamed(_fields_unnamed) => {
             let fields_mapped = fields_mapped.map(|(_field, expr)| expr);
             let fields_unnamed: FieldsUnnamed = parse_quote!((#(#fields_mapped,)*));
-            Fields::from(fields_unnamed)
+            Fields::Unnamed(fields_unnamed)
         }
         Fields::Unit => fields.clone(),
     }

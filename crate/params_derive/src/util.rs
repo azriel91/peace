@@ -443,13 +443,13 @@ pub fn variant_generics_where_clause(
 fn field_generics_maybe(ty: &Type) -> Vec<GenericParam> {
     match ty {
         Type::Array(type_array) => field_generics_maybe(&type_array.elem),
-        Type::BareFn(bare_fn) => {
-            let output_types = match &bare_fn.output {
+        Type::FnPtr(fn_ptr) => {
+            let output_types = match &fn_ptr.output {
                 ReturnType::Default => Vec::new(),
-                ReturnType::Type(_r_arrow, return_type) => field_generics_maybe(return_type),
+                ReturnType::Type(_r_arrow, return_type) => field_generics_maybe(return_type.as_ref()),
             };
 
-            bare_fn
+            fn_ptr
                 .inputs
                 .iter()
                 .flat_map(|fn_arg| field_generics_maybe(&fn_arg.ty))

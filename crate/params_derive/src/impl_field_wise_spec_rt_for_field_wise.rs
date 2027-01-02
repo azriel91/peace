@@ -41,7 +41,7 @@ pub fn impl_field_wise_spec_rt_for_field_wise(
             )
         }
         Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_resolve(
                 params_field_wise_name,
@@ -78,7 +78,7 @@ pub fn impl_field_wise_spec_rt_for_field_wise(
             )
         }
         Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_resolve(
                 params_field_wise_name,

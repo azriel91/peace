@@ -19,7 +19,7 @@ pub fn is_usable_body(
             variants_is_usable(params_field_wise_name, variants, peace_params_path)
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_is_usable(params_field_wise_name, &fields, peace_params_path)
         }
