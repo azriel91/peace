@@ -98,11 +98,7 @@ impl<T, F, Args> MappingFnImpl<T, F, Args> {
                                 }
                             }
                             ')' => nesting_level -= 1,
-                            ' ' => {
-                                if nesting_level == 1 {
-                                    buffer.push('&');
-                                }
-                            }
+                            ' ' if nesting_level == 1 => buffer.push('&'),
                             _ => (),
                         }
 

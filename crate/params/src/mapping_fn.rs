@@ -22,6 +22,8 @@ pub trait MappingFn: Debug + DataType {
     ///
     /// This function is not intended to be overwritten -- perhaps it should be
     /// placed in a sealed trait.
+    // Returns a trait object, because the concrete type depends on `F`'s arguments.
+    #[allow(clippy::new_ret_no_self)]
     fn new<T, F, Args>(field_name: Option<String>, f: F) -> Box<dyn MappingFn>
     where
         MappingFnImpl<T, F, Args>: From<(Option<String>, F)> + MappingFn,

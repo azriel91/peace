@@ -317,6 +317,7 @@ where
         Ok(state_diff)
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn apply_check(
         &self,
         params_specs: &ParamsSpecs,
@@ -356,6 +357,7 @@ where
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn apply_exec_dry(
         &self,
         params_specs: &ParamsSpecs,
@@ -383,6 +385,7 @@ where
         Ok(state_ensured_dry)
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn apply_exec(
         &self,
         params_specs: &ParamsSpecs,
@@ -433,7 +436,7 @@ where
             tynm::type_name::<I::Params<'_>>(),
         );
         Ok(params_spec
-            .resolve_partial(&mapping_fn_reg, resources, &mut value_resolution_ctx)
+            .resolve_partial(mapping_fn_reg, resources, &mut value_resolution_ctx)
             .map_err(crate::Error::ParamsResolveError)?)
     }
 
@@ -456,7 +459,7 @@ where
             tynm::type_name::<I::Params<'_>>(),
         );
         Ok(params_spec
-            .resolve(&mapping_fn_reg, resources, &mut value_resolution_ctx)
+            .resolve(mapping_fn_reg, resources, &mut value_resolution_ctx)
             .map_err(crate::Error::ParamsResolveError)?)
     }
 }
