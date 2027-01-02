@@ -59,7 +59,7 @@ cfg_if::cfg_if! {
 }
 
 cfg_if::cfg_if! {
-    if #[cfg(feature = "hydrate")] {
+    if #[cfg(all(feature = "hydrate", target_arch = "wasm32"))] {
         use wasm_bindgen::prelude::wasm_bindgen;
         use leptos::prelude::view;
         use peace::webi_components::{App, ChildrenFn};

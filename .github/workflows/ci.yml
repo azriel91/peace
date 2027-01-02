@@ -214,9 +214,9 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: ~/.cargo/bin/wasm-bindgen
-          key: ${{ runner.os }}-wasm-bindgen-0-2-106
+          key: ${{ runner.os }}-wasm-bindgen-0-2-132
 
-      - run: cargo install --locked wasm-bindgen-cli --version="=0.2.106"
+      - run: cargo install --locked wasm-bindgen-cli --version="=0.2.132"
         if: steps.wasm_bindgen_cache_restore.outputs.cache-hit != 'true'
 
       - name: wasm-bindgen cache save
@@ -225,7 +225,7 @@ jobs:
         if: always() && steps.wasm_bindgen_cache_restore.outputs.cache-hit != 'true'
         with:
           path: ~/.cargo/bin/wasm-bindgen
-          key: ${{ runner.os }}-wasm-bindgen-0-2-106
+          key: ${{ runner.os }}-wasm-bindgen-0-2-132
 
       - name: cargo-leptos cache restore
         id: cargo_leptos_cache_restore
