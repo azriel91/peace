@@ -94,15 +94,13 @@ allow = [
     "0BSD",
     "Apache-2.0",
     "BSD-2-Clause",
-    "BSD-3-Clause",     # wasm
+    "BSD-3-Clause",        # wasm
     "BSL-1.0",
-    "CC0-1.0",          # base16
+    "CDLA-Permissive-2.0", # webpki-roots, webpki-root-certs
+    "CC0-1.0",             # base16
     "ISC",
     "MIT",
-    "Unicode-DFS-2016",
     "Unicode-3.0",
-    "NOASSERTION",
-    "OpenSSL",
     "Zlib",
 ]
 # The confidence threshold for detecting a license from license text.
