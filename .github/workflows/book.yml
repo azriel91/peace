@@ -22,7 +22,7 @@ jobs:
         with:
           # specify exact version to work around
           # <https://github.com/jetli/wasm-pack-action/issues/23>
-          version: "v0.13.1"
+          version: "v0.15.2"
 
       - name: Setup Graphviz
         uses: ts-graphviz/setup-graphviz@v2

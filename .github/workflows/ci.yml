@@ -35,7 +35,7 @@ jobs:
           path: ~/.cargo/bin/cargo-about
           key: ${{ runner.os }}-cargo-about
 
-      - run: cargo install --locked cargo-about
+      - run: cargo install --locked cargo-about --features="cli"
         if: steps.cargo_about_cache_restore.outputs.cache-hit != 'true'
 
       - name: cargo-about cache save
@@ -206,7 +206,7 @@ jobs:
         with:
           # specify exact version to work around
           # <https://github.com/jetli/wasm-pack-action/issues/23>
-          version: "v0.13.1"
+          version: "v0.15.2"
 
       - name: dioxus-cli cache restore
         id: dioxus_cli_cache_restore
