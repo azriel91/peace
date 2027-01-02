@@ -1,0 +1,41 @@
+things:
+  a: {}
+  b: {}
+  c: {}
+thing_names:
+  a: "a: ⚙️ app compile"
+  b: "b: 🖥️ server launch"
+  c: "c: 📤 file upload"
+thing_descs:
+  a: |-
+    **Params**
+
+    **repo_path:**\
+    /path/to/project
+  b: |-
+    **Params**
+
+    **image_id:**\
+    abcd1234
+
+    **instance_size:**\
+    large
+  c: |-
+    **Params**
+
+    **src:**\
+    /path/to/app
+
+    **dest:**\
+    user@ip:/path/to/dest
+thing_dependencies:
+  edge_a__b:
+    kind: "sequence"
+    things: [a, b]
+  edge_b__c:
+    kind: "sequence"
+    things: [b, c]
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"
+  dependency_edge_curvature: "curved"

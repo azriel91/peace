@@ -1,0 +1,123 @@
+things:
+  known:
+    known_web_app_url: {}
+    known_web_app_path: {}
+    known_bucket_name: {}
+    known_object_key: {}
+  a:
+    a_params_src: {}
+    a_params_dest: {}
+    a_state: {}
+  b:
+    b_params_name: {}
+    b_state: {}
+  c:
+    c_params_file_path: {}
+    c_params_bucket_name: {}
+    c_params_object_key: {}
+    c_state: {}
+thing_names:
+  known: |-
+    Pre-execution
+    known values
+  known_web_app_url: "web_app_url"
+  known_web_app_path: "web_app_path"
+  known_bucket_name: "bucket_name"
+  known_object_key: "object_key"
+  a: "a: 📥 file download"
+  b: "b: 🪣 s3 bucket"
+  c: "c: 📤 s3 object"
+  a_params_src: "src"
+  a_params_dest: "dest"
+  a_state: ".."
+  b_params_name: "name"
+  b_state: "S3BucketState"
+  c_params_file_path: "file_path"
+  c_params_bucket_name: "bucket_name"
+  c_params_object_key: "object_key"
+  c_state: ".."
+thing_descs:
+  b_state: "name"
+thing_dependencies:
+  edge_a__b:
+    kind: "sequence"
+    things: [a, b]
+  edge_b__c:
+    kind: "sequence"
+    things: [b, c]
+  edge_known_web_app_url__a_params_src:
+    kind: "sequence"
+    things: [known_web_app_url, a_params_src]
+  edge_known_web_app_path__a_params_dest:
+    kind: "sequence"
+    things: [known_web_app_path, a_params_dest]
+  edge_known_bucket_name__b_params_name:
+    kind: "sequence"
+    things: [known_bucket_name, b_params_name]
+  edge_b_state__c_params_bucket_name:
+    kind: "sequence"
+    things: [b_state, c_params_bucket_name]
+  edge_known_web_app_path__c_params_file_path:
+    kind: "sequence"
+    things: [known_web_app_path, c_params_file_path]
+  edge_known_object_key__c_params_object_key:
+    kind: "sequence"
+    things: [known_object_key, c_params_object_key]
+thing_layouts:
+  known: "column"
+  a: "column"
+  b: "column"
+  c: "column"
+entity_types:
+  a_params_src: [type_param]
+  a_params_dest: [type_param]
+  a_state: [type_state]
+  b_params_name: [type_param]
+  b_state: [type_state]
+  c_params_file_path: [type_param]
+  c_params_bucket_name: [type_param]
+  c_params_object_key: [type_param]
+  c_state: [type_state]
+  edge_known_web_app_url__a_params_src__0: [type_edge_input]
+  edge_known_web_app_path__a_params_dest__0: [type_edge_input]
+  edge_known_bucket_name__b_params_name__0: [type_edge_input_orange]
+  edge_b_state__c_params_bucket_name__0: [type_edge_input_teal]
+  edge_known_web_app_path__c_params_file_path__0: [type_edge_input_green]
+  edge_known_object_key__c_params_object_key__0: [type_edge_input_green]
+theme_types_styles:
+  type_param:
+    node_defaults:
+      shape_color: "fuchsia"
+  type_state:
+    node_defaults:
+      shape_color: "yellow"
+  type_edge_input:
+    edge_defaults:
+      shape_color: "indigo"
+      stroke_style: "dashed"
+  type_edge_input_orange:
+    edge_defaults:
+      shape_color: "orange"
+      stroke_style: "dashed"
+  type_edge_input_teal:
+    edge_defaults:
+      shape_color: "teal"
+      stroke_style: "dashed"
+  type_edge_input_green:
+    edge_defaults:
+      shape_color: "green"
+      stroke_style: "dashed"
+theme_default:
+  base_styles:
+    node_defaults:
+      style_aliases_applied: [shade_light, padding_tight, focus_outline]
+      shape_color: "slate"
+      stroke_style: "solid"
+      stroke_width: "2"
+      text_color: "neutral"
+      visibility: "visible"
+      gap: "2.0"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"
+  dependency_edge_curvature: "curved"

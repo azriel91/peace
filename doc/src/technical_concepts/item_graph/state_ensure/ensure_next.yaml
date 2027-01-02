@@ -1,0 +1,48 @@
+things:
+  fn1: {}
+  fn2: {}
+  fn3: {}
+  fn4: {}
+thing_names:
+  fn1: "fn1"
+  fn2: "fn2"
+  fn3: "fn3"
+  fn4: "fn4"
+thing_dependencies:
+  edge_fn1__fn3:
+    kind: "sequence"
+    things: [fn1, fn3]
+  edge_fn2__fn3:
+    kind: "sequence"
+    things: [fn2, fn3]
+  edge_fn2__fn4:
+    kind: "sequence"
+    things: [fn2, fn4]
+  edge_fn3__fn4:
+    kind: "sequence"
+    things: [fn3, fn4]
+entity_types:
+  fn1: [type_node, type_green]
+  fn2: [type_node, type_green]
+  fn3: [type_node, type_blue]
+  fn4: [type_node, type_blue]
+  edge_fn3__fn4__0: [type_edge_data]
+theme_types_styles:
+  type_node:
+    node_defaults:
+      padding: "8"
+      margin_x: "8"
+      margin_y: "2"
+  type_blue:
+    node_defaults:
+      shape_color: "blue"
+  type_green:
+    node_defaults:
+      shape_color: "green"
+  type_edge_data:
+    edge_defaults:
+      stroke_style: "dashed"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "top_to_bottom"
+  dependency_edge_curvature: "curved"

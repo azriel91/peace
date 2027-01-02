@@ -1,0 +1,66 @@
+things:
+  start: {}
+  b1: {}
+  b2: {}
+  b3: {}
+  end: {}
+thing_names:
+  start: ""
+  b1: "b1"
+  b2: "b2"
+  b3: "b3"
+  end: ""
+thing_dependencies:
+  edge_start__b1:
+    kind: "sequence"
+    things: [start, b1]
+  edge_b1__end:
+    kind: "sequence"
+    things: [b1, end]
+  edge_start__b2:
+    kind: "sequence"
+    things: [start, b2]
+  edge_b2__end:
+    kind: "sequence"
+    things: [b2, end]
+  edge_start__b3:
+    kind: "sequence"
+    things: [start, b3]
+  edge_b3__end:
+    kind: "sequence"
+    things: [b3, end]
+entity_types:
+  start: [type_point]
+  b1: [type_node, type_green]
+  b2: [type_node, type_red]
+  b3: [type_node, type_green]
+  end: [type_point]
+theme_types_styles:
+  type_node:
+    node_defaults:
+      padding: "8"
+      margin_x: "8"
+      margin_y: "2"
+  type_point:
+    node_defaults:
+      style_aliases_applied: [circle_xs]
+  type_green:
+    node_defaults:
+      shape_color: "green"
+  type_red:
+    node_defaults:
+      shape_color: "red"
+theme_default:
+  base_styles:
+    node_defaults:
+      style_aliases_applied: [shade_light, padding_tight, focus_outline]
+      shape_color: "slate"
+      stroke_style: "solid"
+      stroke_width: "2"
+      text_color: "neutral"
+      visibility: "visible"
+      gap: "2.0"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"
+  dependency_edge_curvature: "curved"

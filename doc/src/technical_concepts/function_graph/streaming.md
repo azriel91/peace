@@ -12,195 +12,19 @@ To know when a function is available to be streamed, [`fn_graph`][`fn_graph`] us
 
 1. In the example scenario, each function has a number of predecessors:
 
-    ```dot process
-    digraph {
-        graph [
-            penwidth  = 0
-            nodesep   = 0.25
-            ranksep   = 0.3
-            bgcolor   = "transparent"
-            fontcolor = "#555555"
-            splines   = line
-            rankdir   = LR
-        ]
-        node [
-            fontcolor = "#111111"
-            fontname  = "monospace"
-            fontsize  = 10
-            shape     = "circle"
-            style     = "filled"
-            width     = 0.4
-            height    = 0.4
-            margin    = 0.04
-            color     = "#aaaabb"
-            fillcolor = "#eeeef5"
-        ]
-        edge [
-            arrowsize = 0.7
-            color     = "#555555"
-            fontcolor = "#555555"
-        ]
-
-        fn1 [label = <<b>fn1:</b>0>, color = "#88bbff", fillcolor = "#bbddff"]
-        fn3 [label = <<b>fn3:</b>2>]
-        fn2 [label = <<b>fn2:</b>1>]
-        fn5 [label = <<b>fn5:</b>2>]
-        fn4 [label = <<b>fn4:</b>2>]
-
-        fn1 -> fn2 [weight = 2]
-        fn1 -> fn3 [weight = 2, minlen = 2]
-        fn2 -> fn4 [weight = 5, minlen = 2]
-        fn3 -> fn4
-        fn2 -> fn5
-        fn3 -> fn5 [weight = 2]
-
-        fn2 -> fn3 [style = "dashed", color = "#555555"]
-    }
-    ```
+    <object class="diagram" data="streaming/predecessor_counts.svg" type="image/svg+xml"></object>
 
 2. When a function completes, subtract 1 from each of its successors' predecessor counts:
 
-    ```dot process
-    digraph {
-        graph [
-            penwidth  = 0
-            nodesep   = 0.25
-            ranksep   = 0.3
-            bgcolor   = "transparent"
-            fontcolor = "#555555"
-            splines   = line
-            rankdir   = LR
-        ]
-        node [
-            fontcolor = "#111111"
-            fontname  = "monospace"
-            fontsize  = 10
-            shape     = "circle"
-            style     = "filled"
-            width     = 0.4
-            height    = 0.4
-            margin    = 0.04
-            color     = "#aaaabb"
-            fillcolor = "#eeeef5"
-        ]
-        edge [
-            arrowsize = 0.7
-            color     = "#555555"
-            fontcolor = "#555555"
-        ]
-
-        fn1 [label = <<b>fn1:</b>0>, color = "#88ffbb", fillcolor = "#bbffdd"]
-        fn3 [label = <<b>fn3:</b>1>]
-        fn2 [label = <<b>fn2:</b>0>, color = "#88bbff", fillcolor = "#bbddff"]
-        fn5 [label = <<b>fn5:</b>2>]
-        fn4 [label = <<b>fn4:</b>2>]
-
-        fn1 -> fn2 [weight = 2, color = "#33aa55", fillcolor = "#55aa88"]
-        fn1 -> fn3 [weight = 2, minlen = 2, color = "#33aa55", fillcolor = "#55aa88"]
-        fn2 -> fn4 [weight = 5, minlen = 2]
-        fn3 -> fn4
-        fn2 -> fn5
-        fn3 -> fn5 [weight = 2]
-
-        fn2 -> fn3 [style = "dashed", color = "#555555"]
-    }
-    ```
+    <object class="diagram" data="streaming/streaming_fn1_done.svg" type="image/svg+xml"></object>
 
 3. This applies to both logical and data dependencies:
 
-    ```dot process
-    digraph {
-        graph [
-            penwidth  = 0
-            nodesep   = 0.25
-            ranksep   = 0.3
-            bgcolor   = "transparent"
-            fontcolor = "#555555"
-            splines   = line
-            rankdir   = LR
-        ]
-        node [
-            fontcolor = "#111111"
-            fontname  = "monospace"
-            fontsize  = 10
-            shape     = "circle"
-            style     = "filled"
-            width     = 0.4
-            height    = 0.4
-            margin    = 0.04
-            color     = "#aaaabb"
-            fillcolor = "#eeeef5"
-        ]
-        edge [
-            arrowsize = 0.7
-            color     = "#555555"
-            fontcolor = "#555555"
-        ]
-
-        fn1 [label = <<b>fn1:</b>0>, color = "#88ffbb", fillcolor = "#bbffdd"]
-        fn3 [label = <<b>fn3:</b>0>, color = "#88bbff", fillcolor = "#bbddff"]
-        fn2 [label = <<b>fn2:</b>0>, color = "#88ffbb", fillcolor = "#bbffdd"]
-        fn5 [label = <<b>fn5:</b>1>]
-        fn4 [label = <<b>fn4:</b>1>]
-
-        fn1 -> fn2 [weight = 2]
-        fn1 -> fn3 [weight = 2, minlen = 2]
-        fn2 -> fn4 [weight = 5, minlen = 2, color = "#33aa55", fillcolor = "#55aa88"]
-        fn3 -> fn4
-        fn2 -> fn5 [color = "#33aa55", fillcolor = "#55aa88"]
-        fn3 -> fn5 [weight = 2]
-
-        fn2 -> fn3 [style = "dashed", color = "#33aa55", fillcolor = "#55aa88"]
-    }
-    ```
+    <object class="diagram" data="streaming/streaming_fn2_done.svg" type="image/svg+xml"></object>
 
 4. Performance is gained when multiple functions can be executed concurrently:
 
-    ```dot process
-    digraph {
-        graph [
-            penwidth  = 0
-            nodesep   = 0.25
-            ranksep   = 0.3
-            bgcolor   = "transparent"
-            fontcolor = "#555555"
-            splines   = line
-            rankdir   = LR
-        ]
-        node [
-            fontcolor = "#111111"
-            fontname  = "monospace"
-            fontsize  = 10
-            shape     = "circle"
-            style     = "filled"
-            width     = 0.4
-            height    = 0.4
-            margin    = 0.04
-            color     = "#aaaabb"
-            fillcolor = "#eeeef5"
-        ]
-        edge [
-            arrowsize = 0.7
-            color     = "#555555"
-            fontcolor = "#555555"
-        ]
-
-        fn1 [label = <<b>fn1:</b>0>, color = "#88ffbb", fillcolor = "#bbffdd"]
-        fn3 [label = <<b>fn3:</b>0>, color = "#88ffbb", fillcolor = "#bbffdd"]
-        fn2 [label = <<b>fn2:</b>0>, color = "#88ffbb", fillcolor = "#bbffdd"]
-        fn5 [label = <<b>fn5:</b>0>, color = "#88bbff", fillcolor = "#bbddff"]
-        fn4 [label = <<b>fn4:</b>0>, color = "#88bbff", fillcolor = "#bbddff"]
-
-        fn1 -> fn2 [weight = 2]
-        fn1 -> fn3 [weight = 2, minlen = 2]
-        fn2 -> fn4 [weight = 5, minlen = 2]
-        fn3 -> fn4 [color = "#33aa55", fillcolor = "#55aa88"]
-        fn2 -> fn5
-        fn3 -> fn5 [weight = 2, color = "#33aa55", fillcolor = "#55aa88"]
-
-        fn2 -> fn3 [style = "dashed"]
-    }
-    ```
+    <object class="diagram" data="streaming/streaming_fn3_done.svg" type="image/svg+xml"></object>
 
 This can be seen by timing the executions:
 

@@ -1,0 +1,65 @@
+things:
+  fn1: {}
+  fn2: {}
+  fn3: {}
+  fn4: {}
+  fn5: {}
+thing_names:
+  fn1: "fn1: 0"
+  fn2: "fn2: 0"
+  fn3: "fn3: 1"
+  fn4: "fn4: 2"
+  fn5: "fn5: 2"
+thing_dependencies:
+  edge_fn1__fn2:
+    kind: "sequence"
+    things: [fn1, fn2]
+  edge_fn1__fn3:
+    kind: "sequence"
+    things: [fn1, fn3]
+  edge_fn2__fn4:
+    kind: "sequence"
+    things: [fn2, fn4]
+  edge_fn3__fn4:
+    kind: "sequence"
+    things: [fn3, fn4]
+  edge_fn2__fn5:
+    kind: "sequence"
+    things: [fn2, fn5]
+  edge_fn3__fn5:
+    kind: "sequence"
+    things: [fn3, fn5]
+  edge_fn2__fn3:
+    kind: "sequence"
+    things: [fn2, fn3]
+entity_types:
+  fn1: [type_node, type_green]
+  fn2: [type_node, type_blue]
+  fn3: [type_node]
+  fn4: [type_node]
+  fn5: [type_node]
+  edge_fn1__fn2__0: [type_edge_green]
+  edge_fn1__fn3__0: [type_edge_green]
+  edge_fn2__fn3__0: [type_edge_data]
+theme_types_styles:
+  type_node:
+    node_defaults:
+      padding: "8"
+      margin_x: "8"
+      margin_y: "2"
+  type_blue:
+    node_defaults:
+      shape_color: "blue"
+  type_green:
+    node_defaults:
+      shape_color: "green"
+  type_edge_data:
+    edge_defaults:
+      stroke_style: "dashed"
+  type_edge_green:
+    edge_defaults:
+      shape_color: "green"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"
+  dependency_edge_curvature: "curved"

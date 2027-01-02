@@ -1,0 +1,29 @@
+things:
+  a: {}
+  b: {}
+  c: {}
+thing_names:
+  a: "a: 📥 file download"
+  b: "b: 🪣 s3 bucket"
+  c: "c: 📤 s3 object"
+thing_dependencies:
+  edge_a__b:
+    kind: "sequence"
+    things: [a, b]
+  edge_b__c:
+    kind: "sequence"
+    things: [b, c]
+entity_types:
+  a: [type_node]
+  b: [type_node]
+  c: [type_node]
+theme_types_styles:
+  type_node:
+    node_defaults:
+      padding: "8"
+      margin_x: "8"
+      margin_y: "2"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"
+  dependency_edge_curvature: "curved"
