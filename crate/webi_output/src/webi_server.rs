@@ -432,11 +432,15 @@ impl WebiServer {
             .map_err(|error| WebiError::ServerServe { socket_addr, error })
     }
 
-    /// Returns an error if the web application's assets do not exist.
+    /// Returns an error if the web application has not been built.
     ///
-    /// `dioxus` panics when the directory does not exist. The directory is
-    /// `DIOXUS_PUBLIC_PATH` if set, and otherwise the `public` directory next
-    /// to the executable, where `dx build` writes the assets.
+    /// `dioxus` panics when the assets directory does not exist, and serves a
+    /// page that does not run any code when the directory does not contain
+    /// `index.html`. `dx build --server` creates a directory without
+    /// `index.html`.
+    ///
+    /// The directory is `DIOXUS_PUBLIC_PATH` if set, and otherwise the `public`
+    /// directory next to the executable.
     fn public_dir_check() -> Result<(), WebiError> {
         let public_dir = std::env::var_os("DIOXUS_PUBLIC_PATH")
             .map(PathBuf::from)
@@ -448,7 +452,7 @@ impl WebiServer {
             })
             .unwrap_or_default();
 
-        if public_dir.is_dir() {
+        if public_dir.join("index.html").is_file() {
             Ok(())
         } else {
             Err(WebiError::PublicDirNotFound { public_dir })

@@ -76,9 +76,14 @@ cli = [
 ]
 # Builds the server side of the web interface.
 server = [
+    "error_reporting",
     "flow_logic",
+    "item_interactions",
+    "item_state_example",
+    "output_progress",
     "dep:tokio",
     "dioxus/server",
+    "peace/cli",
     "peace/webi",
     "peace/server",
 ]

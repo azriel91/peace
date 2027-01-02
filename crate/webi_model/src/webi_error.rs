@@ -36,17 +36,20 @@ pub enum WebiError {
         error: std::io::Error,
     },
 
-    /// The directory containing the web application's assets does not exist.
-    #[error("Web application assets not found in directory: `{public_dir}`")]
+    /// The web application has not been built for the browser.
+    #[error("Web application `index.html` not found in directory: `{public_dir}`")]
     #[cfg_attr(
         feature = "error_reporting",
         diagnostic(
             code(peace_webi_model::webi_public_dir_not_found),
-            help("Build the application with `dx build`, and run the built server binary.")
+            help(
+                "Build both the browser and server sides with `dx build --web`, and run the built \
+                server binary."
+            )
         )
     )]
     PublicDirNotFound {
-        /// The directory that was expected to contain the assets.
+        /// The directory that was expected to contain `index.html`.
         public_dir: PathBuf,
     },
 

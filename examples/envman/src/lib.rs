@@ -59,7 +59,7 @@ cfg_if::cfg_if! {
 }
 
 cfg_if::cfg_if! {
-    if #[cfg(any(feature = "web_server", feature = "web"))] {
+    if #[cfg(any(feature = "server", feature = "web"))] {
         pub mod app;
         pub mod cmd_exec_request;
         pub mod components;
@@ -67,3 +67,6 @@ cfg_if::cfg_if! {
         pub mod views;
     }
 }
+
+#[cfg(feature = "server")]
+pub mod web_server;

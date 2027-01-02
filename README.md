@@ -137,13 +137,22 @@ simple-http-server --nocache --port 8000 -i
     cargo install --locked dioxus-cli --version "=0.8.0-alpha.4"
     ```
 
-2. Build the `envman` example:
+2. Build the `envman` example, either as a CLI tool that can also serve the
+   web interface:
 
     ```bash
-    dx build --package envman \
-        @client --web --no-default-features --features web \
-        @server --server --no-default-features --features cli
+    dx build --package envman '@client' --web --no-default-features --features web '@server' --server --no-default-features --features cli
     ```
+
+    or as a web server without the CLI commands:
+
+    ```bash
+    dx build --package envman --web
+    ```
+
+    Keep the quotes around `'@client'` and `'@server'`, because PowerShell
+    removes the arguments without them. `dx build --server` does not build the
+    browser side of the web interface, so the web page does not load.
 
 3. Copy artifacts to a temporary directory:
 
@@ -151,17 +160,31 @@ simple-http-server --nocache --port 8000 -i
     to it.
 
     ```bash
+    # Linux / OS X
     demo_dir=/tmp/demo/envman
-    test -d "${demo_dir}" || mkdir -p "${demo_dir}"
+    mkdir -p "${demo_dir}"
     cp -R ./target/dx/envman/debug/web/. "${demo_dir}"
     mv "${demo_dir}/server" "${demo_dir}/envman"
+    ```
+
+    ```powershell
+    # Windows
+    $demo_dir = "$env:TEMP\demo\envman"
+    New-Item -ItemType Directory -Force $demo_dir
+    Copy-Item -Recurse -Force .\target\dx\envman\debug\web\* $demo_dir
+    Move-Item -Force "$demo_dir\server.exe" "$demo_dir\envman.exe"
     ```
 
 4. Switch to the demo directory:
 
     ```bash
-    demo_dir=/tmp/demo/envman
-    cd "${demo_dir}"
+    # Linux / OS X
+    cd /tmp/demo/envman
+    ```
+
+    ```powershell
+    # Windows
+    cd "$env:TEMP\demo\envman"
     ```
 
 5. Make sure you have AWS credentials set up in `~/.aws/credentials`.
@@ -172,10 +195,7 @@ simple-http-server --nocache --port 8000 -i
 
         ```bash
         # initialize a project to download from `azriel91/web_app`
-        ./envman init \
-          --type development \
-          --flow deploy \
-          demo_1 azriel91/web_app 0.1.1
+        ./envman init --type development --flow deploy demo_1 azriel91/web_app 0.1.1
         ```
 
     2. Status / Goal / Diff:
@@ -200,11 +220,24 @@ simple-http-server --nocache --port 8000 -i
 
     4. You can also interrupt the deploy/clean process.
 
-7. Run the web interface:
+7. Run the web interface, from a directory where a project has been
+   initialized.
+
+    With the CLI build, which listens on <http://127.0.0.1:7890>:
 
     ```bash
     ./envman web
     ```
+
+    With the web server build, which listens on <http://127.0.0.1:8080>, or on
+    the address in the `IP` and `PORT` environment variables:
+
+    ```bash
+    ./envman
+    ```
+
+    The web server build does not have the `init` command, so initialize the
+    project with the CLI build first.
 
 
 </details>

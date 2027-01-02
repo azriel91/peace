@@ -108,16 +108,20 @@ Build and serve the `envman` example.
 
 ```bash
 # Build `envman` as a CLI tool, with its web application.
-dx build --package envman \
-    @client --web --no-default-features --features web \
-    @server --server --no-default-features --features cli \
+dx build --package envman '@client' --web --no-default-features --features web '@server' --server --no-default-features --features cli \
   && mkdir -p /tmp/demo \
   && cp -R target/dx/envman/debug/web/. /tmp/demo
 
 # In a separate terminal
 cd /tmp/demo
+./server init --type development --flow deploy demo_1 azriel91/web_app 0.1.1
 ./server web
 ```
+
+To build `envman` as a web server without the CLI commands, run
+`dx build --package envman --web`.
+
+See [`README.md`](README.md#examples) for the Windows commands.
 
 `dx build` also generates `examples/envman/assets/tailwind.css`, which is
 committed so that `cargo build` works without `dx`.

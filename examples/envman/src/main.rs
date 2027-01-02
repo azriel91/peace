@@ -31,6 +31,23 @@ cfg_if::cfg_if! {
                 other => peace::miette::Report::from(other),
             })
         }
+    } else if #[cfg(feature = "server")] {
+        // web server, without the CLI commands
+        use envman::{model::EnvManError, web_server::EnvmanWebServer};
+
+        fn main() -> peace::miette::Result<(), peace::miette::Report> {
+            let runtime = tokio::runtime::Builder::new_multi_thread()
+                .thread_name("main")
+                .thread_stack_size(3 * 1024 * 1024)
+                .enable_io()
+                .enable_time()
+                .build()
+                .map_err(EnvManError::TokioRuntimeInit)?;
+
+            runtime
+                .block_on(EnvmanWebServer::start(None))
+                .map_err(peace::miette::Report::from)
+        }
     } else if #[cfg(feature = "web")] {
         // web client, which runs in the browser
         fn main() {
@@ -41,6 +58,7 @@ cfg_if::cfg_if! {
             r#"Please enable one of the following features:
 
 * "cli"
+* "server"
 * "web"
 "#);
     }
