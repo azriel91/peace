@@ -166,7 +166,7 @@ peace_item_tar_x = { path = "items/tar_x", version = "0.0.15" }
 # developers to see the dependencies to create an automation tool.
 async-trait = "0.1.96"
 axum = "0.8.9"
-base64 = "0.22.1"
+base64 = "0.23.1"
 bytes = "1.12.2"
 cfg-if = "1.0.5"
 chrono = { version = "0.4.46", default-features = false, features = [
