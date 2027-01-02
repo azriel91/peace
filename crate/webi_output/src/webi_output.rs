@@ -25,7 +25,7 @@ cfg_if::cfg_if! {
 /// An `OutputWrite` implementation that writes to web elements.
 #[derive(Clone, Debug)]
 pub struct WebiOutput {
-    /// Channel to notify the `CmdExecution` task / `leptos` to update the UI.
+    /// Channel to notify the `CmdExecution` task / `dioxus` to update the UI.
     ///
     /// This can be:
     ///

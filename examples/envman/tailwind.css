@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@source "./src";
+@source "../../crate/webi_components/src";
+
+/* Classes whose names are built from a tab's ID. */
+@source inline("peer/tab_environment_{example,current}");
+@source inline("peer-checked/tab_environment_{example,current}:border-t-4");
+@source inline("peer-checked/tab_environment_{example,current}:border-t-blue-500");

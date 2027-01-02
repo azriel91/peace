@@ -38,8 +38,4 @@ output_progress = [
     "peace_webi_model/output_progress",
     "peace_webi_output?/output_progress",
 ]
-ssr = [
-    "dep:peace_webi_output",
-    "peace_webi_output/ssr",
-    "peace_webi_components/ssr",
-]
+server = ["dep:peace_webi_output", "peace_webi_components/server"]

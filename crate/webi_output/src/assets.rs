@@ -1,5 +1,5 @@
 //! Assets to include with the shipped binary, but we can't get it bundled
-//! automatically with either `trunk` or `cargo-leptos`. So we include the
+//! automatically with `dx`. So we include the
 //! bytes.
 
 /// Styles shipped with `peace_webi_output`.

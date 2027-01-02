@@ -11,9 +11,9 @@ use tokio::sync::mpsc;
 use peace_webi_model::{FlowOutcomeDiagrams, FlowProgressDiagrams};
 
 /// The shared memory to write to to communicate between the `CmdExecution`s and
-/// `leptos`.
+/// ``dioxus``.
 #[derive(Clone, Debug, Default)]
-pub struct CmdExecToLeptosCtx {
+pub struct CmdExecToWebiCtx {
     /// The example progress `InputDiagram` for all `CmdExecution`s.
     ///
     /// Shared memory for `Map<CmdExecutionId, FlowDiagram>`.
@@ -41,8 +41,8 @@ pub struct CmdExecToLeptosCtx {
     pub cmd_execution_id: Arc<Mutex<Option<CmdExecutionId>>>,
 }
 
-impl CmdExecToLeptosCtx {
-    /// Returns a new `CmdExecToLeptosCtx`.
+impl CmdExecToWebiCtx {
+    /// Returns a new `CmdExecToWebiCtx`.
     pub fn new(
         flow_progress_example_diagrams: FlowProgressDiagrams<FlowId>,
         flow_progress_actual_diagrams: FlowProgressDiagrams<CmdExecutionId>,

@@ -9,7 +9,6 @@ use peace::{
         resources::ts::{Empty, SetUp},
         Resources,
     },
-    rt_model::ItemRt,
     webi::output::OutcomeDiagramCalculator,
     webi_model::OutcomeDiagramVariant,
 };

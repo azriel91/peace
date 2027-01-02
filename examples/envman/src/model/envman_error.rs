@@ -156,7 +156,7 @@ pub enum EnvManError {
 
     // === Web Server errors === //
     /// Web interface server produced an error.
-    #[cfg(feature = "ssr")]
+    #[cfg(feature = "server")]
     #[error("Web interface server produced an error.")]
     #[cfg_attr(feature = "error_reporting", diagnostic(code(envman::webi)))]
     Webi {
@@ -168,7 +168,7 @@ pub enum EnvManError {
     },
 
     /// Web server ended due to an error.
-    #[cfg(feature = "ssr")]
+    #[cfg(feature = "server")]
     #[error("Web server ended due to an error.")]
     #[cfg_attr(
         feature = "error_reporting",
@@ -181,7 +181,7 @@ pub enum EnvManError {
     },
 
     /// Failed to join thread that rendered web server home page.
-    #[cfg(feature = "ssr")]
+    #[cfg(feature = "server")]
     #[error("Failed to join thread that rendered web server home page.")]
     #[cfg_attr(
         feature = "error_reporting",

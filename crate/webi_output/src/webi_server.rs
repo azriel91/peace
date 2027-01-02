@@ -1,18 +1,24 @@
-use std::{net::SocketAddr, path::Path};
+use std::{
+    net::SocketAddr,
+    path::{Path, PathBuf},
+};
 
-use axum::Router;
+use dioxus::{
+    prelude::Element,
+    server::{
+        axum::{self, Extension, Router},
+        DioxusRouterExt, ServeConfig,
+    },
+};
 use futures::stream::{self, StreamExt, TryStreamExt};
-use leptos::view;
-use leptos_axum::LeptosRoutes;
 use peace_cmd_model::CmdExecutionId;
 use peace_flow_model::FlowId;
-use peace_webi_components::{App, ChildrenFn, Shell};
 use peace_webi_model::{WebUiUpdate, WebiError};
 use tokio::{io::AsyncWriteExt, sync::mpsc};
 use tower_http::services::ServeDir;
 
 use crate::{
-    flow_diagrams_updater::FlowDiagramsUpdater, CmdExecSpawnCtx, CmdExecToLeptosCtx, FlowWebiFns,
+    flow_diagrams_updater::FlowDiagramsUpdater, CmdExecSpawnCtx, CmdExecToWebiCtx, FlowWebiFns,
     WebiOutput,
 };
 
@@ -35,9 +41,9 @@ const CMD_EXEC_REQUEST_CHANNEL_LIMIT: usize = 1024;
 
 /// Web server that runs the following work:
 ///
-/// * UI rendering with `leptos`.
-/// * `CmdExecution` through receiving requests from leptos.
-/// * Updating `leptos` context data for components to render.
+/// * UI rendering with `dioxus`.
+/// * `CmdExecution` through receiving requests from server functions.
+/// * Updating the state that server functions return to the web page.
 #[derive(Debug)]
 pub struct WebiServer;
 
@@ -46,33 +52,37 @@ impl WebiServer {
     ///
     /// ## Parameters
     ///
-    /// * `socker_addr`: IP address and port to listen on.
+    /// * `socket_addr`: IP address and port to listen on, e.g. `127.0.0.1:7890`.
+    /// * `app`: Top level component of the web application.
+    /// * `flow_webi_fns`: Functions to calculate diagrams and execute commands.
+    ///
+    /// Server functions in `app` may extract a
+    /// `dioxus::server::axum::Extension<mpsc::Sender<CmdExecReqT>>` to request
+    /// command executions.
     pub async fn start<E, CmdExecReqT>(
-        app_name: String,
         socket_addr: Option<SocketAddr>,
-        app_home: ChildrenFn,
+        app: fn() -> Element,
         flow_webi_fns: FlowWebiFns<E, CmdExecReqT>,
     ) -> Result<(), WebiError>
     where
         E: 'static,
         CmdExecReqT: Send + 'static,
     {
-        let cmd_exec_to_leptos_ctx = CmdExecToLeptosCtx::default();
+        let cmd_exec_to_webi_ctx = CmdExecToWebiCtx::default();
         let (cmd_exec_request_tx, cmd_exec_request_rx) =
             mpsc::channel::<CmdExecReqT>(CMD_EXEC_REQUEST_CHANNEL_LIMIT);
 
         let flow_id = flow_webi_fns.flow.flow_id().clone();
-        let webi_server_task = Self::leptos_server_start(
-            app_name,
+        let webi_server_task = Self::dioxus_server_start(
             socket_addr,
-            app_home,
+            app,
             cmd_exec_request_tx,
-            cmd_exec_to_leptos_ctx.clone(),
+            cmd_exec_to_webi_ctx.clone(),
             flow_id,
         );
         let cmd_execution_listener_task = Self::cmd_execution_listener(
             cmd_exec_request_rx,
-            cmd_exec_to_leptos_ctx,
+            cmd_exec_to_webi_ctx,
             flow_webi_fns,
         );
 
@@ -81,7 +91,7 @@ impl WebiServer {
 
     async fn cmd_execution_listener<E, CmdExecReqT>(
         mut cmd_exec_request_rx: mpsc::Receiver<CmdExecReqT>,
-        cmd_exec_to_leptos_ctx: CmdExecToLeptosCtx,
+        cmd_exec_to_webi_ctx: CmdExecToWebiCtx,
         flow_webi_fns: FlowWebiFns<E, CmdExecReqT>,
     ) -> Result<(), WebiError>
     where
@@ -103,14 +113,14 @@ impl WebiServer {
         #[cfg(feature = "output_progress")]
         let item_count = flow.graph().node_count();
 
-        let CmdExecToLeptosCtx {
+        let CmdExecToWebiCtx {
             flow_progress_example_diagrams,
             flow_progress_actual_diagrams,
             flow_outcome_example_diagrams,
             flow_outcome_actual_diagrams,
             mut cmd_exec_interrupt_txs,
             cmd_execution_id: cmd_execution_id_arc,
-        } = cmd_exec_to_leptos_ctx;
+        } = cmd_exec_to_webi_ctx;
 
         // TODO: remove this mock?
         // Should we have one WebiOutput for the whole server? doesn't seem right.
@@ -365,36 +375,91 @@ impl WebiServer {
         Ok(())
     }
 
-    /// Analogous to the `main()` function in an SSR app built using
-    /// `cargo-leptos`.
+    /// Serves the web application, and the server functions that it calls.
     ///
     /// # Parameters
     ///
     /// * `socket_addr`: IP address and port to listen on.
-    async fn leptos_server_start<CmdExecReqT>(
-        app_name: String,
+    /// * `app`: Top level component of the web application.
+    async fn dioxus_server_start<CmdExecReqT>(
         socket_addr: Option<SocketAddr>,
-        app_home: ChildrenFn,
+        app: fn() -> Element,
         cmd_exec_request_tx: mpsc::Sender<CmdExecReqT>,
-        cmd_exec_to_leptos_ctx: CmdExecToLeptosCtx,
+        cmd_exec_to_webi_ctx: CmdExecToWebiCtx,
         flow_id: FlowId,
     ) -> Result<(), WebiError>
     where
         CmdExecReqT: Send + 'static,
     {
-        // Setting this to None means we'll be using cargo-leptos and its env vars
-        let conf = leptos::prelude::get_configuration(None)
-            .map_err(|error| WebiError::LeptosConfigRead { error })?;
-        let leptos_options = conf.leptos_options;
-        let socket_addr = socket_addr.unwrap_or(leptos_options.site_addr);
-        let routes = leptos_axum::generate_route_list({
-            let app_home = app_home.clone();
-            move || {
-                let app_home = app_home.clone();
-                view! { <App app_home /> }
-            }
-        });
+        let socket_addr =
+            socket_addr.unwrap_or_else(dioxus::cli_config::fullstack_address_or_localhost);
 
+        Self::public_dir_check()?;
+        Self::assets_write().await?;
+
+        let CmdExecToWebiCtx {
+            flow_progress_example_diagrams,
+            flow_progress_actual_diagrams,
+            flow_outcome_example_diagrams,
+            flow_outcome_actual_diagrams,
+            cmd_exec_interrupt_txs: _,
+            cmd_execution_id,
+        } = cmd_exec_to_webi_ctx;
+
+        let serve_dir = ServeDir::new(Path::new("webi"));
+        let serve_config = ServeConfig::new();
+        let router = Router::new()
+            // serve the `webi` directory
+            .nest_service("/webi", serve_dir)
+            // serve the web application and its server functions
+            .serve_dioxus_application(serve_config, app)
+            // state that the server functions extract
+            .layer(Extension(flow_id))
+            .layer(Extension(flow_progress_example_diagrams))
+            .layer(Extension(flow_progress_actual_diagrams))
+            .layer(Extension(flow_outcome_example_diagrams))
+            .layer(Extension(flow_outcome_actual_diagrams))
+            .layer(Extension(cmd_execution_id))
+            .layer(Extension(cmd_exec_request_tx));
+
+        let listener = tokio::net::TcpListener::bind(socket_addr)
+            .await
+            .map_err(|error| WebiError::ServerServe { socket_addr, error })?;
+        let listening_message = format!("listening on http://{socket_addr}\n");
+        let (Ok(()) | Err(_)) = tokio::io::stderr()
+            .write_all(listening_message.as_bytes())
+            .await;
+
+        axum::serve(listener, router)
+            .await
+            .map_err(|error| WebiError::ServerServe { socket_addr, error })
+    }
+
+    /// Returns an error if the web application's assets do not exist.
+    ///
+    /// `dioxus` panics when the directory does not exist. The directory is
+    /// `DIOXUS_PUBLIC_PATH` if set, and otherwise the `public` directory next
+    /// to the executable, where `dx build` writes the assets.
+    fn public_dir_check() -> Result<(), WebiError> {
+        let public_dir = std::env::var_os("DIOXUS_PUBLIC_PATH")
+            .map(PathBuf::from)
+            .or_else(|| {
+                let exe_path = std::env::current_exe().ok()?;
+                let exe_dir = exe_path.parent()?;
+                let public_dir = exe_dir.join("public");
+                Some(public_dir)
+            })
+            .unwrap_or_default();
+
+        if public_dir.is_dir() {
+            Ok(())
+        } else {
+            Err(WebiError::PublicDirNotFound { public_dir })
+        }
+    }
+
+    /// Writes the favicon and fonts to the `webi` directory.
+    async fn assets_write() -> Result<(), WebiError> {
         stream::iter(crate::assets::ASSETS.iter())
             .map(Result::<_, WebiError>::Ok)
             .try_for_each(|(path_str, contents)| async move {
@@ -402,83 +467,21 @@ impl WebiServer {
                 if let Some(parent_dir) = asset_path.parent() {
                     tokio::fs::create_dir_all(parent_dir)
                         .await
-                        .map_err(|error| WebiError::AssetDirCreate {
-                            asset_dir: parent_dir.to_path_buf(),
-                            error,
+                        .map_err(|error| {
+                            let asset_dir = parent_dir.to_path_buf();
+                            WebiError::AssetDirCreate { asset_dir, error }
                         })?;
                 }
 
                 tokio::fs::write(asset_path, contents)
                     .await
-                    .map_err(|error| WebiError::AssetWrite {
-                        asset_path: asset_path.to_path_buf(),
-                        error,
+                    .map_err(|error| {
+                        let asset_path = asset_path.to_path_buf();
+                        WebiError::AssetWrite { asset_path, error }
                     })?;
 
                 Ok(())
             })
-            .await?;
-
-        let leptos_options_for_shell = leptos_options.clone();
-        let router = Router::new()
-            // serve the pkg directory
-            .nest_service(
-                "/pkg",
-                ServeDir::new(Path::new(&*leptos_options.site_pkg_dir)),
-            )
-            // serve the `webi` directory
-            .nest_service("/webi", ServeDir::new(Path::new("webi")))
-            // serve the SSR rendered homepage
-            .leptos_routes_with_context(
-                &leptos_options,
-                routes,
-                move || {
-                    // Add global state here if necessary
-                    let CmdExecToLeptosCtx {
-                        flow_progress_example_diagrams,
-                        flow_progress_actual_diagrams,
-                        flow_outcome_example_diagrams,
-                        flow_outcome_actual_diagrams,
-                        cmd_exec_interrupt_txs,
-                        cmd_execution_id,
-                    } = cmd_exec_to_leptos_ctx.clone();
-
-                    let (flow_id, flow_id_set) = leptos::prelude::signal(flow_id.clone());
-
-                    leptos::context::provide_context(flow_id);
-                    leptos::context::provide_context(flow_id_set);
-                    leptos::context::provide_context(flow_progress_example_diagrams.clone());
-                    leptos::context::provide_context(flow_progress_actual_diagrams.clone());
-                    leptos::context::provide_context(flow_outcome_example_diagrams.clone());
-                    leptos::context::provide_context(flow_outcome_actual_diagrams.clone());
-                    leptos::context::provide_context(cmd_exec_interrupt_txs.clone());
-                    leptos::context::provide_context(cmd_execution_id.clone());
-                    leptos::context::provide_context(cmd_exec_request_tx.clone());
-                },
-                move || {
-                    let app_home = app_home.clone();
-                    Shell(app_name.clone(), leptos_options_for_shell.clone(), app_home)
-                },
-            )
-            .with_state(leptos_options);
-
-        let listener = tokio::net::TcpListener::bind(socket_addr)
             .await
-            .unwrap_or_else(|e| panic!("Failed to listen on {socket_addr}. Error: {e}"));
-        let (Ok(()) | Err(_)) = tokio::io::stderr()
-            .write_all(format!("listening on http://{}\n", socket_addr).as_bytes())
-            .await;
-        let (Ok(()) | Err(_)) = tokio::io::stderr()
-            .write_all(
-                format!(
-                    "working dir: {}\n",
-                    std::env::current_dir().unwrap().display()
-                )
-                .as_bytes(),
-            )
-            .await;
-        axum::serve(listener, router)
-            .await
-            .map_err(|error| WebiError::ServerServe { socket_addr, error })
     }
 }

@@ -98,7 +98,7 @@ item_state_example = [
     "peace_webi?/item_state_example",
     "peace_webi_components?/item_state_example",
 ]
-ssr = ["peace_webi?/ssr", "peace_webi_components?/ssr"]
+server = ["peace_webi?/server", "peace_webi_components?/server"]
 
 [workspace]
 members = ["crate/*", "items", "workspace_tests", "examples/*"]
@@ -175,6 +175,7 @@ chrono = { version = "0.4.46", default-features = false, features = [
 ] }
 console = "0.16.8"
 derivative = "2.2.0"
+dioxus = { version = "0.8.0-alpha.4", default-features = false }
 diff-struct = "0.5.3"
 disposition_input_ir_model = "0.5.0"
 disposition_input_ir_rt = "0.5.0"
@@ -198,11 +199,6 @@ id_newtype = "0.3.0"
 indexmap = "2.15.0"
 indicatif = "0.18.6"
 interruptible = "0.2.4"
-leptos = { version = "0.8.12" }
-leptos_axum = "0.8.6"
-leptos_config = "0.8.7"
-leptos_meta = { version = "0.8.5" }
-leptos_router = { version = "0.8.9" }
 libc = "0.2.192"
 miette = "7.6.0"
 own = "0.1.3"

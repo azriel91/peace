@@ -131,26 +131,30 @@ simple-http-server --nocache --port 8000 -i
 
 <details><summary><code>envman</code> example</summary>
 
-1. Install [`cargo-leptos`](https://github.com/leptos-rs/cargo-leptos).
+1. Install the [`dioxus` CLI](https://crates.io/crates/dioxus-cli).
 
     ```bash
-    cargo install --locked cargo-leptos
+    cargo install --locked dioxus-cli --version "=0.8.0-alpha.4"
     ```
 
 2. Build the `envman` example:
 
     ```bash
-    # defined in .cargo/config.toml
-    cargo envman_build_debug
+    dx build --package envman \
+        @client --web --no-default-features --features web \
+        @server --server --no-default-features --features cli
     ```
 
 3. Copy artifacts to a temporary directory:
 
+    The server binary serves the web application from the `public` directory next
+    to it.
+
     ```bash
     demo_dir=/tmp/demo/envman
     test -d "${demo_dir}" || mkdir -p "${demo_dir}"
-    cp ./target/debug/envman "${demo_dir}"
-    cp ./target/web/envman/pkg "${demo_dir}"
+    cp -R ./target/dx/envman/debug/web/. "${demo_dir}"
+    mv "${demo_dir}/server" "${demo_dir}/envman"
     ```
 
 4. Switch to the demo directory:

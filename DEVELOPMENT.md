@@ -82,84 +82,42 @@ cargo workspaces \
 
 ### Set Up
 
-These instructions are for Linux. They may work on OS X, but for Windows, please visit each linked site for specific instructions.
-
-1. Install [`nvm`]:
+1. Add the WASM target:
 
     ```bash
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+    rustup target add wasm32-unknown-unknown
     ```
 
-2. Install node and set the default version:
+2. Install the [`dioxus` CLI]:
 
     ```bash
-    nvm install 20
-    nvm alias default 20
+    cargo install --locked dioxus-cli --version "=0.8.0-alpha.4"
     ```
 
-3. Install and set up `pnpm`:
-
-    ```bash
-    npm install -g pnpm
-    pnpm setup
-    ```
-
-4. Install [tailwindcss]:
-
-    ```bash
-    pnpm install --global tailwindcss
-    ```
-
-5. Install [`cargo-leptos`]:
-
-    ```bash
-    cargo install --git https://github.com/leptos-rs/cargo-leptos.git --locked cargo-leptos
-    ```
+    `dx` downloads `wasm-bindgen` and `tailwindcss` when it needs them.
 
 
-**Notes:**
-
-* `pnpm` is used because it downloads each version of each library once, whereas `npm` downloads all dependencies recursively, even if the same dependency is already existent in the dependency tree.
-* This is installed as a global binary instead of as a dev dependency within the repository. This is more aligned with Rust's single-binary installation model.
-
-
-[`cargo-leptos`]: https://github.com/leptos-rs/cargo-leptos
-[`nvm`]: https://github.com/nvm-sh/nvm
-[tailwindcss]: https://tailwindcss.com/
+[`dioxus` CLI]: https://crates.io/crates/dioxus-cli
 
 
 ### Development
 
 > ℹ️ These commands assume you are running them from the repository root directory.
 
-Build and serve the `envman` example. Either:
+Build and serve the `envman` example.
 
 ```bash
-# Watch, build, and `envman` purely as a web server.
-cargo leptos watch --project "envman" -v
-```
-
-Or:
-
-```bash
-# Build `envman` as a cli tool.
-cargo +stable leptos build --project envman --bin-features "cli" \
-  && test -d /tmp/demo \
-  || mkdir /tmp/demo \
-  && cp -R target/{debug/envman,web/envman/pkg} /tmp/demo
+# Build `envman` as a CLI tool, with its web application.
+dx build --package envman \
+    @client --web --no-default-features --features web \
+    @server --server --no-default-features --features cli \
+  && mkdir -p /tmp/demo \
+  && cp -R target/dx/envman/debug/web/. /tmp/demo
 
 # In a separate terminal
 cd /tmp/demo
-./envman web
+./server web
 ```
 
-
-### Uninstallation
-
-To uninstall web tooling:
-
-```bash
-pnpm uninstall --global tailwindcss
-nvm uninstall $version
-rm -rf ~/.nvm
-```
+`dx build` also generates `examples/envman/assets/tailwind.css`, which is
+committed so that `cargo build` works without `dx`.

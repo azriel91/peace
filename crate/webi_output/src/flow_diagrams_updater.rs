@@ -1,9 +1,15 @@
-use std::hash::Hash;
+use std::{
+    hash::Hash,
+    sync::atomic::{AtomicU64, Ordering},
+};
 
 use disposition_input_ir_model::EdgeAnimationActive;
 use disposition_input_ir_rt::DiagramGenerator;
 use disposition_input_model::InputDiagram;
 use peace_webi_model::{FlowDiagram, FlowDiagrams};
+
+/// Revision of the next diagram to be rendered.
+static REVISION_NEXT: AtomicU64 = AtomicU64::new(1);
 
 /// Renders `InputDiagram`s to SVG, and stores them in [`FlowDiagrams`].
 #[derive(Debug)]
@@ -35,7 +41,12 @@ impl FlowDiagramsUpdater {
                 String::new()
             }
         };
-        let flow_diagram = FlowDiagram { input_diagram, svg };
+        let revision = REVISION_NEXT.fetch_add(1, Ordering::Relaxed);
+        let flow_diagram = FlowDiagram {
+            input_diagram,
+            svg,
+            revision,
+        };
 
         if let Ok(mut flow_diagrams) = flow_diagrams.lock() {
             flow_diagrams.insert(key, flow_diagram);

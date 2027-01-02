@@ -139,13 +139,10 @@ async fn run_command(
                 cmd_ctx::CmdCtxSpsfFields,
                 cmd_model::CmdOutcome,
                 webi::output::{CmdExecSpawnCtx, FlowWebiFns, WebiServer},
-                webi_components::ChildrenFn,
             };
 
             use envman::{
-                cmds::EnvCmd,
-                flows::EnvDeployFlow,
-                web_components::{CmdExecRequest, EnvDeployHome},
+                app::App, cmd_exec_request::CmdExecRequest, cmds::EnvCmd, flows::EnvDeployFlow,
             };
 
             let flow = EnvDeployFlow::flow()
@@ -273,13 +270,9 @@ async fn run_command(
                 }),
             };
 
-            WebiServer::start(
-                env!("CARGO_CRATE_NAME").to_string(),
-                Some(SocketAddr::from((address, port))),
-                ChildrenFn::new(EnvDeployHome),
-                flow_webi_fns,
-            )
-            .await?;
+            let socket_addr = SocketAddr::from((address, port));
+            let socket_addr = Some(socket_addr);
+            WebiServer::start(socket_addr, App, flow_webi_fns).await?;
         }
     }
 

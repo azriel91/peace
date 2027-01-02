@@ -191,7 +191,7 @@ jobs:
         run: cargo build --package envman --features cli
 
   build_examples_web:
-    name: Build examples (WASM, Leptos)
+    name: Build examples (WASM, Dioxus)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -208,45 +208,29 @@ jobs:
           # <https://github.com/jetli/wasm-pack-action/issues/23>
           version: "v0.13.1"
 
-      # Since cargo-leptos 0.2.47, an external `wasm-bindgen` is used.
-      - name: wasm-bindgen cache restore
-        id: wasm_bindgen_cache_restore
+      - name: dioxus-cli cache restore
+        id: dioxus_cli_cache_restore
         uses: actions/cache/restore@v6
         with:
-          path: ~/.cargo/bin/wasm-bindgen
-          key: ${{ runner.os }}-wasm-bindgen-0-2-132
+          path: ~/.cargo/bin/dx
+          key: ${{ runner.os }}-dioxus-cli-0-8-0-alpha-4
 
-      - run: cargo install --locked wasm-bindgen-cli --version="=0.2.132"
-        if: steps.wasm_bindgen_cache_restore.outputs.cache-hit != 'true'
+      - run: cargo install --locked dioxus-cli --version="=0.8.0-alpha.4"
+        if: steps.dioxus_cli_cache_restore.outputs.cache-hit != 'true'
 
-      - name: wasm-bindgen cache save
-        id: wasm_bindgen_cache_save
+      - name: dioxus-cli cache save
+        id: dioxus_cli_cache_save
         uses: actions/cache/save@v6
-        if: always() && steps.wasm_bindgen_cache_restore.outputs.cache-hit != 'true'
+        if: always() && steps.dioxus_cli_cache_restore.outputs.cache-hit != 'true'
         with:
-          path: ~/.cargo/bin/wasm-bindgen
-          key: ${{ runner.os }}-wasm-bindgen-0-2-132
+          path: ~/.cargo/bin/dx
+          key: ${{ runner.os }}-dioxus-cli-0-8-0-alpha-4
 
-      - name: cargo-leptos cache restore
-        id: cargo_leptos_cache_restore
-        uses: actions/cache/restore@v6
-        with:
-          path: ~/.cargo/bin/cargo-leptos
-          key: ${{ runner.os }}-cargo-leptos
-
-      - run: cargo install --locked cargo-leptos
-        if: steps.cargo_leptos_cache_restore.outputs.cache-hit != 'true'
-
-      - name: cargo-leptos cache save
-        id: cargo_leptos_cache_save
-        uses: actions/cache/save@v6
-        if: always() && steps.cargo_leptos_cache_restore.outputs.cache-hit != 'true'
-        with:
-          path: ~/.cargo/bin/cargo-leptos
-          key: ${{ runner.os }}-cargo-leptos
-
-      - name: "Example: envman (leptos)"
-        run: cargo envman_build_debug
+      - name: "Example: envman (dioxus)"
+        run: |
+          dx build --package envman \
+            @client --web --no-default-features --features web \
+            @server --server --no-default-features --features cli
 
       # When updating this, also update book.yml
       - name: "Example: download (WASM)"

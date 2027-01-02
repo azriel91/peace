@@ -11,7 +11,7 @@ cfg_if::cfg_if! {
 /// A message that carries what needs to be updated in the web UI.
 ///
 /// This is received by the `CmdExecution` task, processed into `InputDiagram`,
-/// and rendered by `leptos`.
+/// and rendered by `dioxus`.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
 pub enum WebUiUpdate {
     /// A `CmdBlock` has started.
