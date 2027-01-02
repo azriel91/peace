@@ -82,7 +82,7 @@ where
     ///
     /// See [`OutputWrite`].
     ///
-    /// [`OutputWrite`]: peace_rt_model_core::OutputWrite
+    /// [`OutputWrite`]: peace_rt_model_core::output::OutputWrite
     #[builder(setter(prefix = "with_"))]
     pub output: OwnedOrMutRef<'ctx, CmdCtxTypesT::Output>,
     /// The interrupt channel receiver if this `CmdExecution` is interruptible.

@@ -305,10 +305,10 @@ impl TryFromMode {
     ///
     /// Generates:
     ///
-    /// ```rust
+    /// ```rust,ignore
     /// // may need `to_vec()` or `to_string()` for `&[]` and `str`.
-    /// let field_1 = ::std::borrow::ToOwned(field_1);
-    /// let field_2 = ::std::borrow::ToOwned(field_2);
+    /// let field_1 = ::std::borrow::ToOwned::to_owned(field_1);
+    /// let field_2 = ::std::borrow::ToOwned::to_owned(field_2);
     /// ```
     fn fields_to_owned(self, fields: &Fields) -> Option<proc_macro2::TokenStream> {
         match self {

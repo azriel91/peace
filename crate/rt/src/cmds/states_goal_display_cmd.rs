@@ -9,6 +9,8 @@ use peace_rt_model_core::output::OutputWrite;
 use crate::cmds::StatesGoalReadCmd;
 
 /// Displays [`StatesGoal`]s from storage.
+///
+/// [`StatesGoal`]: peace_resource_rt::states::StatesGoal
 #[derive(Debug)]
 pub struct StatesGoalDisplayCmd<CmdCtxTypesT>(PhantomData<CmdCtxTypesT>);
 
@@ -22,7 +24,8 @@ where
     /// [`StatesDiscoverCmd`] must have run prior to this command to read the
     /// state.
     ///
-    /// [`StatesDiscoverCmd`]: crate::StatesDiscoverCmd
+    /// [`StatesDiscoverCmd`]: crate::cmds::StatesDiscoverCmd
+    /// [`StatesGoal`]: peace_resource_rt::states::StatesGoal
     pub async fn exec<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
     ) -> Result<
@@ -63,7 +66,8 @@ where
     /// [`StatesDiscoverCmd`] must have run prior to this command to read the
     /// state.
     ///
-    /// [`StatesDiscoverCmd`]: crate::StatesDiscoverCmd
+    /// [`StatesDiscoverCmd`]: crate::cmds::StatesDiscoverCmd
+    /// [`StatesGoal`]: peace_resource_rt::states::StatesGoal
     pub async fn exec<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
     ) -> Result<

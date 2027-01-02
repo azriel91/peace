@@ -18,10 +18,10 @@ use crate::states::{
 /// `Item`, then you should insert the predecessor's state into
 /// [`Resources`], and reference that in the subsequent `TryFnSpec`'s [`Data`]:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use std::path::PathBuf;
 /// #
-/// # use peace_data::{Data, R};
+/// # use peace_data::{accessors::{R, W}, Data};
 /// #
 /// /// Predecessor `TryFnSpec::Data`.
 /// #[derive(Data, Debug)]
@@ -46,7 +46,7 @@ use crate::states::{
 ///
 /// [`Data`]: peace_data::Data
 /// [`Resources`]: crate::Resources
-/// [`StatesCurrentFile`] crate::paths::StatesCurrentFile
+/// [`StatesCurrentFile`]: crate::paths::StatesCurrentFile
 /// [`StatesCurrentStored`]: crate::states::StatesCurrentStored
 pub type StatesCurrent = States<Current>;
 

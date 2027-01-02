@@ -36,7 +36,7 @@ cfg_if::cfg_if! {
 /// sync. I didn't figure out how to write the in-memory term contents to the
 /// `W` writer correctly.
 ///
-/// [`with_colorized`]: Self::with_colorized
+/// [`with_colorize`]: Self::with_colorize
 /// [`with_progress_format`]: Self::with_progress_format
 /// [`with_progress_target`]: Self::with_progress_target
 #[derive(Debug)]
@@ -79,8 +79,8 @@ where
     /// # Examples
     ///
     /// ```rust
-    /// # use peace_rt_model_native::output::CliOutput;
-    /// // use peace::rt_model::output::CliOutputBuilder;
+    /// # use peace_cli::output::CliOutputBuilder;
+    /// // use peace::cli::output::CliOutputBuilder;
     ///
     /// let mut buffer = Vec::<u8>::new();
     /// let cli_output = CliOutputBuilder::new_with_writer(&mut buffer).build();
@@ -130,9 +130,9 @@ where
     /// # Examples
     ///
     /// ```rust
-    /// # use peace_rt_model_core::output::OutputFormat;
-    /// # use peace_rt_model_native::output::CliOutput;
-    /// // use peace::rt_model::output::{CliOutput, OutputFormat};
+    /// # use peace_cli::output::CliOutput;
+    /// # use peace_cli_model::OutputFormat;
+    /// // use peace::{cli::output::CliOutput, cli_model::OutputFormat};
     ///
     /// let cli_output = CliOutput::builder().with_outcome_format(OutputFormat::Yaml);
     /// ```
@@ -146,10 +146,10 @@ where
     /// # Examples
     ///
     /// ```rust
-    /// # use peace_rt_model_native::output::CliOutput;
-    /// // use peace::rt_model::output::{CliColorize, CliOutput};
+    /// # use peace_cli::output::{CliColorizeOpt, CliOutput};
+    /// // use peace::cli::output::{CliColorizeOpt, CliOutput};
     ///
-    /// let cli_output = CliOutput::new().with_colorized(CliColorize::Auto);
+    /// let cli_output = CliOutput::builder().with_colorize(CliColorizeOpt::Auto);
     /// ```
     pub fn with_colorize(mut self, colorize: CliColorizeOpt) -> Self {
         self.colorize = colorize;

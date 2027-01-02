@@ -57,7 +57,7 @@ cfg_if::cfg_if! {
 /// progress bars, which uses sync Rust. I didn't figure out how to write the
 /// in-memory term contents to the `W` writer correctly.
 ///
-/// [`with_colorized`]: CliOutputBuilder::with_colorized
+/// [`with_colorize`]: CliOutputBuilder::with_colorize
 /// [`with_progress_format`]: CliOutputBuilder::with_progress_format
 /// [`with_progress_target`]: CliOutputBuilder::with_progress_target
 #[cfg_attr(not(unix), derive(Debug))]
@@ -166,8 +166,8 @@ where
     /// # Examples
     ///
     /// ```rust
-    /// # use peace_rt_model_native::CliOutput;
-    /// // use peace::rt_model::CliOutput;
+    /// # use peace_cli::output::CliOutput;
+    /// // use peace::cli::output::CliOutput;
     ///
     /// let mut buffer = Vec::<u8>::new();
     /// let cli_output = CliOutput::new_with_writer(&mut buffer);

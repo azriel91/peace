@@ -12,7 +12,7 @@ use type_reg::untagged::{BoxDtDisplay, TypeMap};
 /// [`StateDiffsMut`] is a framework-only type and is never inserted into
 /// [`Resources`]. If you need to inspect diffs, you may borrow [`StateDiffs`].
 ///
-/// [`StateDiffs`]: crate::StateDiffs
+/// [`StateDiffs`]: crate::states::StateDiffs
 /// [`Resources`]: crate::Resources
 #[derive(Debug, Default, Serialize)]
 pub struct StateDiffsMut(TypeMap<ItemId, BoxDtDisplay>);

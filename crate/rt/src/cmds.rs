@@ -1,12 +1,12 @@
 //! Commands to provide user-facing output.
 //!
 //! Commands directly underneath this module write to the `OutputWrite`
-//! provided in the [`CmdContext`]. Commands at this level are intended to
-//! provide the information requested to the user; errors should inform the user
-//! of any steps that have to be run before the command is able to fulfill the
-//! information request.
+//! provided in the command context, e.g. [`CmdCtxSpsf`]. Commands at this level
+//! are intended to provide the information requested to the user; errors should
+//! inform the user of any steps that have to be run before the command is able
+//! to fulfill the information request.
 //!
-//! [`CmdContext`]: crate::CmdContext
+//! [`CmdCtxSpsf`]: peace_cmd_ctx::CmdCtxSpsf
 
 pub use self::{
     apply_stored_state_sync::ApplyStoredStateSync,

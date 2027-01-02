@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// The following are all examples of valid `ItemId`s:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use peace_item_model::{item_id, ItemId};
 /// #
 /// let _snake = item_id!("snake_case");

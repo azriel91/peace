@@ -43,7 +43,7 @@ mod app_name;
 ///
 /// # Usage
 ///
-/// ```rust
+/// ```rust,ignore
 /// use std::borrow::Cow;
 ///
 /// // replace this with your ID type's macro

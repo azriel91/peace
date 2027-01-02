@@ -27,7 +27,8 @@ impl<CmdCtxTypesT> CleanCmd<CmdCtxTypesT>
 where
     CmdCtxTypesT: CmdCtxTypes,
 {
-    /// Conditionally runs [`Item::apply_exec_dry`] for each [`Item`].
+    /// Conditionally runs [`ItemRt::apply_exec_dry`] for each
+    /// [`Item`].
     ///
     /// In practice this runs [`Item::apply_check`], and only runs
     /// [`apply_exec_dry`] if execution is required.
@@ -54,10 +55,11 @@ where
     /// 3. For `Item`s that return `ApplyCheck::ExecRequired`, run
     ///    `Item::apply_exec_dry`.
     ///
-    /// [`apply_exec_dry`]: peace_cfg::Item::apply_exec_dry
+    /// [`apply_exec_dry`]: peace_rt_model::ItemRt::apply_exec_dry
     /// [`Item::apply_check`]: peace_cfg::Item::apply_check
-    /// [`Item::apply_exec_dry`]: peace_cfg::ItemRt::apply_exec_dry
+    /// [`ItemRt::apply_exec_dry`]: peace_rt_model::ItemRt::apply_exec_dry
     /// [`Item`]: peace_cfg::Item
+    /// [`StatesDiscoverCmd::current`]: crate::cmds::StatesDiscoverCmd::current
     pub async fn exec_dry<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
     ) -> Result<
@@ -70,12 +72,16 @@ where
         Self::exec_dry_with(cmd_ctx, ApplyStoredStateSync::Both).await
     }
 
-    /// Conditionally runs [`Item::apply_exec_dry`] for each [`Item`].
+    /// Conditionally runs [`ItemRt::apply_exec_dry`] for each
+    /// [`Item`].
     ///
     /// See [`Self::exec_dry`] for full documentation.
     ///
     /// This function exists so that this command can be executed as sub
     /// functionality of another command.
+    ///
+    /// [`ItemRt::apply_exec_dry`]: peace_rt_model::ItemRt::apply_exec_dry
+    /// [`Item`]: peace_cfg::Item
     pub async fn exec_dry_with<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
         apply_stored_state_sync: ApplyStoredStateSync,
@@ -104,7 +110,8 @@ where
         Ok(cmd_outcome)
     }
 
-    /// Conditionally runs [`Item::apply_exec`] for each [`Item`].
+    /// Conditionally runs [`ItemRt::apply_exec`] for each
+    /// [`Item`].
     ///
     /// In practice this runs [`Item::apply_check`], and only runs
     /// [`apply_exec`] if execution is required.
@@ -131,10 +138,11 @@ where
     /// 3. For `Item`s that return `ApplyCheck::ExecRequired`, run
     ///    `Item::apply_exec`.
     ///
-    /// [`apply_exec`]: peace_cfg::Item::apply_exec
+    /// [`apply_exec`]: peace_rt_model::ItemRt::apply_exec
     /// [`Item::apply_check`]: peace_cfg::Item::apply_check
-    /// [`Item::apply_exec`]: peace_cfg::ItemRt::apply_exec
+    /// [`ItemRt::apply_exec`]: peace_rt_model::ItemRt::apply_exec
     /// [`Item`]: peace_cfg::Item
+    /// [`StatesDiscoverCmd::current`]: crate::cmds::StatesDiscoverCmd::current
     pub async fn exec<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
     ) -> Result<
@@ -147,12 +155,16 @@ where
         Self::exec_with(cmd_ctx, ApplyStoredStateSync::Both).await
     }
 
-    /// Conditionally runs [`Item::apply_exec`] for each [`Item`].
+    /// Conditionally runs [`ItemRt::apply_exec`] for each
+    /// [`Item`].
     ///
     /// See [`Self::exec`] for full documentation.
     ///
     /// This function exists so that this command can be executed as sub
     /// functionality of another command.
+    ///
+    /// [`ItemRt::apply_exec`]: peace_rt_model::ItemRt::apply_exec
+    /// [`Item`]: peace_cfg::Item
     pub async fn exec_with<'ctx, 'ctx_ref>(
         cmd_ctx: &'ctx_ref mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
         apply_stored_state_sync: ApplyStoredStateSync,

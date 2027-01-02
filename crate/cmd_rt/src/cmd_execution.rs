@@ -28,8 +28,8 @@ mod cmd_execution_error_builder;
 
 /// List of [`CmdBlock`]s to run for a `*Cmd`.
 ///
-/// A `CmdExecution` is interruptible if [`CmdExecutionBuilder::interruptible`]
-/// is called during construction.
+/// A `CmdExecution` is interruptible if the command context that it is executed
+/// with has an interruptibility that can receive an interrupt signal.
 ///
 /// # Design
 ///

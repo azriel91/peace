@@ -20,7 +20,7 @@ where
     /// [`StatesDiscoverCmd`] must have run prior to this command to read the
     /// state.
     ///
-    /// [`StatesDiscoverCmd`]: crate::StatesDiscoverCmd
+    /// [`StatesDiscoverCmd`]: crate::cmds::StatesDiscoverCmd
     pub async fn exec<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
     ) -> Result<

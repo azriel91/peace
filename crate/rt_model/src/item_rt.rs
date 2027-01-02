@@ -111,7 +111,7 @@ pub trait ItemRt<E>:
     /// example state computation that is relatively realistic rather than
     /// determining an accurate value.
     ///
-    /// [`Item::state_example`]: peace_cfg::Item::Item::state_example
+    /// [`Item::state_example`]: peace_cfg::Item::state_example
     #[cfg(feature = "item_state_example")]
     fn state_example(
         &self,
@@ -134,10 +134,9 @@ pub trait ItemRt<E>:
     where
         E: Debug + std::error::Error;
 
-    /// Runs [`Item::state_current`]`::`[`try_exec`].
+    /// Runs [`Item::try_state_current`].
     ///
-    /// [`Item::state_current`]: peace_cfg::Item::state_current
-    /// [`try_exec`]: peace_cfg::TryFnSpec::try_exec
+    /// [`Item::try_state_current`]: peace_cfg::Item::try_state_current
     async fn state_current_try_exec(
         &self,
         params_specs: &ParamsSpecs,
@@ -148,10 +147,9 @@ pub trait ItemRt<E>:
     where
         E: Debug + std::error::Error;
 
-    /// Runs [`Item::state_current`]`::`[`exec`].
+    /// Runs [`Item::state_current`].
     ///
     /// [`Item::state_current`]: peace_cfg::Item::state_current
-    /// [`exec`]: peace_cfg::TryFnSpec::exec
     async fn state_current_exec(
         &self,
         params_specs: &ParamsSpecs,
@@ -162,10 +160,9 @@ pub trait ItemRt<E>:
     where
         E: Debug + std::error::Error;
 
-    /// Runs [`Item::state_goal`]`::`[`try_exec`].
+    /// Runs [`Item::try_state_goal`].
     ///
-    /// [`Item::state_goal`]: peace_cfg::Item::state_goal
-    /// [`try_exec`]: peace_cfg::TryFnSpec::try_exec
+    /// [`Item::try_state_goal`]: peace_cfg::Item::try_state_goal
     async fn state_goal_try_exec(
         &self,
         params_specs: &ParamsSpecs,
@@ -176,10 +173,9 @@ pub trait ItemRt<E>:
     where
         E: Debug + std::error::Error;
 
-    /// Runs [`Item::state_goal`]`::`[`exec`].
+    /// Runs [`Item::state_goal`].
     ///
     /// [`Item::state_goal`]: peace_cfg::Item::state_goal
-    /// [`exec`]: peace_cfg::TryFnSpec::exec
     async fn state_goal_exec(
         &self,
         params_specs: &ParamsSpecs,
@@ -221,12 +217,12 @@ pub trait ItemRt<E>:
     /// * [`Item::state_current`]
     /// * [`Item::state_goal`]
     /// * [`Item::state_diff`]
-    /// * [`ApplyFns::check`]
+    /// * [`Item::apply_check`]
     ///
     /// [`Item::state_current`]: peace_cfg::Item::state_current
     /// [`Item::state_goal`]: peace_cfg::Item::state_goal
     /// [`Item::state_diff`]: peace_cfg::Item::state_diff
-    /// [`ApplyFns::check`]: peace_cfg::Item::ApplyFns
+    /// [`Item::apply_check`]: peace_cfg::Item::apply_check
     async fn ensure_prepare(
         &self,
         params_specs: &ParamsSpecs,
@@ -244,12 +240,12 @@ pub trait ItemRt<E>:
     /// * [`Item::state_current`]
     /// * [`Item::state_clean`]
     /// * [`Item::state_diff`]
-    /// * [`ApplyFns::check`]
+    /// * [`Item::apply_check`]
     ///
     /// [`Item::state_current`]: peace_cfg::Item::state_current
     /// [`Item::state_clean`]: peace_cfg::Item::state_clean
     /// [`Item::state_diff`]: peace_cfg::Item::state_diff
-    /// [`ApplyFns::check`]: peace_cfg::Item::ApplyFns
+    /// [`Item::apply_check`]: peace_cfg::Item::apply_check
     async fn clean_prepare(
         &self,
         states_current: &StatesCurrent,
@@ -263,16 +259,19 @@ pub trait ItemRt<E>:
     /// Dry applies the item from its current state to its goal state.
     ///
     /// This runs the following function in order, passing in the information
-    /// collected from [`ensure_prepare`] or [`clean_prepare`]:
+    /// collected from [`ensure_prepare`] or
+    /// [`clean_prepare`]:
     ///
-    /// * [`ApplyFns::exec_dry`]
+    /// * [`Item::apply_dry`]
     ///
     /// # Parameters
     ///
     /// * `resources`: The resources in the current execution.
     /// * `item_apply`: The information collected in `self.ensure_prepare`.
     ///
-    /// [`ApplyFns::exec_dry`]: peace_cfg::Item::ApplyFns
+    /// [`Item::apply_dry`]: peace_cfg::Item::apply_dry
+    /// [`ensure_prepare`]: Self::ensure_prepare
+    /// [`clean_prepare`]: Self::clean_prepare
     async fn apply_exec_dry(
         &self,
         params_specs: &ParamsSpecs,
@@ -287,16 +286,19 @@ pub trait ItemRt<E>:
     /// Applies the item from its current state to its goal state.
     ///
     /// This runs the following function in order, passing in the information
-    /// collected from [`ensure_prepare`] or [`clean_prepare`]:
+    /// collected from [`ensure_prepare`] or
+    /// [`clean_prepare`]:
     ///
-    /// * [`ApplyFns::exec`]
+    /// * [`Item::apply`]
     ///
     /// # Parameters
     ///
     /// * `resources`: The resources in the current execution.
     /// * `item_apply`: The information collected in `self.ensure_prepare`.
     ///
-    /// [`ApplyFns::exec`]: peace_cfg::Item::ApplyFns
+    /// [`Item::apply`]: peace_cfg::Item::apply
+    /// [`ensure_prepare`]: Self::ensure_prepare
+    /// [`clean_prepare`]: Self::clean_prepare
     async fn apply_exec(
         &self,
         params_specs: &ParamsSpecs,
@@ -324,6 +326,8 @@ pub trait ItemRt<E>:
     /// [`ItemRt::interactions_example`] *is* fallible as value resolution for
     /// parameters may fail, e.g. if there is a bug in Peace, or an item's
     /// parameters requests a type that doesn't exist in [`Resources`].
+    ///
+    /// [`Item::interactions`]: peace_cfg::Item::interactions
     #[cfg(all(feature = "item_interactions", feature = "item_state_example"))]
     fn interactions_example(
         &self,
@@ -355,10 +359,12 @@ pub trait ItemRt<E>:
     /// [`Item::interactions`] is infallible as computing `ItemInteractions`
     /// should purely be instantiating objects.
     ///
-    /// [`ItemRt::interactions_current`] *is* fallible as value resolution
+    /// [`ItemRt::interactions_try_current`] *is* fallible as value resolution
     /// for parameters may fail, e.g. if there is a bug in Peace, or an
     /// item's parameters requests a type that doesn't exist in
     /// [`Resources`].
+    ///
+    /// [`Item::interactions`]: peace_cfg::Item::interactions
     #[cfg(all(feature = "item_interactions", feature = "item_state_example"))]
     fn interactions_try_current(
         &self,

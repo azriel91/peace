@@ -31,7 +31,7 @@ where
     /// * `states`: States to serialize.
     /// * `states_file_path`: Path to save the serialized states to.
     ///
-    /// [`Item`]: peace_cfg::Item
+    /// [`Item`]: https://docs.rs/peace_cfg/latest/peace_cfg/trait.Item.html
     pub async fn serialize<TS>(
         storage: &Storage,
         item_graph: &ItemGraph<E>,
@@ -65,7 +65,7 @@ where
     ///   item state.
     /// * `states_current_file`: `StatesCurrentFile` to deserialize.
     ///
-    /// [`Item`]: peace_cfg::Item
+    /// [`Item`]: https://docs.rs/peace_cfg/latest/peace_cfg/trait.Item.html
     pub async fn deserialize_stored(
         flow_id: &FlowId,
         storage: &Storage,
@@ -94,7 +94,7 @@ where
     ///   item state.
     /// * `states_goal_file`: `StatesGoalFile` to deserialize.
     ///
-    /// [`Item`]: peace_cfg::Item
+    /// [`Item`]: https://docs.rs/peace_cfg/latest/peace_cfg/trait.Item.html
     pub async fn deserialize_goal(
         flow_id: &FlowId,
         storage: &Storage,
@@ -124,7 +124,7 @@ where
     ///   item state.
     /// * `states_current_file`: `StatesCurrentFile` to deserialize.
     ///
-    /// [`Item`]: peace_cfg::Item
+    /// [`Item`]: https://docs.rs/peace_cfg/latest/peace_cfg/trait.Item.html
     pub async fn deserialize_stored_opt(
         flow_id: &FlowId,
         storage: &Storage,
@@ -156,7 +156,7 @@ where
     /// * `TS`: The states type state to use, such as [`ts::Current`] or
     ///   [`ts::CurrentStored`].
     ///
-    /// [`Item`]: peace_cfg::Item
+    /// [`Item`]: https://docs.rs/peace_cfg/latest/peace_cfg/trait.Item.html
     /// [`ts::Current`]: peace_resource_rt::states::ts::Current
     /// [`ts::CurrentStored`]: peace_resource_rt::states::ts::CurrentStored
     #[cfg(not(target_arch = "wasm32"))]
@@ -224,7 +224,7 @@ where
     /// * `TS`: The states type state to use, such as [`ts::Current`] or
     ///   [`ts::CurrentStored`].
     ///
-    /// [`Item`]: peace_cfg::Item
+    /// [`Item`]: https://docs.rs/peace_cfg/latest/peace_cfg/trait.Item.html
     /// [`ts::Current`]: peace_resource_rt::states::ts::Current
     /// [`ts::CurrentStored`]: peace_resource_rt::states::ts::CurrentStored
     #[cfg(target_arch = "wasm32")]

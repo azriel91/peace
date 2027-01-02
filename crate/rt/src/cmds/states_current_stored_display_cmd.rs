@@ -8,6 +8,8 @@ use peace_rt_model_core::output::OutputWrite;
 use crate::cmds::StatesCurrentReadCmd;
 
 /// Displays [`StatesCurrent`]s from storage.
+///
+/// [`StatesCurrent`]: peace_resource_rt::states::StatesCurrent
 #[derive(Debug)]
 pub struct StatesCurrentStoredDisplayCmd<CmdCtxTypesT>(PhantomData<CmdCtxTypesT>);
 
@@ -21,7 +23,7 @@ where
     /// [`StatesDiscoverCmd`] must have run prior to this command to read the
     /// state.
     ///
-    /// [`StatesDiscoverCmd`]: crate::StatesDiscoverCmd
+    /// [`StatesDiscoverCmd`]: crate::cmds::StatesDiscoverCmd
     pub async fn exec<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
     ) -> Result<
@@ -61,7 +63,7 @@ where
     /// [`StatesDiscoverCmd`] must have run prior to this command to read the
     /// state.
     ///
-    /// [`StatesDiscoverCmd`]: crate::StatesDiscoverCmd
+    /// [`StatesDiscoverCmd`]: crate::cmds::StatesDiscoverCmd
     pub async fn exec<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
     ) -> Result<

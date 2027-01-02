@@ -17,7 +17,7 @@ use crate::internal::StateDiffsMut;
 /// [`StateDiffs`] is a read-only resource, stored in [`Resources`] after
 /// `DiffCmd` has been executed.
 ///
-/// [`External`]: peace_cfg::state::External
+/// [`External`]: https://docs.rs/peace_cfg/latest/peace_cfg/state/enum.External.html
 /// [`Resources`]: crate::Resources
 #[derive(Debug, Default, Serialize)]
 pub struct StateDiffs(TypeMap<ItemId, BoxDtDisplay>);

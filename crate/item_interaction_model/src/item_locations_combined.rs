@@ -5,6 +5,8 @@ use serde::{Deserialize, Serialize};
 use crate::ItemLocationTree;
 
 /// All [`ItemLocation`]s from all items merged and deduplicated.
+///
+/// [`ItemLocation`]: crate::ItemLocation
 #[derive(Clone, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
 pub struct ItemLocationsCombined(Vec<ItemLocationTree>);
 

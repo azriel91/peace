@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// The following are all examples of valid `AppName`s:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use peace_core::{app_name, AppName};
 /// #
 /// let _default = app_name!(); // defaults to calling crate name

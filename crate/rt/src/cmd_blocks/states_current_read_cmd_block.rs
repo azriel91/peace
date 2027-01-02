@@ -28,7 +28,9 @@ cfg_if::cfg_if! {
 /// [`StatesDiscoverCmdBlock::current_and_goal`] must have run prior to this
 /// command to read the state.
 ///
-/// [`StatesDiscoverCmd`]: crate::StatesDiscoverCmd
+/// [`StatesDiscoverCmd`]: crate::cmds::StatesDiscoverCmd
+/// [`StatesDiscoverCmdBlock::current`]: crate::cmd_blocks::StatesDiscoverCmdBlock::current
+/// [`StatesDiscoverCmdBlock::current_and_goal`]: crate::cmd_blocks::StatesDiscoverCmdBlock::current_and_goal
 #[derive(Debug)]
 pub struct StatesCurrentReadCmdBlock<CmdCtxTypesT>(PhantomData<CmdCtxTypesT>);
 

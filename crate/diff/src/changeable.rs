@@ -18,6 +18,8 @@ use crate::{Equality, MaybeEq, Tracked};
 /// This is deliberately called `Changeable` instead of `Change`, because
 /// `Change` implies there *is* a change, whereas `Changeable` means there may
 /// be one.
+///
+/// [`Unknown`]: Equality::Unknown
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 pub struct Changeable<T> {
     /// Current value.

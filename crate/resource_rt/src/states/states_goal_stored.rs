@@ -21,6 +21,7 @@ use crate::states::{
 /// [`StatesGoalFile`]: crate::paths::StatesGoalFile
 /// [`Data`]: peace_data::Data
 /// [`Resources`]: crate::Resources
+/// [`StatesGoal`]: crate::states::StatesGoal
 pub type StatesGoalStored = States<GoalStored>;
 
 impl From<States<Goal>> for States<GoalStored> {

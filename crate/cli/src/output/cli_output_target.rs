@@ -25,7 +25,7 @@ pub enum CliOutputTarget {
     /// ```rust
     /// # #[cfg(feature = "output_in_memory")]
     /// # fn main() {
-    /// use peace_rt_model_native::CliOutputTarget;
+    /// use peace_cli::output::CliOutputTarget;
     ///
     /// let progress_target = CliOutputTarget::in_memory(50, 120);
     /// # }

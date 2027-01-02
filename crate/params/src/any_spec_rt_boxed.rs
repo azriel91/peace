@@ -9,6 +9,8 @@ use serde::Serialize;
 use crate::{AnySpecDataType, AnySpecRt};
 
 /// Box of a [`DataType`] that is also a [`ValueSpecRt`].
+///
+/// [`ValueSpecRt`]: crate::ValueSpecRt
 #[derive(Clone, Debug, Serialize)]
 pub struct AnySpecRtBoxed(pub(crate) Box<dyn AnySpecDataType>);
 
