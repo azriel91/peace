@@ -112,7 +112,7 @@ where
 
                         let file_contents = std::fs::read_to_string(params_specs_file).unwrap();
 
-                        let error_span = YamlErrorReport::source_offset(&error);
+                        let error_span = YamlErrorReport::source_offset(&error, &file_contents);
                         let error_message = YamlErrorReport::error_message(&error);
                         let params_specs_file_source =
                             NamedSource::new(params_specs_file.to_string_lossy(), file_contents);
@@ -173,7 +173,7 @@ where
 
                     let file_contents = std::fs::read_to_string(params_specs_file).unwrap();
 
-                    let error_span = YamlErrorReport::source_offset(&error);
+                    let error_span = YamlErrorReport::source_offset(&error, &file_contents);
                     let error_message = YamlErrorReport::error_message(&error);
                     let params_specs_file_source =
                         NamedSource::new(params_specs_file.to_string_lossy(), file_contents);
