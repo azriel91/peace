@@ -76,7 +76,10 @@ jobs:
       - name: Check spelling
         uses: crate-ci/typos@main
 
-      - run: cargo doc --no-deps
+      - run: cargo doc --workspace --all-features --no-deps
+
+      - name: "Run doc tests"
+        run: cargo test --doc --workspace --all-features
 
   clippy:
     name: Clippy
