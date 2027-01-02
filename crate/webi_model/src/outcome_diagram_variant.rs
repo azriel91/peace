@@ -12,6 +12,7 @@ cfg_if::cfg_if! {
 
 /// How to style the outcome `InputDiagram`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum OutcomeDiagramVariant {
     /// Example `InputDiagram` diagram with no special styling.
     Example,

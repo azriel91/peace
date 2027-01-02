@@ -12,6 +12,7 @@ use crate::ItemLocationState;
 ///
 /// [`ItemLocation`]: crate::ItemLocation
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ItemLocationStateInProgress {
     /// [`ItemLocation`] does not exist.
     ///

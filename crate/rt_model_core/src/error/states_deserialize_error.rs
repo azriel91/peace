@@ -29,13 +29,9 @@ pub struct StatesDeserializeError {
     /// Message explaining the error.
     #[cfg(feature = "error_reporting")]
     pub error_message: String,
-    /// Offset within the source text surrounding the error.
-    #[cfg(feature = "error_reporting")]
-    #[label]
-    pub context_span: Option<miette::SourceOffset>,
     /// Underlying error.
     #[source]
-    pub error: serde_yaml::Error,
+    pub error: serde_saphyr::Error,
 }
 
 #[cfg(feature = "error_reporting")]

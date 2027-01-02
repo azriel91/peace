@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 
 /// The amount that the item progressed by.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ProgressDelta {
     /// Ticks the progress bar without incrementing its value.
     ///

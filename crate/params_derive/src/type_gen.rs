@@ -113,10 +113,13 @@ impl TypeGen {
 
                 let variants_clone = Self::variants_clone(&variants);
                 let variants_debug = Self::variants_debug(&variants);
+                let serde_rename_attr = generated_type_is_serializable
+                    .then(|| quote!(#[serde(rename_all = "snake_case")]));
 
                 quote! {
                     #(#attrs_to_add)*
                     #(#serde_bound_attrs)*
+                    #serde_rename_attr
                     pub enum #type_name #ty_generics
                     #where_clause
                     {

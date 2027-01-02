@@ -237,9 +237,9 @@ where
     async fn output_yaml<T, F>(&mut self, t: &T, fn_error: F) -> Result<(), Error>
     where
         T: Serialize + ?Sized,
-        F: FnOnce(serde_yaml::Error) -> Error,
+        F: FnOnce(serde_saphyr::SerializeError) -> Error,
     {
-        let t_serialized = serde_yaml::to_string(t).map_err(fn_error)?;
+        let t_serialized = serde_saphyr::to_string(&t).map_err(fn_error)?;
 
         self.writer
             .write_all(t_serialized.as_bytes())
@@ -704,7 +704,7 @@ where
                     // `ProgressUpdate`, i.e. which item it came from.
                     OutputFormat::Text | OutputFormat::Yaml => {
                         let _progress_display_unused =
-                            serde_yaml::to_string(progress_update_and_id).map(|t_serialized| {
+                            serde_saphyr::to_string(progress_update_and_id).map(|t_serialized| {
                                 progress_bar.println("---");
                                 progress_bar.println(t_serialized);
                             });
@@ -784,7 +784,7 @@ where
             OutputFormat::Yaml => {
                 // TODO: proper parsable structure with error code.
                 let error_serialized =
-                    serde_yaml::to_string(&format!("{error}")).map_err(Error::ErrorSerialize)?;
+                    serde_saphyr::to_string(&format!("{error}")).map_err(Error::ErrorSerialize)?;
                 self.writer
                     .write_all(error_serialized.as_bytes())
                     .await
@@ -855,7 +855,7 @@ where
             OutputFormat::Yaml => {
                 // TODO: proper parsable structure with error code.
                 let error_serialized =
-                    serde_yaml::to_string(&format!("{error}")).map_err(Error::ErrorSerialize)?;
+                    serde_saphyr::to_string(&format!("{error}")).map_err(Error::ErrorSerialize)?;
                 self.writer
                     .write_all(error_serialized.as_bytes())
                     .await

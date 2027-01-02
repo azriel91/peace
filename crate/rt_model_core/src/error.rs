@@ -69,7 +69,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::error_serialize))
     )]
-    ErrorSerialize(#[source] serde_yaml::Error),
+    ErrorSerialize(#[source] serde_saphyr::SerializeError),
 
     /// Params specs were not stored or provided for a profile in a
     /// multi-profile command context.
@@ -224,7 +224,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::presentable_serialize))
     )]
-    PresentableSerialize(#[source] serde_yaml::Error),
+    PresentableSerialize(#[source] serde_saphyr::SerializeError),
 
     /// Failed to serialize progress update.
     #[error("Failed to serialize progress update.")]
@@ -232,7 +232,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::progress_update_serialize))
     )]
-    ProgressUpdateSerialize(#[source] serde_yaml::Error),
+    ProgressUpdateSerialize(#[source] serde_saphyr::SerializeError),
     /// Failed to serialize progress update as JSON.
     #[error("Failed to serialize progress update.")]
     #[cfg_attr(
@@ -256,7 +256,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::states_serialize))
     )]
-    StatesSerialize(#[source] serde_yaml::Error),
+    StatesSerialize(#[source] serde_saphyr::SerializeError),
 
     /// Failed to deserialize params specs.
     #[error("Failed to deserialize params specs.")]
@@ -273,7 +273,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::params_specs_serialize))
     )]
-    ParamsSpecsSerialize(#[source] serde_yaml::Error),
+    ParamsSpecsSerialize(#[source] serde_saphyr::SerializeError),
 
     /// Params specs file does not exist.
     ///
@@ -336,7 +336,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::state_diffs_serialize))
     )]
-    StateDiffsSerialize(#[source] serde_yaml::Error),
+    StateDiffsSerialize(#[source] serde_saphyr::SerializeError),
 
     /// Failed to serialize error as JSON.
     #[error("Failed to serialize error as JSON.")]
@@ -368,7 +368,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::workspace_params_profile_key_serialize))
     )]
-    WorkspaceParamsProfileKeySerialize(#[source] serde_yaml::Error),
+    WorkspaceParamsProfileKeySerialize(#[source] serde_saphyr::SerializeError),
 
     /// Failed to serialize workspace init params.
     #[error("Failed to serialize workspace init params.")]
@@ -376,7 +376,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::workspace_init_params_serialize))
     )]
-    WorkspaceParamsSerialize(#[source] serde_yaml::Error),
+    WorkspaceParamsSerialize(#[source] serde_saphyr::SerializeError),
 
     /// Failed to deserialize workspace init params.
     #[error("Failed to deserialize workspace init params.")]
@@ -384,7 +384,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::workspace_init_params_deserialize))
     )]
-    WorkspaceParamsDeserialize(#[source] serde_yaml::Error),
+    WorkspaceParamsDeserialize(#[source] serde_saphyr::Error),
 
     /// Workspace params does not exist, so cannot look up `Profile`.
     #[error("Workspace params does not exist, so cannot look up `Profile`.")]
@@ -468,7 +468,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::profile_init_params_serialize))
     )]
-    ProfileParamsSerialize(#[source] serde_yaml::Error),
+    ProfileParamsSerialize(#[source] serde_saphyr::SerializeError),
 
     /// Failed to deserialize profile init params.
     #[error("Failed to deserialize profile init params.")]
@@ -476,7 +476,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::profile_init_params_deserialize))
     )]
-    ProfileParamsDeserialize(#[source] serde_yaml::Error),
+    ProfileParamsDeserialize(#[source] serde_saphyr::Error),
 
     /// Failed to serialize flow init params.
     #[error("Failed to serialize flow init params.")]
@@ -484,7 +484,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::flow_init_params_serialize))
     )]
-    FlowParamsSerialize(#[source] serde_yaml::Error),
+    FlowParamsSerialize(#[source] serde_saphyr::SerializeError),
 
     /// Failed to deserialize flow init params.
     #[error("Failed to deserialize flow init params.")]
@@ -492,7 +492,7 @@ pub enum Error {
         feature = "error_reporting",
         diagnostic(code(peace_rt_model::flow_init_params_deserialize))
     )]
-    FlowParamsDeserialize(#[source] serde_yaml::Error),
+    FlowParamsDeserialize(#[source] serde_saphyr::Error),
 
     /// Item does not exist in storage.
     #[error("Item does not exist in storage: `{}`.", path.display())]

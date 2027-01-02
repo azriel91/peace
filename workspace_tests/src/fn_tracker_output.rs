@@ -74,7 +74,7 @@ impl OutputWrite for FnTrackerOutput {
         P: Presentable,
     {
         let presentable_serialized =
-            serde_yaml::to_string(&presentable).map_err(rt_model::Error::PresentableSerialize)?;
+            serde_saphyr::to_string(&presentable).map_err(rt_model::Error::PresentableSerialize)?;
         self.fn_invocations.push(FnInvocation::new(
             "present",
             vec![Some(presentable_serialized)],

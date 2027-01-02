@@ -33,8 +33,8 @@ peace_item_model = { workspace = true, optional = true }
 peace_progress_model = { workspace = true, optional = true }
 peace_rt_model_core = { workspace = true }
 serde = { workspace = true }
+serde-saphyr = { workspace = true }
 serde_json = { workspace = true }
-serde_yaml = { workspace = true }
 tokio = { workspace = true, features = ["fs", "io-std"] }
 
 [target.'cfg(unix)'.dependencies]

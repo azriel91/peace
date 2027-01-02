@@ -36,8 +36,8 @@ peace_profile_model = { workspace = true }
 peace_progress_model = { workspace = true, optional = true }
 peace_resource_rt = { workspace = true }
 serde = { workspace = true }
+serde-saphyr = { workspace = true }
 serde_json = { workspace = true }
-serde_yaml = { workspace = true }
 thiserror = { workspace = true }
 type_reg = { workspace = true, features = ["resman"] }
 

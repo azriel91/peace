@@ -25,15 +25,15 @@ fn copy() {
 fn deserialize() {
     assert_eq!(
         ProgressLimit::Steps(3),
-        serde_yaml::from_str("!Steps 3\n").unwrap()
+        serde_saphyr::from_str("!steps 3\n").unwrap()
     )
 }
 
 #[test]
 fn serialize() {
     assert_eq!(
-        "!Steps 3\n",
-        serde_yaml::to_string(&ProgressLimit::Steps(3)).unwrap()
+        "steps: 3\n",
+        serde_saphyr::to_string(&ProgressLimit::Steps(3)).unwrap()
     )
 }
 

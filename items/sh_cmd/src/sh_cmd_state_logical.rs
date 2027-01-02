@@ -12,6 +12,7 @@ use peace::item_interaction_model::ItemLocationState;
 /// * If it has been executed, this is `Some(String)` captured from stdout.
 #[derive(Derivative, Serialize, Deserialize, Eq)]
 #[derivative(Clone, Debug, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum ShCmdStateLogical<Id> {
     /// The command is not executed.
     ///

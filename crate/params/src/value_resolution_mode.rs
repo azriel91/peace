@@ -16,6 +16,7 @@ use serde::{Deserialize, Serialize};
 // * `GoalStored`
 // * `ExecutionBeginning`
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ValueResolutionMode {
     /// Resolve values using example states.
     #[cfg(feature = "item_state_example")]

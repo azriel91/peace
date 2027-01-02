@@ -41,61 +41,61 @@ fn debug() {
 }
 
 #[test]
-fn serialize_stored() -> Result<(), serde_yaml::Error> {
+fn serialize_stored() -> Result<(), serde_saphyr::SerializeError> {
     let u8_spec = ValueSpec::<u8>::Stored;
     assert_eq!(
-        r#"Stored
+        r#"stored
 "#,
-        serde_yaml::to_string(&u8_spec)?,
+        serde_saphyr::to_string(&u8_spec)?,
     );
 
     Ok(())
 }
 
 #[test]
-fn serialize_value() -> Result<(), serde_yaml::Error> {
+fn serialize_value() -> Result<(), serde_saphyr::SerializeError> {
     let u8_spec: ValueSpec<u8> = 1u8.into();
     assert_eq!(
-        r#"!Value
-value: 1
+        r#"value:
+  value: 1
 "#,
-        serde_yaml::to_string(&u8_spec)?,
+        serde_saphyr::to_string(&u8_spec)?,
     );
 
     Ok(())
 }
 
 #[test]
-fn serialize_in_memory() -> Result<(), serde_yaml::Error> {
+fn serialize_in_memory() -> Result<(), serde_saphyr::SerializeError> {
     let u8_spec = ValueSpec::<u8>::InMemory;
     assert_eq!(
-        r#"InMemory
+        r#"in_memory
 "#,
-        serde_yaml::to_string(&u8_spec)?,
+        serde_saphyr::to_string(&u8_spec)?,
     );
 
     Ok(())
 }
 
 #[test]
-fn serialize_mapping_fn() -> Result<(), serde_yaml::Error> {
+fn serialize_mapping_fn() -> Result<(), serde_saphyr::SerializeError> {
     let u8_spec: ValueSpec<u8> = ValueSpec::<u8>::mapping_fn(None, TestMappingFns::MockSrcFromU8);
     assert_eq!(
-        r#"!MappingFn
-field_name: null
-mapping_fn_id: MockSrcFromU8
+        r#"mapping_fn:
+  field_name: null
+  mapping_fn_id: MockSrcFromU8
 "#,
-        serde_yaml::to_string(&u8_spec)?,
+        serde_saphyr::to_string(&u8_spec)?,
     );
 
     Ok(())
 }
 
 #[test]
-fn deserialize_stored() -> Result<(), serde_yaml::Error> {
+fn deserialize_stored() -> Result<(), serde_saphyr::Error> {
     assert!(matches!(
-        serde_yaml::from_str(
-            r#"Stored
+        serde_saphyr::from_str(
+            r#"stored
         "#
         )?,
         ValueSpec::<u8>::Stored
@@ -105,10 +105,10 @@ fn deserialize_stored() -> Result<(), serde_yaml::Error> {
 }
 
 #[test]
-fn deserialize_value() -> Result<(), serde_yaml::Error> {
+fn deserialize_value() -> Result<(), serde_saphyr::Error> {
     assert!(matches!(
-        serde_yaml::from_str(
-            r#"!Value
+        serde_saphyr::from_str(
+            r#"!value
 value: 1
 "#
         )?,
@@ -120,9 +120,9 @@ value: 1
 }
 
 #[test]
-fn deserialize_in_memory() -> Result<(), serde_yaml::Error> {
-    let deserialized = serde_yaml::from_str(
-        r#"InMemory
+fn deserialize_in_memory() -> Result<(), serde_saphyr::Error> {
+    let deserialized = serde_saphyr::from_str(
+        r#"in_memory
 "#,
     )?;
 
@@ -140,9 +140,9 @@ fn deserialize_in_memory() -> Result<(), serde_yaml::Error> {
 }
 
 #[test]
-fn deserialize_mapping_fn() -> Result<(), serde_yaml::Error> {
-    let deserialized = serde_yaml::from_str(
-        r#"!MappingFn
+fn deserialize_mapping_fn() -> Result<(), serde_saphyr::Error> {
+    let deserialized = serde_saphyr::from_str(
+        r#"!mapping_fn
 field_name: "serialized_field_name"
 mapping_fn_id: "U8NoneFromU8"
 "#,
@@ -186,9 +186,9 @@ fn is_usable_returns_true_when_mapping_fn_is_some() {
 }
 
 #[test]
-fn is_usable_returns_true_when_mapping_fn_is_deserialized() -> Result<(), serde_yaml::Error> {
-    let params_spec: ValueSpec<u8> = serde_yaml::from_str(
-        r#"!MappingFn
+fn is_usable_returns_true_when_mapping_fn_is_deserialized() -> Result<(), serde_saphyr::Error> {
+    let params_spec: ValueSpec<u8> = serde_saphyr::from_str(
+        r#"!mapping_fn
 field_name: null
 mapping_fn_id: U8NoneFromU8
 "#,
@@ -705,6 +705,7 @@ fn merge_mapping_fn_with_other_no_change() {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Sequence)]
 #[enum_iterator(crate = peace::enum_iterator)]
+#[serde(rename_all = "snake_case")]
 enum TestMappingFns {
     MockSrcFromU8,
     MockSrcFromU8AndU16,

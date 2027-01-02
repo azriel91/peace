@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 /// [`ItemLocationStateInProgress`]: crate::ItemLocationStateInProgress
 /// [`ProgressStatus`]: crate::ProgressStatus
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ItemLocationState {
     /// [`ItemLocation`] does not exist.
     ///

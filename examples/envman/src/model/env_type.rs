@@ -7,6 +7,7 @@ use crate::model::EnvTypeParseError;
 
 /// Type of environment: development or production.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum EnvType {
     /// Development environment that runs on `localhost`.
     Development,

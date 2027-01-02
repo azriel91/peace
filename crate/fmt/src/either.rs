@@ -21,6 +21,7 @@ use crate::{Presentable, Presenter};
 /// presentln!(output, &presentable);
 /// ```
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Either<A, B> {
     /// First branch of the type.
     Left(A),

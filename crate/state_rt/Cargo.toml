@@ -27,14 +27,13 @@ peace_item_model = { workspace = true }
 peace_resource_rt = { workspace = true }
 peace_rt_model = { workspace = true }
 peace_rt_model_core = { workspace = true }
-serde_yaml = { workspace = true }
-yaml_error_context_hack = { workspace = true, optional = true }
+serde-saphyr = { workspace = true }
+serde_json = { workspace = true }
 
 [features]
 default = []
 error_reporting = [
     "dep:miette",
-    "dep:yaml_error_context_hack",
     "peace_rt_model/error_reporting",
     "peace_rt_model_core/error_reporting",
 ]

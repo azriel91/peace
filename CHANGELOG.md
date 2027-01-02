@@ -7,6 +7,7 @@
 * Replace `dot_ix` with `disposition` for flow diagrams. ([#218], [#219])
 * Replace `leptos` with `dioxus`. The `ssr` feature is renamed to `server`. ([#218], [#219])
 * Update dependency versions. ([#218], [#219])
+* Replace `chrono` with `jiff`, and `serde_yaml` with `serde-saphyr`. Enums are serialized as `variant_name: value` instead of `!VariantName value`, with variant names in `snake_case`.
 
 [#208]: https://github.com/azriel91/peace/issues/208
 [#209]: https://github.com/azriel91/peace/pull/209

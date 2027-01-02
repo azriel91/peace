@@ -22,14 +22,14 @@ fn debug() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
-    assert_eq!("a: 1\n", serde_yaml::to_string(&TestStruct { a: 1 })?);
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
+    assert_eq!("a: 1\n", serde_saphyr::to_string(&TestStruct { a: 1 })?);
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
-    assert_eq!(TestStruct { a: 1 }, serde_yaml::from_str("a: 1\n")?);
+fn deserialize() -> Result<(), serde_saphyr::Error> {
+    assert_eq!(TestStruct { a: 1 }, serde_saphyr::from_str("a: 1\n")?);
     Ok(())
 }
 

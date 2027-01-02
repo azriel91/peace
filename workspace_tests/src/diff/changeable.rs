@@ -36,24 +36,22 @@ fn partial_eq() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     let changeable = Changeable::new(Tracked::<u8>::Unknown, Tracked::<u8>::Known(1));
 
     assert_eq!(
-        "from: Unknown\n\
-        to: !Known 1\n\
-        ",
-        serde_yaml::to_string(&changeable)?
+        "from: unknown\nto:\n  known: 1\n",
+        serde_saphyr::to_string(&changeable)?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
+fn deserialize() -> Result<(), serde_saphyr::Error> {
     assert!(matches!(
-        serde_yaml::from_str(
-            "from: Unknown\n\
-            to: !Known 1\n\
+        serde_saphyr::from_str(
+            "from: unknown\n\
+            to: !known 1\n\
             "
         )?,
         Changeable {

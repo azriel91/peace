@@ -80,7 +80,7 @@ fn deref_mut() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     let item_apply_partial_boxed = ItemApplyPartialBoxed::from(item_apply_partial());
     let data_type_wrapper = &item_apply_partial_boxed;
 
@@ -88,14 +88,16 @@ fn serialize() -> Result<(), serde_yaml::Error> {
         r#"state_current_stored: null
 state_current:
   logical: 1
-  physical: !Value 0
+  physical:
+    value: 0
 state_target:
   logical: 3
-  physical: !Tbd null
+  physical:
+    tbd: null
 state_diff: 2
-apply_check: ExecNotRequired
+apply_check: exec_not_required
 "#,
-        serde_yaml::to_string(data_type_wrapper)?
+        serde_saphyr::to_string(data_type_wrapper)?
     );
     Ok(())
 }

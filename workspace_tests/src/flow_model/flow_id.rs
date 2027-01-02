@@ -137,7 +137,7 @@ fn partial_eq_ne() -> Result<(), FlowIdInvalidFmt<'static>> {
 fn serialize() -> Result<(), Box<dyn std::error::Error>> {
     let flow_id = FlowId::new("flow_id")?;
 
-    assert_eq!("flow_id\n", serde_yaml::to_string(&flow_id)?);
+    assert_eq!("flow_id\n", serde_saphyr::to_string(&flow_id)?);
     Ok(())
 }
 
@@ -145,6 +145,6 @@ fn serialize() -> Result<(), Box<dyn std::error::Error>> {
 fn deserialize() -> Result<(), Box<dyn std::error::Error>> {
     let flow_id = FlowId::new("flow_id")?;
 
-    assert_eq!(flow_id, serde_yaml::from_str("flow_id")?);
+    assert_eq!(flow_id, serde_saphyr::from_str("flow_id")?);
     Ok(())
 }

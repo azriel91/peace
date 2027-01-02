@@ -621,14 +621,16 @@ mod color_always {
         assert_eq!(
             r#"---
 item_id: test_item_id
-progress_update: !Limit
-  Steps: 100
-msg_update: NoChange
+progress_update:
+  limit:
+    steps: 100
+msg_update: no_change
 ---
 item_id: test_item_id
-progress_update: !Delta
-  Inc: 21
-msg_update: NoChange"#,
+progress_update:
+  delta:
+    inc: 21
+msg_update: no_change"#,
             in_memory_term.contents()
         );
     }
@@ -688,8 +690,8 @@ msg_update: NoChange"#,
             })();
         };
         assert_eq!(
-            r#"{"item_id":"test_item_id","progress_update":{"Limit":{"Steps":100}},"msg_update":"NoChange"}
-{"item_id":"test_item_id","progress_update":{"Delta":{"Inc":21}},"msg_update":"NoChange"}"#,
+            r#"{"item_id":"test_item_id","progress_update":{"limit":{"steps":100}},"msg_update":"no_change"}
+{"item_id":"test_item_id","progress_update":{"delta":{"inc":21}},"msg_update":"no_change"}"#,
             in_memory_term.contents()
         );
     }
@@ -996,14 +998,16 @@ mod color_never {
         assert_eq!(
             r#"---
 item_id: test_item_id
-progress_update: !Limit
-  Steps: 100
-msg_update: NoChange
+progress_update:
+  limit:
+    steps: 100
+msg_update: no_change
 ---
 item_id: test_item_id
-progress_update: !Delta
-  Inc: 21
-msg_update: NoChange"#,
+progress_update:
+  delta:
+    inc: 21
+msg_update: no_change"#,
             in_memory_term.contents()
         );
     }
@@ -1063,8 +1067,8 @@ msg_update: NoChange"#,
             })();
         };
         assert_eq!(
-            r#"{"item_id":"test_item_id","progress_update":{"Limit":{"Steps":100}},"msg_update":"NoChange"}
-{"item_id":"test_item_id","progress_update":{"Delta":{"Inc":21}},"msg_update":"NoChange"}"#,
+            r#"{"item_id":"test_item_id","progress_update":{"limit":{"steps":100}},"msg_update":"no_change"}
+{"item_id":"test_item_id","progress_update":{"delta":{"inc":21}},"msg_update":"no_change"}"#,
             in_memory_term.contents()
         );
     }

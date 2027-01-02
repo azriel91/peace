@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 /// Diff between current (dest) and goal (src) state.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum BlankStateDiff {
     /// Value was added.
     Added {

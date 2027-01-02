@@ -10,6 +10,7 @@ use crate::items::{peace_aws_iam_policy::IamPolicyState, peace_aws_s3_bucket::S3
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize, Serialize, Sequence)]
 #[allow(non_camel_case_types)]
 #[enum_iterator(crate = peace::enum_iterator)]
+#[serde(rename_all = "snake_case")]
 pub enum EnvmanMappingFns {
     /// Returns the `IamRole` name from profile.
     IamRoleNameFromProfile_v0_1_0,

@@ -940,6 +940,7 @@ mod enum_params {
 
     #[derive(Derivative, Params, Serialize, Deserialize)]
     #[derivative(Clone, Debug)]
+    #[serde(rename_all = "snake_case")]
     pub enum EnumParams<Id> {
         Named {
             /// Source / goal value for the state.
@@ -2021,6 +2022,7 @@ mod enum_recursive_value {
     use peace::params::{Params, ParamsSpec, ValueSpec};
 
     #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+    #[serde(rename_all = "snake_case")]
     pub enum InnerValue<T>
     where
         T: Clone + Debug,
@@ -2030,6 +2032,7 @@ mod enum_recursive_value {
     }
 
     #[derive(Clone, Debug, Params, PartialEq, Eq, Serialize, Deserialize)]
+    #[serde(rename_all = "snake_case")]
     pub enum EnumRecursiveValue<T>
     where
         T: Clone + Debug + Send + Sync + 'static,
@@ -2283,6 +2286,7 @@ mod enum_recursive_marker_no_bounds {
     #[derive(Derivative, PartialEq, Eq, Serialize, Deserialize, Params)]
     #[derivative(Clone(bound = ""), Debug(bound = ""))]
     #[serde(bound = "")]
+    #[serde(rename_all = "snake_case")]
     pub enum InnerValue<Id> {
         Tuple(PhantomData<Id>),
         Named { marker: PhantomData<Id> },
@@ -2291,6 +2295,7 @@ mod enum_recursive_marker_no_bounds {
     #[derive(Derivative, PartialEq, Eq, Serialize, Deserialize, Params)]
     #[derivative(Clone(bound = ""), Debug(bound = ""))]
     #[serde(bound = "")]
+    #[serde(rename_all = "snake_case")]
     pub enum EnumRecursiveNoBounds<Id> {
         Tuple(InnerValue<Id>, u32),
         Named { src: InnerValue<Id>, dest: u32 },
@@ -2734,6 +2739,7 @@ pub(crate) use params_tests;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Sequence)]
 #[enum_iterator(crate = peace::enum_iterator)]
+#[serde(rename_all = "snake_case")]
 enum TestMappingFns {
     StringBFromU32,
     U32_456FromU32,

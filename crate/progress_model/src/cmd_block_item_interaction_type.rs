@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 /// Together with `ProgressStatus` and `ItemLocationState`, this is used to
 /// compute how an `ItemLocation` should be rendered to a user.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum CmdBlockItemInteractionType {
     /// Creates / modifies / deletes the item.
     ///

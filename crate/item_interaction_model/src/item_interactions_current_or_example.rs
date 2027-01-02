@@ -5,6 +5,7 @@ use crate::{ItemInteractionsCurrent, ItemInteractionsExample};
 /// [`ItemInteraction`]s constructed from parameters derived from at least some
 /// example state.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ItemInteractionsCurrentOrExample {
     /// [`ItemInteraction`]s constructed from parameters derived from fully
     /// known state.

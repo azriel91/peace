@@ -10,6 +10,7 @@ use peace::item_interaction_model::ItemLocationState;
 /// This is used to represent the state of the source file, as well as the
 /// destination file.
 #[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum FileDownloadStateLogical {
     /// File does not exist.
     None {

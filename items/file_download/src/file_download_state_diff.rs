@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 /// Diff between the current and goal downloaded file.
 #[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum FileDownloadStateDiff {
     /// File exists locally, but does not exist on server.
     Deleted {

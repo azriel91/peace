@@ -18,20 +18,23 @@ fn debug() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     let item_spec_info = ItemSpecInfo::new(item_id!("item_id"));
 
     assert_eq!(
         "item_id: item_id\n",
-        serde_yaml::to_string(&item_spec_info)?
+        serde_saphyr::to_string(&item_spec_info)?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
+fn deserialize() -> Result<(), serde_saphyr::Error> {
     let item_spec_info = ItemSpecInfo::new(item_id!("item_id"));
 
-    assert_eq!(item_spec_info, serde_yaml::from_str("item_id: item_id\n")?);
+    assert_eq!(
+        item_spec_info,
+        serde_saphyr::from_str("item_id: item_id\n")?
+    );
     Ok(())
 }

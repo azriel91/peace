@@ -165,13 +165,11 @@ async fn deserialize_stored_error_maps_byte_indices() -> Result<(), Box<dyn std:
                 states_file_source: _,
                 error_span,
                 error_message,
-                context_span,
                 error: _,
             } = *states_deserialize_error;
             assert_eq!(flow_id, flow_id_actual);
             assert_eq!(error_span_expected, error_span);
-            assert_eq!("a: invalid type: sequence, expected u32", error_message);
-            assert_eq!(None, context_span);
+            assert_eq!("expected string scalar", error_message);
         } else {
             panic!("Expected error to be `Error::StatesDeserialize {{ .. }}`, but was {error:?}");
         }

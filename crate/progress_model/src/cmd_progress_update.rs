@@ -8,6 +8,7 @@ use crate::{CmdBlockItemInteractionType, ItemLocationState, ProgressUpdateAndId}
 ///
 /// This is sent at the `CmdExecution` level.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum CmdProgressUpdate {
     /// A `CmdBlock` has started.
     CmdBlockStart {
@@ -16,11 +17,6 @@ pub enum CmdProgressUpdate {
         cmd_block_item_interaction_type: CmdBlockItemInteractionType,
     },
     /// `ProgressUpdateAndId` for a single item.
-    ///
-    /// # Design Note
-    ///
-    /// This isn't a tuple newtype as `serde_yaml` `0.9` is unable to serialize
-    /// newtype enum variants.
     ItemProgress {
         /// The update.
         progress_update_and_id: ProgressUpdateAndId,

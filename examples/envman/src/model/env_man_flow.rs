@@ -7,6 +7,7 @@ use crate::model::EnvManFlowParseError;
 
 /// Which flow to use: application upload or environment deploy.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum EnvManFlow {
     /// Upload the application to S3.
     AppUpload,

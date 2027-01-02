@@ -5,6 +5,7 @@ use peace_progress_model::ProgressLimit;
 
 /// Whether the `apply` function needs to be executed.
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ApplyCheck {
     /// Item is not in goal state.
     #[cfg(not(feature = "output_progress"))]

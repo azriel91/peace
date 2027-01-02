@@ -41,7 +41,7 @@ where
     where
         TS: Send + Sync,
     {
-        let states_serde = item_graph.states_serde::<serde_yaml::Value, _>(states);
+        let states_serde = item_graph.states_serde::<serde_json::Value, _>(states);
         storage
             .serialized_write(
                 #[cfg(not(target_arch = "wasm32"))]
@@ -182,15 +182,12 @@ where
                 #[cfg(feature = "error_reporting")]
                 {
                     use miette::NamedSource;
-                    use yaml_error_context_hack::ErrorAndContext;
+                    use peace_rt_model_core::YamlErrorReport;
 
                     let file_contents = std::fs::read_to_string(states_file_path).unwrap();
 
-                    let ErrorAndContext {
-                        error_span,
-                        error_message,
-                        context_span,
-                    } = ErrorAndContext::new(&file_contents, &error);
+                    let error_span = YamlErrorReport::source_offset(&error);
+                    let error_message = YamlErrorReport::error_message(&error);
                     let states_file_source =
                         NamedSource::new(states_file_path.to_string_lossy(), file_contents);
 
@@ -199,7 +196,6 @@ where
                         states_file_source,
                         error_span,
                         error_message,
-                        context_span,
                         error,
                     }))
                 }
@@ -253,15 +249,12 @@ where
                 #[cfg(feature = "error_reporting")]
                 {
                     use miette::NamedSource;
-                    use yaml_error_context_hack::ErrorAndContext;
+                    use peace_rt_model_core::YamlErrorReport;
 
                     let file_contents = std::fs::read_to_string(states_file_path).unwrap();
 
-                    let ErrorAndContext {
-                        error_span,
-                        error_message,
-                        context_span,
-                    } = ErrorAndContext::new(&file_contents, &error);
+                    let error_span = YamlErrorReport::source_offset(&error);
+                    let error_message = YamlErrorReport::error_message(&error);
                     let states_file_source =
                         NamedSource::new(states_file_path.to_string_lossy(), file_contents);
 
@@ -270,7 +263,6 @@ where
                         states_file_source,
                         error_span,
                         error_message,
-                        context_span,
                         error,
                     }))
                 }

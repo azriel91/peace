@@ -82,12 +82,16 @@ where
 
     #[cfg(feature = "item_state_example")]
     fn state_example(params: &Self::Params<'_>, _data: Self::Data<'_>) -> Self::State {
-        use chrono::Utc;
+        use jiff::Timestamp;
         use peace::cfg::state::Timestamped;
 
+        let name = params.name().to_string();
+        let timestamp = Timestamp::now();
+        let creation_date = Timestamped::Value(timestamp);
+
         S3BucketState::Some {
-            name: params.name().to_string(),
-            creation_date: Timestamped::Value(Utc::now()),
+            name,
+            creation_date,
         }
     }
 

@@ -35,6 +35,7 @@ use crate::{
 /// * `T`: The `Item::Params` type.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(bound = "T: Params")]
+#[serde(rename_all = "snake_case")]
 pub enum ParamsSpec<T>
 where
     T: Params,

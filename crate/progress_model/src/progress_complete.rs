@@ -16,6 +16,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// [rust#84277]: https://github.com/rust-lang/rust/issues/84277
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ProgressComplete {
     /// Execution completed successfully.
     Success,

@@ -71,12 +71,12 @@ impl Storage {
     ) -> Result<T, Error>
     where
         T: Serialize + DeserializeOwned + Send + Sync,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::Error) -> Error + Send,
     {
         if file_path.exists() {
             let t = self
                 .read_with_sync_api(thread_name, file_path, |file| {
-                    serde_yaml::from_reader::<_, T>(file).map_err(f_map_err)
+                    serde_saphyr::from_reader::<_, T>(file).map_err(f_map_err)
                 })
                 .await?;
 
@@ -103,12 +103,12 @@ impl Storage {
     ) -> Result<Option<T>, Error>
     where
         T: DeserializeOwned + Send + Sync,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::Error) -> Error + Send,
     {
         if file_path.exists() {
             let t = self
                 .read_with_sync_api(thread_name, file_path, |file| {
-                    serde_yaml::from_reader::<_, T>(file).map_err(f_map_err)
+                    serde_saphyr::from_reader::<_, T>(file).map_err(f_map_err)
                 })
                 .await?;
 
@@ -132,21 +132,39 @@ impl Storage {
         type_reg: &TypeReg<K, BoxDT>,
         file_path: &Path,
         f_map_err: F,
-    ) -> Result<Option<TypeMapOpt<K, BoxDT, UnknownEntriesSome<serde_yaml::Value>>>, Error>
+    ) -> Result<Option<TypeMapOpt<K, BoxDT, UnknownEntriesSome<serde_json::Value>>>, Error>
     where
         K: Clone + Debug + DeserializeOwned + Eq + Hash + Send + Sync + 'static,
         BoxDT: DataTypeWrapper + Send + 'static,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::Error) -> Error + Send,
     {
         if file_path.exists() {
             let type_map_opt = self
                 .read_with_sync_api(thread_name, file_path, |file| {
-                    let deserializer = serde_yaml::Deserializer::from_reader(file);
-                    let type_map_opt = type_reg
-                        .deserialize_map_opt_with_unknowns::<'_, serde_yaml::Value, _, _>(
-                            deserializer,
-                        )
-                        .map_err(f_map_err)?;
+                    // The deserializer borrows from a `String`, because
+                    // borrowing from a reader requires `type_reg` to be
+                    // `'static`.
+                    let contents = std::io::read_to_string(file).map_err(
+                        #[cfg_attr(coverage_nightly, coverage(off))]
+                        |error| {
+                            let path = file_path.to_path_buf();
+                            Error::Native(NativeError::FileRead { path, error })
+                        },
+                    )?;
+                    // Error reports show the source, so the error does not need
+                    // a snippet.
+                    let options = serde_saphyr::options! { with_snippet: false };
+                    let type_map_opt = serde_saphyr::with_deserializer_from_str_with_options(
+                        &contents,
+                        options,
+                        |deserializer| {
+                            type_reg
+                                .deserialize_map_opt_with_unknowns::<'_, serde_json::Value, _, _>(
+                                    deserializer,
+                                )
+                        },
+                    )
+                    .map_err(f_map_err)?;
 
                     Result::<_, Error>::Ok(type_map_opt)
                 })
@@ -175,10 +193,10 @@ impl Storage {
     ) -> Result<(), Error>
     where
         T: Serialize + Send + Sync,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::SerializeError) -> Error + Send,
     {
         self.write_with_sync_api(thread_name, file_path, |file| {
-            serde_yaml::to_writer(file, t).map_err(f_map_err)
+            serde_saphyr::to_io_writer(file, t).map_err(f_map_err)
         })
         .await?;
 
@@ -194,9 +212,9 @@ impl Storage {
     pub fn serialized_write_string<T, F>(&self, t: &T, f_map_err: F) -> Result<String, Error>
     where
         T: Serialize + Send + Sync,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::SerializeError) -> Error + Send,
     {
-        serde_yaml::to_string(t).map_err(f_map_err)
+        serde_saphyr::to_string(t).map_err(f_map_err)
     }
 
     /// Reads from a file, bridging to libraries that take a synchronous `Write`

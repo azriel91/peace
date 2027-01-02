@@ -27,11 +27,11 @@ fn deserialize() {
             progress_update: ProgressUpdate::Delta(ProgressDelta::Inc(3)),
             msg_update: ProgressMsgUpdate::NoChange,
         },
-        serde_yaml::from_str(
+        serde_saphyr::from_str(
             r#"item_id: test_item_id
-progress_update: !Delta
-  Inc: 3
-msg_update: NoChange
+progress_update: !delta
+  inc: 3
+msg_update: no_change
 "#
         )
         .unwrap()
@@ -42,11 +42,12 @@ msg_update: NoChange
 fn serialize() {
     assert_eq!(
         r#"item_id: test_item_id
-progress_update: !Delta
-  Inc: 3
-msg_update: NoChange
+progress_update:
+  delta:
+    inc: 3
+msg_update: no_change
 "#,
-        serde_yaml::to_string(&ProgressUpdateAndId {
+        serde_saphyr::to_string(&ProgressUpdateAndId {
             item_id: item_id!("test_item_id"),
             progress_update: ProgressUpdate::Delta(ProgressDelta::Inc(3)),
             msg_update: ProgressMsgUpdate::NoChange,
@@ -64,7 +65,7 @@ fn deserialize_json() {
             msg_update: ProgressMsgUpdate::NoChange,
         },
         serde_json::from_str(
-            r#"{"item_id":"test_item_id","progress_update":{"Delta":{"Inc":3}},"msg_update":"NoChange"}"#
+            r#"{"item_id":"test_item_id","progress_update":{"delta":{"inc":3}},"msg_update":"no_change"}"#
         )
         .unwrap()
     )
@@ -73,7 +74,7 @@ fn deserialize_json() {
 #[test]
 fn serialize_json() {
     assert_eq!(
-        r#"{"item_id":"test_item_id","progress_update":{"Delta":{"Inc":3}},"msg_update":"NoChange"}"#,
+        r#"{"item_id":"test_item_id","progress_update":{"delta":{"inc":3}},"msg_update":"no_change"}"#,
         serde_json::to_string(&ProgressUpdateAndId {
             item_id: item_id!("test_item_id"),
             progress_update: ProgressUpdate::Delta(ProgressDelta::Inc(3)),

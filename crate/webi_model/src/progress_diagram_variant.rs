@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 /// How to style the progress `InputDiagram`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ProgressDiagramVariant {
     /// Example `InputDiagram` diagram with no special styling.
     Example,

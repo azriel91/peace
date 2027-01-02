@@ -1370,6 +1370,7 @@ impl CmdCtxTypes for TestCctCmdCtxSpsf {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Sequence)]
 #[enum_iterator(crate = peace::enum_iterator)]
+#[serde(rename_all = "snake_case")]
 pub enum TestMappingFns {
     Vec1u8,
 }

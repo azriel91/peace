@@ -1,6 +1,6 @@
 use std::marker::PhantomData;
 
-use chrono::DateTime;
+use jiff::Timestamp;
 use peace::{
     cfg::{state::Timestamped, FnCtx},
     params::Params,
@@ -127,12 +127,17 @@ where
         // };
 
         if let Some(creation_date) = creation_date {
+            let name = name.to_string();
+            let seconds = creation_date.secs();
+            let subsec_nanos = creation_date.subsec_nanos();
+            let nanoseconds = i32::try_from(subsec_nanos)
+                .expect("Sub-second nanoseconds are less than one billion.");
+            let timestamp = Timestamp::new(seconds, nanoseconds)
+                .expect("S3 bucket creation date is within the `Timestamp` range.");
+            let creation_date = Timestamped::Value(timestamp);
             let state_current = S3BucketState::Some {
-                name: name.to_string(),
-                creation_date: Timestamped::Value(
-                    DateTime::from_timestamp(creation_date.secs(), creation_date.subsec_nanos())
-                        .unwrap(),
-                ),
+                name,
+                creation_date,
             };
 
             Ok(state_current)

@@ -6,6 +6,7 @@ use crate::{Equality, MaybeEq};
 
 /// Tracks the known state of a value.
 #[derive(Clone, Debug, Deserialize, Serialize, Eq)]
+#[serde(rename_all = "snake_case")]
 pub enum Tracked<T> {
     /// Value does not exist.
     None,

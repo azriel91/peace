@@ -29,17 +29,20 @@ fn debug() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     assert_eq!(
         "abc\n\
         ",
-        serde_yaml::to_string(&CodeInline::new("abc".into()))?
+        serde_saphyr::to_string(&CodeInline::new("abc".into()))?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
-    assert_eq!(CodeInline::new("abc".into()), serde_yaml::from_str("abc")?,);
+fn deserialize() -> Result<(), serde_saphyr::Error> {
+    assert_eq!(
+        CodeInline::new("abc".into()),
+        serde_saphyr::from_str("abc")?,
+    );
     Ok(())
 }

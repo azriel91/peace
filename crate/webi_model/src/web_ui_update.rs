@@ -13,6 +13,7 @@ cfg_if::cfg_if! {
 /// This is received by the `CmdExecution` task, processed into `InputDiagram`,
 /// and rendered by `dioxus`.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum WebUiUpdate {
     /// A `CmdBlock` has started.
     #[cfg(feature = "output_progress")]

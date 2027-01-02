@@ -7,6 +7,7 @@ use crate::items::peace_aws_iam_role::model::ManagedPolicyAttachment;
 
 /// Diff between current (dest) and goal (src) state.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
 pub enum IamRoleStateDiff {
     /// Role would be added.
     Added,

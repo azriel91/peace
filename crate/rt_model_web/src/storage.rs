@@ -366,10 +366,10 @@ impl Storage {
     ) -> Result<Option<T>, Error>
     where
         T: DeserializeOwned + Send + Sync,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::Error) -> Error + Send,
     {
         self.get_item_opt(path)?
-            .map(|s| serde_yaml::from_str::<T>(&s).map_err(f_map_err))
+            .map(|s| serde_saphyr::from_str::<T>(&s).map_err(f_map_err))
             .transpose()
     }
 
@@ -386,18 +386,27 @@ impl Storage {
         type_reg: &TypeReg<K, BoxDT>,
         path: &Path,
         f_map_err: F,
-    ) -> Result<Option<TypeMapOpt<K, BoxDT, UnknownEntriesSome<serde_yaml::Value>>>, Error>
+    ) -> Result<Option<TypeMapOpt<K, BoxDT, UnknownEntriesSome<serde_json::Value>>>, Error>
     where
         K: Clone + Debug + DeserializeOwned + Eq + Hash + Sync + 'static,
         BoxDT: DataTypeWrapper + 'static,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::Error) -> Error + Send,
     {
         self.get_item_opt(path)?
             .map(|s| {
-                let deserializer = serde_yaml::Deserializer::from_str(&s);
-                let type_map_opt = type_reg
-                    .deserialize_map_opt_with_unknowns::<'_, serde_yaml::Value, _, _>(deserializer)
-                    .map_err(f_map_err)?;
+                // Error reports show the source, so the error does not need a
+                // snippet.
+                let options = serde_saphyr::options! { with_snippet: false };
+                let type_map_opt = serde_saphyr::with_deserializer_from_str_with_options(
+                    &s,
+                    options,
+                    |deserializer| {
+                        type_reg.deserialize_map_opt_with_unknowns::<'_, serde_json::Value, _, _>(
+                            deserializer,
+                        )
+                    },
+                )
+                .map_err(f_map_err)?;
 
                 Ok(type_map_opt)
             })
@@ -419,9 +428,9 @@ impl Storage {
     ) -> Result<(), Error>
     where
         T: Serialize + Send + Sync,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::SerializeError) -> Error + Send,
     {
-        self.set_item(path, &serde_yaml::to_string(t).map_err(f_map_err)?)?;
+        self.set_item(path, &serde_saphyr::to_string(t).map_err(f_map_err)?)?;
 
         Ok(())
     }
@@ -435,9 +444,9 @@ impl Storage {
     pub fn serialized_write_string<T, F>(&self, t: &T, f_map_err: F) -> Result<String, Error>
     where
         T: Serialize + Send + Sync,
-        F: FnOnce(serde_yaml::Error) -> Error + Send,
+        F: FnOnce(serde_saphyr::SerializeError) -> Error + Send,
     {
-        serde_yaml::to_string(t).map_err(f_map_err)
+        serde_saphyr::to_string(t).map_err(f_map_err)
     }
 
     /// Deletes an item from the web storage.

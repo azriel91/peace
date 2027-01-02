@@ -31,6 +31,7 @@ use crate::{
 ///    resolving values for item params and params partials.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(bound = "T: Clone + Debug + DeserializeOwned + Serialize + Send + Sync + 'static")]
+#[serde(rename_all = "snake_case")]
 pub enum ValueSpec<T>
 where
     T: Clone + Debug + DeserializeOwned + Serialize + Send + Sync + 'static,

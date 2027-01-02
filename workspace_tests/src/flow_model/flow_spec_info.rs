@@ -145,7 +145,7 @@ graph_info:
       - 5
       - Data
 "#,
-        serde_yaml::to_string(&flow_spec_info)?
+        serde_saphyr::to_string(&flow_spec_info)?
     );
     Ok(())
 }
@@ -156,7 +156,7 @@ fn deserialize() -> Result<(), Box<dyn std::error::Error>> {
 
     assert_eq!(
         flow_spec_info,
-        serde_yaml::from_str(
+        serde_saphyr::from_str(
             r#"flow_id: flow_id
 graph_info:
   graph:

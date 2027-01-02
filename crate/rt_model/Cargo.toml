@@ -40,10 +40,9 @@ peace_resource_rt = { workspace = true }
 peace_rt_model_core = { workspace = true }
 peace_rt_model_hack = { workspace = true, optional = true }
 serde = { workspace = true }
-serde_yaml = { workspace = true }
+serde-saphyr = { workspace = true }
 tynm = { workspace = true }
 type_reg = { workspace = true, features = ["resman"] }
-yaml_error_context_hack = { workspace = true, optional = true }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 peace_rt_model_native = { workspace = true }
@@ -55,7 +54,6 @@ peace_rt_model_web = { workspace = true }
 default = []
 error_reporting = [
     "dep:miette",
-    "dep:yaml_error_context_hack",
     "peace_params/error_reporting",
     "peace_rt_model_hack/error_reporting",
 ]
