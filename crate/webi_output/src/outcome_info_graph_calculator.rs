@@ -1330,7 +1330,7 @@ fn node_id_mappings_and_hierarchy<'item_location>(
             let item_location = item_location_tree.item_location();
 
             // Probably won't go more than 8 deep.
-            let mut item_location_ancestors = SmallVec::<[&ItemLocation; 8]>::new();
+            let mut item_location_ancestors = SmallVec::<&ItemLocation, 8>::new();
             item_location_ancestors.push(item_location);
 
             let node_id = node_id_from_item_location(item_location_to_node_id_segments, || {
@@ -1458,7 +1458,7 @@ fn node_hierarchy_build_and_item_location_insert<'item_location>(
     item_location_tree: &'item_location ItemLocationTree,
     node_id_to_item_locations: &mut IndexMap<NodeId, &'item_location ItemLocation>,
     item_location_to_node_id_segments: &mut HashMap<&'item_location ItemLocation, String>,
-    item_location_ancestors: SmallVec<[&'item_location ItemLocation; 8]>,
+    item_location_ancestors: SmallVec<&'item_location ItemLocation, 8>,
     #[cfg(feature = "output_progress")] item_location_to_item_id_sets: &'item_location HashMap<
         ItemLocation,
         HashSet<ItemId>,
