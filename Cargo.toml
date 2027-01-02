@@ -221,7 +221,7 @@ tempfile = "3.27.0"
 thiserror = "2.0.31"
 tokio = "1.55"
 tokio-util = "0.7.20"
-tower-http = "0.6.11"
+tower-http = "0.7.1"
 tynm = "0.2.0"
 type_reg = { version = "0.9.0", features = ["debug", "untagged", "ordered"] }
 typed-builder = "0.23.2"
