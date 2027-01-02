@@ -19,8 +19,8 @@ impl WorkspaceDirsBuilder {
         app_name: &AppName,
         workspace_spec: WorkspaceSpec,
     ) -> Result<WorkspaceDirs, Error> {
-        // Written this way so that if we want to add a prefix, this would compile
-        // error.
+        // Written this way so that if we want to add a prefix, this would
+        // compile error.
         let workspace_dir = match workspace_spec {
             WorkspaceSpec::LocalStorage | WorkspaceSpec::SessionStorage => PathBuf::from("").into(),
         };

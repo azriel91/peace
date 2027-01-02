@@ -15,14 +15,14 @@ pub fn main() {
 #[cfg(feature = "error_reporting")]
 pub fn main() -> peace::miette::Result<(), peace::miette::Report> {
     // Important to return `peace::miette::Report` instead of calling
-    // `IntoDiagnostic::intoDiagnostic` on the `Error`, as that does not present the
-    // diagnostic contextual information to the user.
+    // `IntoDiagnostic::intoDiagnostic` on the `Error`, as that does not present
+    // the diagnostic contextual information to the user.
     //
     // See <https://docs.rs/miette/latest/miette/trait.IntoDiagnostic.html#warning>.
 
-    // The explicit mapping for `PeaceRtError` appears to be necessary to display
-    // the diagnostic information. i.e. `miette` does not automatically delegate to
-    // the #[diagnostic_source].
+    // The explicit mapping for `PeaceRtError` appears to be necessary to
+    // display the diagnostic information. i.e. `miette` does not automatically
+    // delegate to the #[diagnostic_source].
     //
     // This is fixed by <https://github.com/zkat/miette/pull/170>.
 

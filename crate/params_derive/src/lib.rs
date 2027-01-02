@@ -482,8 +482,8 @@ fn t_field_wise(
             parse_quote! {
                 #[doc="Specification of how to look up values for an item's parameters."]
             },
-            // `Clone` and `Debug` are implemented manually, so that type parameters do not receive
-            // the `Clone` and `Debug` bounds.
+            // `Clone` and `Debug` are implemented manually, so that type
+            // parameters do not receive the `Clone` and `Debug` bounds.
             parse_quote!(#[derive(serde::Serialize, serde::Deserialize)]),
         ],
         true,

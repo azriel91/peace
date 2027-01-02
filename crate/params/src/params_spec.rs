@@ -170,7 +170,8 @@ where
                 .and_then(|param_opt| param_opt.ok_or(BorrowFail::ValueNotFound));
 
                 params_resolved.or_else(|_e| {
-                    // Try resolve `T` again without the `value_resolution_ctx` wrapper.
+                    // Try resolve `T` again without the `value_resolution_ctx`
+                    // wrapper.
                     match resources.try_borrow::<T>() {
                         Ok(value) => Ok((*value).clone()),
                         Err(borrow_fail) => match borrow_fail {
@@ -233,7 +234,8 @@ where
                 .and_then(|param_opt| param_opt.ok_or(BorrowFail::ValueNotFound));
 
                 params_partial_resolved.map(T::Partial::from).or_else(|_e| {
-                    // Try resolve `T` again without the `value_resolution_ctx` wrapper.
+                    // Try resolve `T` again without the `value_resolution_ctx`
+                    // wrapper.
                     match resources.try_borrow::<T>() {
                         Ok(value) => Ok(T::Partial::from((*value).clone())),
                         Err(borrow_fail) => match borrow_fail {

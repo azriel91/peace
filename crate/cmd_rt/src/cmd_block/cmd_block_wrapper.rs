@@ -139,16 +139,17 @@ where
                         }
                     }
                 } else {
-                    // If possible, `CmdBlock` outcomes with item errors need to be mapped to
-                    // the `CmdExecution` outcome type, so we still return the item errors.
+                    // If possible, `CmdBlock` outcomes with item errors need to
+                    // be mapped to the `CmdExecution` outcome type, so we still
+                    // return the item errors.
                     //
-                    // e.g. `StatesCurrentMut` should be mapped into `StatesEnsured` when some
-                    // items fail to be ensured.
+                    // e.g. `StatesCurrentMut` should be mapped into
+                    // `StatesEnsured` when some items fail to be ensured.
                     //
-                    // Note, when discovering current and goal states for diffing, and an item
-                    // error occurs, mapping the partially accumulated `(StatesCurrentMut,
-                    // StatesGoalMut)` into `StateDiffs` may or may not be semantically
-                    // meaningful.
+                    // Note, when discovering current and goal states for
+                    // diffing, and an item error occurs, mapping the partially
+                    // accumulated `(StatesCurrentMut, StatesGoalMut)` into
+                    // `StateDiffs` may or may not be semantically meaningful.
 
                     let stream_outcome = stream_outcome.map(self.fn_partial_exec_handler);
                     Err(CmdBlockError::ItemError {

@@ -446,7 +446,9 @@ fn field_generics_maybe(ty: &Type) -> Vec<GenericParam> {
         Type::FnPtr(fn_ptr) => {
             let output_types = match &fn_ptr.output {
                 ReturnType::Default => Vec::new(),
-                ReturnType::Type(_r_arrow, return_type) => field_generics_maybe(return_type.as_ref()),
+                ReturnType::Type(_r_arrow, return_type) => {
+                    field_generics_maybe(return_type.as_ref())
+                }
             };
 
             fn_ptr
@@ -469,8 +471,9 @@ fn field_generics_maybe(ty: &Type) -> Vec<GenericParam> {
                 if let PathArguments::AngleBracketed(inner_args) = &segment.arguments {
                     if inner_args.args.is_empty() {
                         if type_path.path.segments.len() == 1 {
-                            // Return this type if there's no leading double colon, because a
-                            // leading double colon means it cannot be a type parameter.
+                            // Return this type if there's no leading double
+                            // colon, because a leading double colon means it
+                            // cannot be a type parameter.
                             vec![parse_quote!(#ty)]
                         } else {
                             Vec::new()
@@ -499,8 +502,9 @@ fn field_generics_maybe(ty: &Type) -> Vec<GenericParam> {
                             .collect::<Vec<GenericParam>>()
                     }
                 } else if type_path.path.segments.len() == 1 {
-                    // Return this type if there's no leading double colon, because a
-                    // leading double colon means it cannot be a type parameter.
+                    // Return this type if there's no leading double colon,
+                    // because a leading double colon means it cannot be a type
+                    // parameter.
                     vec![parse_quote!(#ty)]
                 } else {
                     Vec::new()
@@ -681,8 +685,9 @@ pub fn field_ty_to_ref_ty(field_ty: &Type, field_var: &proc_macro2::TokenStream)
                                     ref_mut_expr: parse_quote!(self.#field_var.as_deref_mut()),
                                 };
                             } else if inner_type_name == "PathBuf" {
-                                // It's more useful to return a `&mut PathBuf` instead of a `&mut
-                                // Path`, as `PathBuf` has `.push()`.
+                                // It's more useful to return a `&mut PathBuf`
+                                // instead of a `&mut Path`, as `PathBuf` has
+                                // `.push()`.
                                 return RefTypeAndExpr {
                                     ref_type: parse_quote!(Option<&Path>),
                                     ref_mut_type: parse_quote!(Option<&mut PathBuf>),

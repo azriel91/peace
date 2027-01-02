@@ -196,8 +196,9 @@ where
                         // <BucketName>the-bucket-name</BucketName>
                         // ```
                         //
-                        // This is really an issue with AWS, where they still show the
-                        // bucket even though it *has* been deleted. See:
+                        // This is really an issue with AWS, where they still
+                        // show the bucket even though it *has* been deleted.
+                        // See:
                         //
                         // <https://serverfault.com/questions/969962/how-to-remove-orphaned-s3-bucket>
                         delete_bucket_result

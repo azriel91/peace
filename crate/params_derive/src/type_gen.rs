@@ -440,16 +440,16 @@ impl TypeGen {
         // match self {
         //     Self::Variant1 => f.debug_struct("Variant1").finish(),
         //     Self::Variant2 => f.debug_tuple("Variant2").finish(),
-        //     Self::Variant3 { .. } => f.debug_struct("Variant3").field(..).finish(),
-        // }
+        //     Self::Variant3 { .. } =>
+        // f.debug_struct("Variant3").field(..).finish(), }
         let self_ident = Ident::new("Self", Span::call_site());
 
         let variant_debug_arms =
             variants
                 .iter()
                 .fold(proc_macro2::TokenStream::new(), |mut tokens, variant| {
-                    // This differs from `crate::util::fields_deconstruct` in that
-                    // this retains `PhantomData` fields.
+                    // This differs from `crate::util::fields_deconstruct` in
+                    // that this retains `PhantomData` fields.
                     let variant_fields = fields_deconstruct_retain(&variant.fields, true);
 
                     let variant_fields_debug = Self::fields_debug(&variant.ident, &variant.fields);

@@ -9,6 +9,7 @@ pub struct FlowDiagram {
     ///
     /// Empty when the SVG could not be generated.
     pub svg: String,
-    /// Number that is different for every SVG that the server renders, e.g. `3`.
+    /// Number that is different for every SVG that the server renders, e.g.
+    /// `3`.
     pub revision: u64,
 }

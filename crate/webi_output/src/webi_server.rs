@@ -52,7 +52,8 @@ impl WebiServer {
     ///
     /// ## Parameters
     ///
-    /// * `socket_addr`: IP address and port to listen on, e.g. `127.0.0.1:7890`.
+    /// * `socket_addr`: IP address and port to listen on, e.g.
+    ///   `127.0.0.1:7890`.
     /// * `app`: Top level component of the web application.
     /// * `flow_webi_fns`: Functions to calculate diagrams and execute commands.
     ///
@@ -80,11 +81,8 @@ impl WebiServer {
             cmd_exec_to_webi_ctx.clone(),
             flow_id,
         );
-        let cmd_execution_listener_task = Self::cmd_execution_listener(
-            cmd_exec_request_rx,
-            cmd_exec_to_webi_ctx,
-            flow_webi_fns,
-        );
+        let cmd_execution_listener_task =
+            Self::cmd_execution_listener(cmd_exec_request_rx, cmd_exec_to_webi_ctx, flow_webi_fns);
 
         tokio::try_join!(webi_server_task, cmd_execution_listener_task).map(|((), ())| ())
     }
@@ -123,7 +121,8 @@ impl WebiServer {
         } = cmd_exec_to_webi_ctx;
 
         // TODO: remove this mock?
-        // Should we have one WebiOutput for the whole server? doesn't seem right.
+        // Should we have one WebiOutput for the whole server? doesn't seem
+        // right.
         let (web_ui_update_tx, _web_ui_update_rx) = mpsc::channel(128);
         let mut webi_output_mock = WebiOutput::new(web_ui_update_tx);
         let flow_spec_info = flow.flow_spec_info();
@@ -158,24 +157,25 @@ impl WebiServer {
         .await;
 
         let flow_id = flow.flow_id();
-                        FlowDiagramsUpdater::flow_diagram_update(
-                            &flow_progress_example_diagrams,
-                            flow_id.clone(),
-                            flow_progress_example_input_diagram,
-                        );
-                        FlowDiagramsUpdater::flow_diagram_update(
-                            &flow_outcome_example_diagrams,
-                            flow_id.clone(),
-                            flow_outcome_example_input_diagram,
-                        );
+        FlowDiagramsUpdater::flow_diagram_update(
+            &flow_progress_example_diagrams,
+            flow_id.clone(),
+            flow_progress_example_input_diagram,
+        );
+        FlowDiagramsUpdater::flow_diagram_update(
+            &flow_outcome_example_diagrams,
+            flow_id.clone(),
+            flow_outcome_example_input_diagram,
+        );
 
         let (cmd_exec_join_handle_tx, mut cmd_exec_join_handle_rx) = mpsc::channel(128);
 
         let cmd_execution_starter_task = async move {
             let mut cmd_execution_id_next = CmdExecutionId::new(0u64);
             while let Some(cmd_exec_request) = cmd_exec_request_rx.recv().await {
-                // Note: If we don't have a large enough buffer, we might drop updates,
-                // which may mean a node appears to still be in progress when it has completed.
+                // Note: If we don't have a large enough buffer, we might drop
+                // updates, which may mean a node appears to still be in
+                // progress when it has completed.
                 let (web_ui_update_tx, web_ui_update_rx) = mpsc::channel(1024);
                 let webi_output = WebiOutput::new(web_ui_update_tx);
 
@@ -283,10 +283,7 @@ impl WebiServer {
 
                         #[cfg(feature = "output_progress")]
                         let flow_progress_actual_input_diagram =
-                            ProgressDiagramCalculator::calculate(
-                                flow_ref,
-                                &item_progress_statuses,
-                            );
+                            ProgressDiagramCalculator::calculate(flow_ref, &item_progress_statuses);
 
                         FlowDiagramsUpdater::flow_diagram_update(
                             &flow_progress_actual_diagrams,
@@ -364,8 +361,8 @@ impl WebiServer {
 
                 // tokio::join!(web_ui_update_task, cmd_exec_join_task);
 
-                // TODO: spawn task and go back to waiting, instead of waiting for this task, or
-                // drop the txes
+                // TODO: spawn task and go back to waiting, instead of waiting
+                // for this task, or drop the txes
                 web_ui_update_task.await;
             }
         };

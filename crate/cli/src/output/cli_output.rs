@@ -385,7 +385,8 @@ where
                         ProgressStatus::UserPending => console::style("{bar:40.75}"),
                         ProgressStatus::Complete(progress_complete) => match progress_complete {
                             // Ideally we just use `"{bar:40.35}"`,
-                            // and the `ProgressBar` renders the filled green bar.
+                            // and the `ProgressBar` renders the filled green
+                            // bar.
                             //
                             // However, it's still rendered as blue because
                             // the `ProgressBar` is abandoned before getting one
@@ -411,9 +412,9 @@ where
                         ProgressStatus::UserPending => console::style("{spinner:40.75}"),
                         ProgressStatus::Complete(progress_complete) => match progress_complete {
                             // Ideally we just use `"{spinner:40.35}"`,
-                            // and the `ProgressBar` renders the filled green spinner.
-                            // However, for a spinner, it just renders it empty for some
-                            // reason.
+                            // and the `ProgressBar` renders the filled green
+                            // spinner. However, for a spinner, it just renders
+                            // it empty for some reason.
                             ProgressComplete::Success => {
                                 console::style(SPINNER_FULL).color256(GREEN_LIGHT)
                             }
@@ -641,8 +642,10 @@ where
                 // Don't need to write anything, as `indicatif` handles output
                 // to terminal.
 
-                // * Need to update progress bar colour on the first delta (grey to blue)
-                // * Need to update progress bar colour on finish (blue to green)
+                // * Need to update progress bar colour on the first delta (grey
+                //   to blue)
+                // * Need to update progress bar colour on finish (blue to
+                //   green)
                 // * Need to update progress bar colour on error (blue to red)
 
                 if let Some(message) = progress_tracker.message().cloned() {
@@ -661,7 +664,8 @@ where
                         progress_bar.abandon();
                     }
                     ProgressUpdate::Limit(_progress_limit) => {
-                        // Note: `progress_tracker` also carries the `progress_limit`
+                        // Note: `progress_tracker` also carries the
+                        // `progress_limit`
                         self.progress_bar_style_update(progress_tracker);
                     }
                     ProgressUpdate::Delta(_delta) => {
@@ -670,8 +674,8 @@ where
                         //
                         // We don't have the previous status though.
                         //
-                        // TODO: Is this too much of a performance hit, and we send another message
-                        // for spinners?
+                        // TODO: Is this too much of a performance hit, and we
+                        // send another message for spinners?
                         self.progress_bar_style_update(progress_tracker);
                     }
                     ProgressUpdate::Complete(progress_complete) => match progress_complete {
@@ -693,11 +697,11 @@ where
             CliProgressFormat::Outcome => {
                 let progress_bar = progress_tracker.progress_bar();
                 match self.outcome_format {
-                    // Note: outputting yaml for Text output, because we aren't sending much
-                    // progress information.
+                    // Note: outputting yaml for Text output, because we aren't
+                    // sending much progress information.
                     //
-                    // We probably need to send more information in the `ProgressUpdate`, i.e. which
-                    // item it came from.
+                    // We probably need to send more information in the
+                    // `ProgressUpdate`, i.e. which item it came from.
                     OutputFormat::Text | OutputFormat::Yaml => {
                         let _progress_display_unused =
                             serde_yaml::to_string(progress_update_and_id).map(|t_serialized| {

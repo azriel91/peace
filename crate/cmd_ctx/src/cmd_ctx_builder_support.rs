@@ -331,12 +331,13 @@ impl CmdCtxBuilderSupport {
         // Combine provided and stored params specs. Provided params specs take
         // precedence.
         //
-        // We construct a new TypeMap because we want to make sure params specs are
-        // serialized in order of the items in the graph.
+        // We construct a new TypeMap because we want to make sure params specs
+        // are serialized in order of the items in the graph.
         let item_graph = flow.graph();
         let mut params_specs = ParamsSpecs::with_capacity(item_graph.node_count());
 
-        // Collected erroneous data -- parameters may have been valid in the past, but:
+        // Collected erroneous data -- parameters may have been valid in the
+        // past, but:
         //
         // * item IDs may have changed.
         // * items may have been removed, but params specs remain.
@@ -349,9 +350,9 @@ impl CmdCtxBuilderSupport {
             item_graph.iter_insertion().for_each(|item_rt| {
                 let item_id = item_rt.id();
 
-                // Removing the entry from stored params specs is deliberate, so filtering for
-                // stored params specs that no longer have a corresponding item are
-                // detected.
+                // Removing the entry from stored params specs is deliberate, so
+                // filtering for stored params specs that no longer have a
+                // corresponding item are detected.
                 let params_spec_provided = params_specs_provided.shift_remove_entry(item_id);
                 let params_spec_stored = params_specs_stored.shift_remove_entry(item_id);
 
@@ -373,8 +374,9 @@ impl CmdCtxBuilderSupport {
                 };
 
                 if let Some((item_id, params_spec_boxed)) = params_spec_to_use {
-                    // Field wise `ParamsSpec`s may contain `ValueSpec::Stored` for fields
-                    // which never had specifications, which are unusable.
+                    // Field wise `ParamsSpec`s may contain `ValueSpec::Stored`
+                    // for fields which never had specifications, which are
+                    // unusable.
                     if params_spec_boxed.is_usable() {
                         params_specs.insert_raw(item_id, params_spec_boxed);
                     } else {
@@ -386,8 +388,8 @@ impl CmdCtxBuilderSupport {
                 }
             });
 
-            // Stored parameters whose IDs do not correspond to any item IDs in the
-            // graph. May be empty.
+            // Stored parameters whose IDs do not correspond to any item IDs in
+            // the graph. May be empty.
             params_specs_stored_mismatches = Some(params_specs_stored);
         } else {
             item_graph.iter_insertion().for_each(|item_rt| {
@@ -404,8 +406,8 @@ impl CmdCtxBuilderSupport {
             });
         }
 
-        // Provided parameters whose IDs do not correspond to any item IDs in the
-        // graph.
+        // Provided parameters whose IDs do not correspond to any item IDs in
+        // the graph.
         let params_specs_provided_mismatches = params_specs_provided;
 
         let params_no_issues = item_ids_with_no_params_specs.is_empty()

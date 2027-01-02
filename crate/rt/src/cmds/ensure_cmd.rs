@@ -156,8 +156,8 @@ where
         } = cmd_ctx.fields_mut();
         let item_graph = flow.graph();
 
-        // We shouldn't serialize current or goal if we returned from an interruption /
-        // error handler.
+        // We shouldn't serialize current or goal if we returned from an
+        // interruption / error handler.
         let cmd_outcome = cmd_outcome
             .map_async(|ensure_exec_change| async move {
                 match ensure_exec_change {
@@ -281,11 +281,12 @@ where
         // i.e. is it part of `ApplyFns::exec`'s contract to return the state.
         //
         // * It may be duplication of code.
-        // * `FileDownloadItem` needs to know the ETag from the last request, which:
+        // * `FileDownloadItem` needs to know the ETag from the last request,
+        //   which:
         //     - in `StatesCurrentFn` comes from `StatesCurrent`
         //     - in `EnsureCmd` comes from `Ensured`
-        // * `ShCmdItem` doesn't return the state in the apply script, so in the item we
-        //   run the state current script after the apply exec script.
+        // * `ShCmdItem` doesn't return the state in the apply script, so in the
+        //   item we run the state current script after the apply exec script.
 
         Ok(ensure_exec_change)
     }

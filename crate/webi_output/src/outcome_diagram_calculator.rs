@@ -63,11 +63,18 @@ impl OutcomeDiagramCalculator {
                 mapping_fn_reg,
                 resources,
             ),
-            OutcomeDiagramVariant::Current { .. } => flow
-                .item_locations_and_interactions_current(params_specs, mapping_fn_reg, resources),
+            OutcomeDiagramVariant::Current { .. } => flow.item_locations_and_interactions_current(
+                params_specs,
+                mapping_fn_reg,
+                resources,
+            ),
         };
 
-        calculate_input_diagram(flow, outcome_diagram_variant, item_locations_and_interactions)
+        calculate_input_diagram(
+            flow,
+            outcome_diagram_variant,
+            item_locations_and_interactions,
+        )
     }
 }
 
@@ -143,8 +150,8 @@ where
     input_diagram.thing_layout_edges = thing_layout_edges;
     input_diagram.theme_default.base_styles = theme_styles;
 
-    // The `css` of an `InputDiagram` replaces the `css` of the base diagram, so the
-    // base keyframes are included.
+    // The `css` of an `InputDiagram` replaces the `css` of the base diagram, so
+    // the base keyframes are included.
     let css_base = InputDiagram::base().css;
     let css_base = css_base.as_str();
     let css = format!("{css_base}{CSS_NODE_KEYFRAMES}");
@@ -217,7 +224,10 @@ fn theme_styles_augment(
     thing_id_to_item_locations: &IndexMap<ThingId<'static>, &ItemLocation>,
     theme_styles: &mut ThemeStyles<'static>,
     #[cfg(feature = "output_progress")] outcome_diagram_variant: &OutcomeDiagramVariant,
-    #[cfg(feature = "output_progress")] thing_id_to_item_id_sets: &HashMap<ThingId<'static>, HashSet<&ItemId>>,
+    #[cfg(feature = "output_progress")] thing_id_to_item_id_sets: &HashMap<
+        ThingId<'static>,
+        HashSet<&ItemId>,
+    >,
 ) {
     // Use light styling for `ItemLocationType::Group` nodes.
     let mut css_class_partials_light = CssClassPartials::with_capacity(10);
@@ -251,8 +261,9 @@ fn theme_styles_augment(
                             Some(css_class_partials)
                         }
                         _ => {
-                            // Not all hosts should be styled light -- only the ones that are top
-                            // level. i.e. if the host is inside a group, then it should likely be
+                            // Not all hosts should be styled light -- only the
+                            // ones that are top level. i.e. if the host is
+                            // inside a group, then it should likely be
                             // styled darker.
                             if item_location_trees
                                 .iter()
@@ -284,29 +295,36 @@ fn theme_styles_augment(
                         } = outcome_diagram_variant
                         {
                             let cmd_block_item_interaction_type = *cmd_block_item_interaction_type;
-                            // 1. For each of the item IDs that referred to this node
+                            // 1. For each of the item IDs that referred to this
+                            //    node
                             thing_id_to_item_id_sets
                                 .get(thing_id)
                                 // 2. Look up their statuses
                                 .and_then(|referrer_item_ids| {
-                                    // When we have multiple referrers referring to the same item
-                                    // location, we need to prioritize `ItemLocationState::Exists`
+                                    // When we have multiple referrers referring
+                                    // to the same item location, we need to
+                                    // prioritize `ItemLocationState::Exists`
                                     // over `ItemLocationState::NotExists`.
                                     //
                                     // This is because:
                                     //
-                                    // * For ensure, a predecessor would have created the item
-                                    //   beforehand, so we don't want a successor's `NotExists`
-                                    //   state to hide the node. e.g. a file download before
-                                    //   uploading it somewhere else.
+                                    // * For ensure, a predecessor would have
+                                    //   created the item beforehand, so we
+                                    //   don't want a successor's `NotExists`
+                                    //   state to hide the node. e.g. a file
+                                    //   download before uploading it somewhere
+                                    //   else.
                                     //
-                                    // * For clean, the successor's destination would be removed,
-                                    //   but not its source. e.g. the upload would remove the
-                                    //   destination file, and not the source, which would later be
-                                    //   removed by the predecessor.
+                                    // * For clean, the successor's destination
+                                    //   would be removed, but not its source.
+                                    //   e.g. the upload would remove the
+                                    //   destination file, and not the source,
+                                    //   which would later be removed by the
+                                    //   predecessor.
                                     //
-                                    // Which means we need to prioritize the styles from the most
-                                    // recent completed / in-progress `referrer_item_id`.
+                                    // Which means we need to prioritize the
+                                    // styles from the most recent completed /
+                                    // in-progress `referrer_item_id`.
                                     let (ControlFlow::Continue(item_location_state)
                                     | ControlFlow::Break(item_location_state)) = referrer_item_ids
                                         .iter()
@@ -536,13 +554,12 @@ fn process_item_interaction_push<'item_location>(
         edge_visibility,
     } = item_interaction_ctx;
     // Use the innermost node from the interaction.
-    // The `ThingId` for the item location is the longest thing ID that contains all
-    // of the `thing_id_segment`s of the selected item location's ancestors.
+    // The `ThingId` for the item location is the longest thing ID that contains
+    // all of the `thing_id_segment`s of the selected item location's ancestors.
     let thing_id_from = {
-        let thing_id_from =
-            thing_id_from_item_location(item_location_to_thing_id_segments, || {
-                item_interaction_push.location_from().iter()
-            });
+        let thing_id_from = thing_id_from_item_location(item_location_to_thing_id_segments, || {
+            item_interaction_push.location_from().iter()
+        });
 
         thing_id_with_ancestor_find(thing_id_to_item_locations, thing_id_from)
     };
@@ -827,7 +844,8 @@ fn thing_id_mappings_and_hierarchy<'item_location>(
             {
                 let referrer_item_ids = item_location_to_item_id_sets.get(item_location);
                 if let Some(referrer_item_ids) = referrer_item_ids {
-                    if let Some(node_referrer_item_ids) = thing_id_to_item_id_sets.get_mut(&thing_id)
+                    if let Some(node_referrer_item_ids) =
+                        thing_id_to_item_id_sets.get_mut(&thing_id)
                     {
                         node_referrer_item_ids.extend(referrer_item_ids);
                     } else {
@@ -874,7 +892,9 @@ where
         |capacity_acc, item_location_ancestor| {
             let thing_id_segment = item_location_to_thing_id_segments
                 .entry(item_location_ancestor)
-                .or_insert_with(move || thing_id_segment_from_item_location(item_location_ancestor));
+                .or_insert_with(move || {
+                    thing_id_segment_from_item_location(item_location_ancestor)
+                });
 
             capacity_acc + thing_id_segment.len() + 3
         },
@@ -901,8 +921,8 @@ where
 /// Returns a `&str` segment that can be used as part of the `ThingId` for the
 /// given [`ItemLocation`].
 ///
-/// An [`ItemLocation`]'s [`ThingId`] needs to be joined with the parent segments
-/// from its ancestors, otherwise two different `path__path_to_file`
+/// An [`ItemLocation`]'s [`ThingId`] needs to be joined with the parent
+/// segments from its ancestors, otherwise two different `path__path_to_file`
 /// [`ItemLocation`]s may be accidentally merged.
 fn thing_id_segment_from_item_location(item_location: &ItemLocation) -> String {
     let item_location_type = match item_location.r#type() {
@@ -925,8 +945,8 @@ fn thing_id_segment_from_item_location(item_location: &ItemLocation) -> String {
     format!("{item_location_type}___{name_transformed}")
 }
 
-/// Recursively constructs the `ThingHierarchy` and populates a map to facilitate
-/// calculation of `InputDiagram` representing `ItemLocation`s.
+/// Recursively constructs the `ThingHierarchy` and populates a map to
+/// facilitate calculation of `InputDiagram` representing `ItemLocation`s.
 ///
 /// Each `Node` corresponds to one `ItemLocation`.
 ///
@@ -1036,8 +1056,8 @@ impl DiagramEdges {
 
     /// Positions `thing_id_to` after `thing_id_from`.
     ///
-    /// Interaction edges don't affect where `disposition` places things, so this
-    /// is needed to lay things out by how they interact.
+    /// Interaction edges don't affect where `disposition` places things, so
+    /// this is needed to lay things out by how they interact.
     fn layout_edge_insert(
         &mut self,
         edge_group_id: &EdgeGroupId<'static>,

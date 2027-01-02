@@ -25,7 +25,14 @@ pub struct FlowWebiFns<E, CmdExecReqT> {
     pub outcome_input_diagram_fn: Box<
         dyn Fn(
             &mut WebiOutput,
-            Box<dyn Fn(&Flow<E>, &ParamsSpecs, &MappingFnReg, &Resources<SetUp>) -> InputDiagram<'static>>,
+            Box<
+                dyn Fn(
+                    &Flow<E>,
+                    &ParamsSpecs,
+                    &MappingFnReg,
+                    &Resources<SetUp>,
+                ) -> InputDiagram<'static>,
+            >,
         ) -> LocalBoxFuture<InputDiagram<'static>>,
     >,
     /// Function to spawn a `CmdExecution`.
@@ -56,7 +63,13 @@ where
                     Box<
                         dyn Fn(
                             &mut WebiOutput,
-                            Box<dyn Fn(&Flow<E>, &ParamsSpecs, &Resources<SetUp>) -> InputDiagram<'static>>,
+                            Box<
+                                dyn Fn(
+                                    &Flow<E>,
+                                    &ParamsSpecs,
+                                    &Resources<SetUp>,
+                                ) -> InputDiagram<'static>,
+                            >,
                         ) -> LocalBoxFuture<InputDiagram<'static>>,
                     >
                 ),

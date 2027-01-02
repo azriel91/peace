@@ -89,7 +89,8 @@ impl FlowSpecInfo {
                     .things
                     .insert(thing_id.clone(), thing_hierarchy);
 
-                // Note: This does not have to be the ID, it can be a human readable name.
+                // Note: This does not have to be the ID, it can be a human
+                // readable name.
                 let thing_name = item_spec_info.item_id.to_string();
                 input_diagram
                     .thing_names
@@ -116,8 +117,8 @@ impl FlowSpecInfo {
 
         input_diagram.thing_dependencies = progress_thing_dependencies(graph_info);
 
-        // The `css` of an `InputDiagram` replaces the `css` of the base diagram, so
-        // the base keyframes are included.
+        // The `css` of an `InputDiagram` replaces the `css` of the base
+        // diagram, so the base keyframes are included.
         #[cfg(feature = "output_progress")]
         {
             let css_base = InputDiagram::base().css;
@@ -177,9 +178,7 @@ fn item_progress_css_class_partials_add(
 /// For progress graphs, an edge is rendered between pairs of predecessor and
 /// successor items, regardless of whether their dependency is `Edge::Logic`
 /// (adjacent) or `Edge::Contains` (nested).
-fn progress_thing_dependencies(
-    graph_info: &GraphInfo<ItemSpecInfo>,
-) -> ThingDependencies<'static> {
+fn progress_thing_dependencies(graph_info: &GraphInfo<ItemSpecInfo>) -> ThingDependencies<'static> {
     graph_info.iter_insertion_with_indices().fold(
         ThingDependencies::with_capacity(graph_info.node_count()),
         |mut thing_dependencies, (node_index, item_spec_info)| {
@@ -192,8 +191,8 @@ fn progress_thing_dependencies(
                     // * are contained by parents nodes
                     // * reference data from parent nodes
                     //
-                    // are both represented by forward edges, since this is their sequential
-                    // ordering.
+                    // are both represented by forward edges, since this is
+                    // their sequential ordering.
                     if matches!(
                         graph_info.edge_weight(edge_index).copied(),
                         Some(Edge::Logic | Edge::Contains)
@@ -205,8 +204,7 @@ fn progress_thing_dependencies(
                 })
                 .for_each(|child_node_index| {
                     let thing_id = item_spec_info_to_thing_id(item_spec_info);
-                    let child_thing_id =
-                        item_spec_info_to_thing_id(&graph_info[child_node_index]);
+                    let child_thing_id = item_spec_info_to_thing_id(&graph_info[child_node_index]);
                     let edge_group_id = format!("{thing_id}__{child_thing_id}");
                     let edge_group_id = Id::try_from(edge_group_id).expect(
                         "Expected concatenated `peace` `ItemId`s to be valid `disposition` `Id`s.",
@@ -224,7 +222,7 @@ fn progress_thing_dependencies(
 
 fn item_spec_info_to_thing_id(item_spec_info: &ItemSpecInfo) -> ThingId<'static> {
     let item_id = item_spec_info.item_id.to_string();
-    let id = Id::try_from(item_id)
-        .expect("Expected `peace` `ItemId`s to be valid `disposition` `Id`s.");
+    let id =
+        Id::try_from(item_id).expect("Expected `peace` `ItemId`s to be valid `disposition` `Id`s.");
     ThingId::from(id)
 }

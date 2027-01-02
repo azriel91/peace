@@ -25,8 +25,8 @@ impl TarXStateDiffFn {
                 (Some(current_metadata), Some(goal_metadata)) => {
                     match current_metadata.path().cmp(goal_metadata.path()) {
                         Ordering::Less => {
-                            // extracted file name is smaller than file name in tar
-                            // meaning extracted file has been removed.
+                            // extracted file name is smaller than file name in
+                            // tar meaning extracted file has been removed.
                             removed.push(current_metadata.clone());
 
                             current_metadata_opt = current_metadata_iter.next();
@@ -38,7 +38,8 @@ impl TarXStateDiffFn {
                                 .cmp(&goal_metadata.modified_time())
                             {
                                 Ordering::Less | Ordering::Greater => {
-                                    // Should we not overwrite if destination file is greater?
+                                    // Should we not overwrite if destination
+                                    // file is greater?
                                     modified.push(goal_metadata.clone());
 
                                     current_metadata_opt = current_metadata_iter.next();
@@ -52,8 +53,8 @@ impl TarXStateDiffFn {
                             }
                         }
                         Ordering::Greater => {
-                            // extracted file name is greater than file name in tar
-                            // meaning tar file is newly added.
+                            // extracted file name is greater than file name in
+                            // tar meaning tar file is newly added.
                             added.push(goal_metadata.clone());
 
                             goal_metadata_opt = goal_metadata_iter.next();

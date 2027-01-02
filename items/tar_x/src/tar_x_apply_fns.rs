@@ -90,8 +90,8 @@ where
         )?;
 
         // TODO: Optimize by unpacking only the entries that changed.
-        // Probably store entries in `IndexMap`s, then look them up to determine if they
-        // need to be unpacked.
+        // Probably store entries in `IndexMap`s, then look them up to determine
+        // if they need to be unpacked.
         //
         // Then we can send proper progress updates via `fn_ctx.progress_tx`.
         if tar_path.exists() {
@@ -120,7 +120,8 @@ where
             removed,
         } = diff
         {
-            // Remove files that are not in the tar, but are in the destination directory.
+            // Remove files that are not in the tar, but are in the destination
+            // directory.
             futures::stream::iter(removed.iter())
                 .map(|file_metadata| Result::<_, TarXError>::Ok(file_metadata.path()))
                 .try_for_each_concurrent(None, |entry_path| async move {

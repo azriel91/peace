@@ -117,8 +117,8 @@ where
         _data: ShCmdData<'_, Id>,
     ) -> Result<Self::State, ShCmdError> {
         let state_goal_sh_cmd = params.state_goal_sh_cmd();
-        // Maybe we should support reading different exit statuses for an `Ok(None)`
-        // value.
+        // Maybe we should support reading different exit statuses for an
+        // `Ok(None)` value.
         ShCmdExecutor::exec(state_goal_sh_cmd).await
     }
 

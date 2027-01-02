@@ -113,11 +113,11 @@ impl<E> Flow<E> {
     {
         // Build the flattened hierarchy.
         //
-        // Regardless of how nested each `ItemLocation` is, the map will have an entry
-        // for it.
+        // Regardless of how nested each `ItemLocation` is, the map will have an
+        // entry for it.
         //
-        // The entry key is the `ItemLocation`, and the values are a list of its direct
-        // descendent `ItemLocation`s.
+        // The entry key is the `ItemLocation`, and the values are a list of its
+        // direct descendent `ItemLocation`s.
         //
         // This means a lot of cloning of `ItemLocation`s.
 
@@ -129,8 +129,9 @@ impl<E> Flow<E> {
             // * 2 `ItemLocationAncestors`s for from, 2 for to.
             // * Some may have more, but we also combine `ItemLocation`s.
             //
-            // After the `ItemLocationTree`s are constructed, we'll have an accurate
-            // number, but they are being constructed at the same time as this map.
+            // After the `ItemLocationTree`s are constructed, we'll have an
+            // accurate number, but they are being constructed at the same time
+            // as this map.
             #[cfg(feature = "output_progress")]
             item_location_to_item_id_sets: HashMap::with_capacity(self.graph().node_count() * 4),
         };
@@ -285,11 +286,11 @@ impl<E> Flow<E> {
     {
         // Build the flattened hierarchy.
         //
-        // Regardless of how nested each `ItemLocation` is, the map will have an entry
-        // for it.
+        // Regardless of how nested each `ItemLocation` is, the map will have an
+        // entry for it.
         //
-        // The entry key is the `ItemLocation`, and the values are a list of its direct
-        // descendent `ItemLocation`s.
+        // The entry key is the `ItemLocation`, and the values are a list of its
+        // direct descendent `ItemLocation`s.
         //
         // This means a lot of cloning of `ItemLocation`s.
 
@@ -301,8 +302,9 @@ impl<E> Flow<E> {
             // * 2 `ItemLocationAncestors`s for from, 2 for to.
             // * Some may have more, but we also combine `ItemLocation`s.
             //
-            // After the `ItemLocationTree`s are constructed, we'll have an accurate
-            // number, but they are being constructed at the same time as this map.
+            // After the `ItemLocationTree`s are constructed, we'll have an
+            // accurate number, but they are being constructed at the same time
+            // as this map.
             #[cfg(feature = "output_progress")]
             item_location_to_item_id_sets: HashMap::with_capacity(self.graph().node_count() * 4),
         };
@@ -328,7 +330,8 @@ impl<E> Flow<E> {
                         mut item_location_to_item_id_sets,
                     } = item_interactions_ctx;
 
-                    // TODO: we need to hide the nodes if they came from `Example`.
+                    // TODO: we need to hide the nodes if they came from
+                    // `Example`.
                     let item_interactions_current_or_example =
                         match item_interactions_current_or_example {
                             ItemInteractionsCurrentOrExample::Current(
@@ -545,8 +548,8 @@ fn item_location_descendents_insert(
     item_location_direct_descendents: &mut BTreeMap<ItemLocation, BTreeSet<ItemLocation>>,
     item_location_ancestors: &[ItemLocation],
 ) {
-    // Each subsequent `ItemLocation` in `location_from` is a child of the previous
-    // `ItemLocation`.
+    // Each subsequent `ItemLocation` in `location_from` is a child of the
+    // previous `ItemLocation`.
     let item_location_iter = item_location_ancestors.iter();
     let item_location_child_iter = item_location_ancestors.iter().skip(1);
 

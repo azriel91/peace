@@ -29,7 +29,8 @@ impl S3BucketStateDiffFn {
                         s3_bucket_name_goal: s3_bucket_name_goal.to_string(),
                     }
                 } else {
-                    // We don't care about the creation date, as existence is sufficient.
+                    // We don't care about the creation date, as existence is
+                    // sufficient.
                     S3BucketStateDiff::InSyncExists
                 }
             }

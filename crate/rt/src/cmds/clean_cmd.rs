@@ -172,8 +172,8 @@ where
         } = cmd_ctx.fields_mut();
         let item_graph = flow.graph();
 
-        // We shouldn't serialize current if we returned from an interruption / error
-        // handler.
+        // We shouldn't serialize current if we returned from an interruption /
+        // error handler.
         let cmd_outcome = cmd_outcome
             .map_async(|clean_exec_change| async move {
                 match clean_exec_change {
@@ -229,12 +229,12 @@ where
                 ));
 
             cmd_execution_builder = match apply_stored_state_sync {
-                // Data modelling doesn't work well here -- for `CleanCmd` we don't check if the
-                // `goal` state is in sync before cleaning, as the target state is `state_clean`
-                // instead of `state_goal`.
+                // Data modelling doesn't work well here -- for `CleanCmd` we
+                // don't check if the `goal` state is in sync before cleaning,
+                // as the target state is `state_clean` instead of `state_goal`.
                 ApplyStoredStateSync::None | ApplyStoredStateSync::Goal => cmd_execution_builder,
-                // Similar to the above, we only discover `state_current` even if both are requested
-                // to be in sync.
+                // Similar to the above, we only discover `state_current` even
+                // if both are requested to be in sync.
                 ApplyStoredStateSync::Current | ApplyStoredStateSync::Both => cmd_execution_builder
                     .with_cmd_block(CmdBlockWrapper::new(
                         ApplyStateSyncCheckCmdBlock::current(),
@@ -269,11 +269,12 @@ where
         // i.e. is it part of `ApplyFns::exec`'s contract to return the state.
         //
         // * It may be duplication of code.
-        // * `FileDownloadItem` needs to know the ETag from the last request, which:
+        // * `FileDownloadItem` needs to know the ETag from the last request,
+        //   which:
         //     - in `StatesCurrentFn` comes from `StatesCurrent`
         //     - in `CleanCmd` comes from `Cleaned`
-        // * `ShCmdItem` doesn't return the state in the apply script, so in the item we
-        //   run the state current script after the apply exec script.
+        // * `ShCmdItem` doesn't return the state in the apply script, so in the
+        //   item we run the state current script after the apply exec script.
 
         Ok(cmd_outcome)
     }

@@ -226,8 +226,8 @@ impl Storage {
         )?;
         let mut sync_io_bridge = SyncIoBridge::new(BufReader::new(file));
 
-        // `tokio::task::spawn_blocking` doesn't work because it needs the closure's
-        // environment to be `'static`
+        // `tokio::task::spawn_blocking` doesn't work because it needs the
+        // closure's environment to be `'static`
         let t = std::thread::scope(move |s| {
             std::thread::Builder::new()
                 .name(thread_name)
@@ -276,8 +276,8 @@ impl Storage {
         )?;
         let mut sync_io_bridge = SyncIoBridge::new(BufWriter::new(file));
 
-        // `tokio::task::spawn_blocking` doesn't work because it needs the closure's
-        // environment to be `'static`
+        // `tokio::task::spawn_blocking` doesn't work because it needs the
+        // closure's environment to be `'static`
         let t = std::thread::scope(move |s| {
             std::thread::Builder::new()
                 .name(thread_name)
@@ -285,8 +285,8 @@ impl Storage {
                     let t = f(&mut sync_io_bridge)?;
 
                     sync_io_bridge.flush().map_err(
-                        // Tests currently don't cover file system failure cases,
-                        // e.g. disk space limits.
+                        // Tests currently don't cover file system failure
+                        // cases, e.g. disk space limits.
                         #[cfg_attr(coverage_nightly, coverage(off))]
                         |error| {
                             let path = file_path.to_path_buf();

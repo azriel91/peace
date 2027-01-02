@@ -95,16 +95,16 @@ where
             progress_sender.tick(ProgressMsgUpdate::Set(String::from(message)));
         }
 
-        // let head_bucket_result = client.head_bucket().bucket(name).send().await;
-        // let s3_bucket_exists = match head_bucket_result {
-        //     Ok(_head_bucket_output) => true,
+        // let head_bucket_result =
+        // client.head_bucket().bucket(name).send().await; let s3_bucket_exists
+        // = match head_bucket_result {     Ok(_head_bucket_output) => true,
         //     Err(error) => match &error {
         //         SdkError::ServiceError(service_error) => {
         //             dbg!(&service_error);
 
-        //             // If your user does not have permissions, AWS SDK Rust does not
-        // return an             // access denied error. It just returns "Error"
-        // with no other information.             //
+        //             // If your user does not have permissions, AWS SDK Rust
+        // does not return an             // access denied error. It just
+        // returns "Error" with no other information.             //
         //             // https://github.com/awslabs/aws-sdk-rust/issues/227
 
         //             match service_error.err().kind {

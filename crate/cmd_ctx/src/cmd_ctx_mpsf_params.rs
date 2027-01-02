@@ -530,8 +530,8 @@ where
         // Call each `Item`'s initialization function.
         let mut resources = CmdCtxBuilderSupport::item_graph_setup(item_graph, resources).await?;
 
-        // Needs to come before `state_example`, because params resolution may need
-        // some resources to be inserted for `state_example` to work.
+        // Needs to come before `state_example`, because params resolution may
+        // need some resources to be inserted for `state_example` to work.
         resources.merge(resources_override.into_inner());
 
         let cmd_ctx_mpsf = CmdCtxMpsf {

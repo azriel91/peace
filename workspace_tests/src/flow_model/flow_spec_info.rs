@@ -38,8 +38,7 @@ fn to_progress_input_diagram() -> Result<(), Box<dyn std::error::Error>> {
             .theme_default
             .base_styles
             .get(&IdOrDefaults::Id(id));
-        let style_aliases_applied =
-            css_class_partials.map(CssClassPartials::style_aliases_applied);
+        let style_aliases_applied = css_class_partials.map(CssClassPartials::style_aliases_applied);
         assert_eq!(Some(&[StyleAlias::CircleMd][..]), style_aliases_applied);
     });
 

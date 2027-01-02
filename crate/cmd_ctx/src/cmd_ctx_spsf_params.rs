@@ -474,8 +474,8 @@ where
             peace_rt_model::CmdProgressTracker::new(multi_progress, progress_trackers)
         };
 
-        // Needs to come before `state_example`, because params resolution may need
-        // some resources to be inserted for `state_example` to work.
+        // Needs to come before `state_example`, because params resolution may
+        // need some resources to be inserted for `state_example` to work.
         resources.merge(resources_override.into_inner());
 
         // Fetching state example inserts it into resources.

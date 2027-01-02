@@ -332,8 +332,8 @@ mod color_always {
         // Remove when we properly tick progress updates in `ApplyCmd`.
         progress_bar.disable_steady_tick();
 
-        // We can't inspect `ProgressStyle`'s fields, so we have to render the progress
-        // and compare the output.
+        // We can't inspect `ProgressStyle`'s fields, so we have to render the
+        // progress and compare the output.
         assert_eq!(
             "\u{1b}[38;5;15m1.\u{1b}[0m \u{1b}[38;5;75mtest_item_id\u{1b}[0m",
             progress_bar.prefix()
@@ -713,8 +713,8 @@ mod color_never {
         // Remove when we properly tick progress updates in `ApplyCmd`.
         progress_bar.disable_steady_tick();
 
-        // We can't inspect `ProgressStyle`'s fields, so we have to render the progress
-        // and compare the output.
+        // We can't inspect `ProgressStyle`'s fields, so we have to render the
+        // progress and compare the output.
         assert_eq!("1. test_item_id", progress_bar.prefix());
         let CliOutputTarget::InMemory(in_memory_term) = cli_output.progress_target() else {
             ({

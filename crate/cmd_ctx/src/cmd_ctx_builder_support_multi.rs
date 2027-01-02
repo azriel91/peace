@@ -237,8 +237,8 @@ where
     ) -> Result<Vec<Profile>, peace_rt_model_core::Error> {
         let profiles = Vec::new();
 
-        // TODO: Not supported yet -- needs a `Storage` abstraction over both native an
-        // web assembly.
+        // TODO: Not supported yet -- needs a `Storage` abstraction over both
+        // native an web assembly.
 
         Ok(profiles)
     }
@@ -378,8 +378,8 @@ where
                     )
                     .await?;
 
-                // For mapping fns, we still need the developer to provide the params spec
-                // so that multi-profile diffs can be done.
+                // For mapping fns, we still need the developer to provide the
+                // params spec so that multi-profile diffs can be done.
                 let profile = profile.clone();
                 let params_specs = match (params_specs_stored, params_specs_provided) {
                     (None, None) => {
