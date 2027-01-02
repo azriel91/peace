@@ -11,12 +11,15 @@ use peace_webi_model::{WebUiUpdate, WebiError};
 use tokio::{io::AsyncWriteExt, sync::mpsc};
 use tower_http::services::ServeDir;
 
-use crate::{CmdExecSpawnCtx, CmdExecToLeptosCtx, FlowWebiFns, WebiOutput};
+use crate::{
+    flow_diagrams_updater::FlowDiagramsUpdater, CmdExecSpawnCtx, CmdExecToLeptosCtx, FlowWebiFns,
+    WebiOutput,
+};
 
 #[cfg(feature = "item_interactions")]
-use crate::OutcomeInfoGraphCalculator;
+use crate::OutcomeDiagramCalculator;
 #[cfg(feature = "item_interactions")]
-use peace_webi_model::OutcomeInfoGraphVariant;
+use peace_webi_model::OutcomeDiagramVariant;
 
 #[cfg(feature = "output_progress")]
 use std::collections::HashMap;
@@ -25,7 +28,7 @@ use std::collections::HashMap;
 use peace_progress_model::CmdBlockItemInteractionType;
 
 #[cfg(feature = "output_progress")]
-use crate::ProgressInfoGraphCalculator;
+use crate::ProgressDiagramCalculator;
 
 /// Maximum number of `CmdExecReqT`s to queue up.
 const CMD_EXEC_REQUEST_CHANNEL_LIMIT: usize = 1024;
@@ -89,22 +92,22 @@ impl WebiServer {
         //
         // 1. Listen for params specs
         // 2. Instantiate `CmdCtx`
-        // 3. Calculate example `info_graph`s
-        // 4. Insert into `FlowInfoGraphs`.
+        // 3. Calculate example `InputDiagram`s
+        // 4. Insert into `FlowDiagrams`.
         let FlowWebiFns {
             flow,
-            outcome_info_graph_fn,
+            outcome_input_diagram_fn,
             cmd_exec_spawn_fn,
         } = flow_webi_fns;
-        let outcome_info_graph_fn = &outcome_info_graph_fn;
+        let outcome_input_diagram_fn = &outcome_input_diagram_fn;
         #[cfg(feature = "output_progress")]
         let item_count = flow.graph().node_count();
 
         let CmdExecToLeptosCtx {
-            flow_progress_example_info_graphs,
-            flow_progress_actual_info_graphs,
-            flow_outcome_example_info_graphs,
-            flow_outcome_actual_info_graphs,
+            flow_progress_example_diagrams,
+            flow_progress_actual_diagrams,
+            flow_outcome_example_diagrams,
+            flow_outcome_actual_diagrams,
             mut cmd_exec_interrupt_txs,
             cmd_execution_id: cmd_execution_id_arc,
         } = cmd_exec_to_leptos_ctx;
@@ -114,46 +117,47 @@ impl WebiServer {
         let (web_ui_update_tx, _web_ui_update_rx) = mpsc::channel(128);
         let mut webi_output_mock = WebiOutput::new(web_ui_update_tx);
         let flow_spec_info = flow.flow_spec_info();
-        let flow_progress_example_info_graph = flow_spec_info.to_progress_info_graph();
-        let flow_outcome_example_info_graph = outcome_info_graph_fn(
+        let flow_progress_example_input_diagram = flow_spec_info.to_progress_input_diagram();
+        let flow_outcome_example_input_diagram = outcome_input_diagram_fn(
             &mut webi_output_mock,
             Box::new(|flow, params_specs, mapping_fn_reg, resources| {
                 #[cfg(all(feature = "item_interactions", feature = "item_state_example"))]
                 {
-                    OutcomeInfoGraphCalculator::calculate::<E>(
+                    OutcomeDiagramCalculator::calculate::<E>(
                         flow,
                         params_specs,
                         mapping_fn_reg,
                         resources,
-                        OutcomeInfoGraphVariant::Example,
+                        OutcomeDiagramVariant::Example,
                     )
                 }
 
                 #[cfg(not(all(feature = "item_interactions", feature = "item_state_example")))]
                 {
-                    use dot_ix_model::info_graph::InfoGraph;
+                    use disposition_input_model::InputDiagram;
 
                     let _flow = flow;
                     let _params_specs = params_specs;
                     let _mapping_fn_reg = mapping_fn_reg;
                     let _resources = resources;
 
-                    InfoGraph::default()
+                    InputDiagram::new()
                 }
             }),
         )
         .await;
 
         let flow_id = flow.flow_id();
-        if let Ok(mut flow_progress_example_info_graphs) = flow_progress_example_info_graphs.lock()
-        {
-            flow_progress_example_info_graphs
-                .insert(flow_id.clone(), flow_progress_example_info_graph);
-        }
-        if let Ok(mut flow_outcome_example_info_graphs) = flow_outcome_example_info_graphs.lock() {
-            flow_outcome_example_info_graphs
-                .insert(flow_id.clone(), flow_outcome_example_info_graph);
-        }
+                        FlowDiagramsUpdater::flow_diagram_update(
+                            &flow_progress_example_diagrams,
+                            flow_id.clone(),
+                            flow_progress_example_input_diagram,
+                        );
+                        FlowDiagramsUpdater::flow_diagram_update(
+                            &flow_outcome_example_diagrams,
+                            flow_id.clone(),
+                            flow_outcome_example_input_diagram,
+                        );
 
         let (cmd_exec_join_handle_tx, mut cmd_exec_join_handle_rx) = mpsc::channel(128);
 
@@ -214,15 +218,15 @@ impl WebiServer {
                     eprintln!("Unable to insert cmd_execution_id to run: {cmd_execution_id:?}");
                 }
 
-                let flow_progress_actual_info_graphs = flow_progress_actual_info_graphs.clone();
-                let flow_outcome_actual_info_graphs = flow_outcome_actual_info_graphs.clone();
+                let flow_progress_actual_diagrams = flow_progress_actual_diagrams.clone();
+                let flow_outcome_actual_diagrams = flow_outcome_actual_diagrams.clone();
 
                 #[cfg(not(feature = "output_progress"))]
                 let flow_spec_info = flow_spec_info.clone();
                 #[cfg(feature = "output_progress")]
                 let flow_ref = &flow;
 
-                // Update `InfoGraph`s every time `progress_update` is sent.
+                // Update `InputDiagram`s every time `progress_update` is sent.
                 let web_ui_update_task = async move {
                     // Keep track of item execution progress.
                     #[cfg(feature = "output_progress")]
@@ -264,29 +268,28 @@ impl WebiServer {
                         }
 
                         #[cfg(not(feature = "output_progress"))]
-                        let flow_progress_actual_info_graph =
-                            flow_spec_info.to_progress_info_graph();
+                        let flow_progress_actual_input_diagram =
+                            flow_spec_info.to_progress_input_diagram();
 
                         #[cfg(feature = "output_progress")]
-                        let flow_progress_actual_info_graph =
-                            ProgressInfoGraphCalculator::calculate(
+                        let flow_progress_actual_input_diagram =
+                            ProgressDiagramCalculator::calculate(
                                 flow_ref,
                                 &item_progress_statuses,
                             );
 
-                        if let Ok(mut flow_progress_actual_info_graphs) =
-                            flow_progress_actual_info_graphs.lock()
-                        {
-                            flow_progress_actual_info_graphs
-                                .insert(cmd_execution_id, flow_progress_actual_info_graph);
-                        }
+                        FlowDiagramsUpdater::flow_diagram_update(
+                            &flow_progress_actual_diagrams,
+                            cmd_execution_id,
+                            flow_progress_actual_input_diagram,
+                        );
 
                         #[cfg(feature = "output_progress")]
                         let item_location_states_snapshot = item_location_states.clone();
                         #[cfg(feature = "output_progress")]
                         let item_progress_statuses_snapshot = item_progress_statuses.clone();
 
-                        let flow_outcome_actual_info_graph = outcome_info_graph_fn(
+                        let flow_outcome_actual_input_diagram = outcome_input_diagram_fn(
                             &mut webi_output,
                             Box::new(move |flow, params_specs, mapping_fn_reg, resources| {
                                 #[cfg(feature = "output_progress")]
@@ -297,12 +300,12 @@ impl WebiServer {
 
                                 #[cfg(feature = "item_interactions")]
                                 {
-                                    OutcomeInfoGraphCalculator::calculate::<E>(
+                                    OutcomeDiagramCalculator::calculate::<E>(
                                         flow,
                                         params_specs,
                                         mapping_fn_reg,
                                         resources,
-                                        OutcomeInfoGraphVariant::Current {
+                                        OutcomeDiagramVariant::Current {
                                             #[cfg(feature = "output_progress")]
                                             cmd_block_item_interaction_type,
                                             #[cfg(feature = "output_progress")]
@@ -315,24 +318,23 @@ impl WebiServer {
 
                                 #[cfg(not(feature = "item_interactions"))]
                                 {
-                                    use dot_ix_model::info_graph::InfoGraph;
+                                    use disposition_input_model::InputDiagram;
 
                                     let _flow = flow;
                                     let _params_specs = params_specs;
                                     let _resources = resources;
 
-                                    InfoGraph::default()
+                                    InputDiagram::new()
                                 }
                             }),
                         )
                         .await;
 
-                        if let Ok(mut flow_outcome_actual_info_graphs) =
-                            flow_outcome_actual_info_graphs.lock()
-                        {
-                            flow_outcome_actual_info_graphs
-                                .insert(cmd_execution_id, flow_outcome_actual_info_graph);
-                        }
+                        FlowDiagramsUpdater::flow_diagram_update(
+                            &flow_outcome_actual_diagrams,
+                            cmd_execution_id,
+                            flow_outcome_actual_input_diagram,
+                        );
                     }
                 };
 
@@ -433,10 +435,10 @@ impl WebiServer {
                 move || {
                     // Add global state here if necessary
                     let CmdExecToLeptosCtx {
-                        flow_progress_example_info_graphs,
-                        flow_progress_actual_info_graphs,
-                        flow_outcome_example_info_graphs,
-                        flow_outcome_actual_info_graphs,
+                        flow_progress_example_diagrams,
+                        flow_progress_actual_diagrams,
+                        flow_outcome_example_diagrams,
+                        flow_outcome_actual_diagrams,
                         cmd_exec_interrupt_txs,
                         cmd_execution_id,
                     } = cmd_exec_to_leptos_ctx.clone();
@@ -445,10 +447,10 @@ impl WebiServer {
 
                     leptos::context::provide_context(flow_id);
                     leptos::context::provide_context(flow_id_set);
-                    leptos::context::provide_context(flow_progress_example_info_graphs.clone());
-                    leptos::context::provide_context(flow_progress_actual_info_graphs.clone());
-                    leptos::context::provide_context(flow_outcome_example_info_graphs.clone());
-                    leptos::context::provide_context(flow_outcome_actual_info_graphs.clone());
+                    leptos::context::provide_context(flow_progress_example_diagrams.clone());
+                    leptos::context::provide_context(flow_progress_actual_diagrams.clone());
+                    leptos::context::provide_context(flow_outcome_example_diagrams.clone());
+                    leptos::context::provide_context(flow_outcome_actual_diagrams.clone());
                     leptos::context::provide_context(cmd_exec_interrupt_txs.clone());
                     leptos::context::provide_context(cmd_execution_id.clone());
                     leptos::context::provide_context(cmd_exec_request_tx.clone());

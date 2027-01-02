@@ -21,7 +21,7 @@ test = false
 
 [dependencies]
 cfg-if = { workspace = true }
-dot_ix_model = { workspace = true }
+disposition_input_model = { workspace = true }
 indexmap = { workspace = true, features = ["serde"] }
 leptos_config = { workspace = true }
 miette = { workspace = true, optional = true }

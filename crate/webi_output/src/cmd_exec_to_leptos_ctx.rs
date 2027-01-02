@@ -8,28 +8,28 @@ use peace_cmd_model::CmdExecutionId;
 use peace_flow_model::FlowId;
 use tokio::sync::mpsc;
 
-use peace_webi_model::{FlowOutcomeInfoGraphs, FlowProgressInfoGraphs};
+use peace_webi_model::{FlowOutcomeDiagrams, FlowProgressDiagrams};
 
 /// The shared memory to write to to communicate between the `CmdExecution`s and
 /// `leptos`.
 #[derive(Clone, Debug, Default)]
 pub struct CmdExecToLeptosCtx {
-    /// The example progress `InfoGraph` for all `CmdExecution`s.
+    /// The example progress `InputDiagram` for all `CmdExecution`s.
     ///
-    /// Shared memory for `Map<CmdExecutionId, InfoGraph>`.
-    pub flow_progress_example_info_graphs: FlowProgressInfoGraphs<FlowId>,
-    /// The actual progress `InfoGraph` for all `CmdExecution`s.
+    /// Shared memory for `Map<CmdExecutionId, FlowDiagram>`.
+    pub flow_progress_example_diagrams: FlowProgressDiagrams<FlowId>,
+    /// The actual progress `InputDiagram` for all `CmdExecution`s.
     ///
-    /// Shared memory for `Map<CmdExecutionId, InfoGraph>`.
-    pub flow_progress_actual_info_graphs: FlowProgressInfoGraphs<CmdExecutionId>,
-    /// The example outcome `InfoGraph` for all `CmdExecution`s.
+    /// Shared memory for `Map<CmdExecutionId, FlowDiagram>`.
+    pub flow_progress_actual_diagrams: FlowProgressDiagrams<CmdExecutionId>,
+    /// The example outcome `InputDiagram` for all `CmdExecution`s.
     ///
-    /// Shared memory for `Map<CmdExecutionId, InfoGraph>`.
-    pub flow_outcome_example_info_graphs: FlowOutcomeInfoGraphs<FlowId>,
-    /// The actual outcome `InfoGraph` for all `CmdExecution`s.
+    /// Shared memory for `Map<CmdExecutionId, FlowDiagram>`.
+    pub flow_outcome_example_diagrams: FlowOutcomeDiagrams<FlowId>,
+    /// The actual outcome `InputDiagram` for all `CmdExecution`s.
     ///
-    /// Shared memory for `Map<CmdExecutionId, InfoGraph>`.
-    pub flow_outcome_actual_info_graphs: FlowOutcomeInfoGraphs<CmdExecutionId>,
+    /// Shared memory for `Map<CmdExecutionId, FlowDiagram>`.
+    pub flow_outcome_actual_diagrams: FlowOutcomeDiagrams<CmdExecutionId>,
     /// The interrupt channel sender for each `CmdExecution`.
     pub cmd_exec_interrupt_txs: HashMap<CmdExecutionId, mpsc::Sender<InterruptSignal>>,
     /// The `cmd_execution_id` of the active `CmdExecution`.
@@ -44,18 +44,18 @@ pub struct CmdExecToLeptosCtx {
 impl CmdExecToLeptosCtx {
     /// Returns a new `CmdExecToLeptosCtx`.
     pub fn new(
-        flow_progress_example_info_graphs: FlowProgressInfoGraphs<FlowId>,
-        flow_progress_actual_info_graphs: FlowProgressInfoGraphs<CmdExecutionId>,
-        flow_outcome_example_info_graphs: FlowOutcomeInfoGraphs<FlowId>,
-        flow_outcome_actual_info_graphs: FlowOutcomeInfoGraphs<CmdExecutionId>,
+        flow_progress_example_diagrams: FlowProgressDiagrams<FlowId>,
+        flow_progress_actual_diagrams: FlowProgressDiagrams<CmdExecutionId>,
+        flow_outcome_example_diagrams: FlowOutcomeDiagrams<FlowId>,
+        flow_outcome_actual_diagrams: FlowOutcomeDiagrams<CmdExecutionId>,
         cmd_exec_interrupt_txs: HashMap<CmdExecutionId, mpsc::Sender<InterruptSignal>>,
         cmd_execution_id: Arc<Mutex<Option<CmdExecutionId>>>,
     ) -> Self {
         Self {
-            flow_progress_example_info_graphs,
-            flow_progress_actual_info_graphs,
-            flow_outcome_example_info_graphs,
-            flow_outcome_actual_info_graphs,
+            flow_progress_example_diagrams,
+            flow_progress_actual_diagrams,
+            flow_outcome_example_diagrams,
+            flow_outcome_actual_diagrams,
             cmd_exec_interrupt_txs,
             cmd_execution_id,
         }

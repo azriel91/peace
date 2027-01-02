@@ -27,6 +27,8 @@ miette = { workspace = true, optional = true }
 cfg-if = { workspace = true }
 console = { workspace = true }
 diff-struct = { workspace = true }
+disposition_input_ir_model = { workspace = true }
+disposition_input_ir_rt = { workspace = true }
 derivative = { workspace = true }
 futures = { workspace = true }
 peace = { workspace = true, default-features = false, features = ["cli"] }
@@ -41,6 +43,7 @@ tempfile = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["rt", "macros"] }
 tynm = { workspace = true }
+url = { workspace = true }
 
 [features]
 default = ["items", "output_in_memory", "webi"]

@@ -154,7 +154,7 @@ async fn run_command(
 
             let flow_webi_fns = FlowWebiFns {
                 flow: flow.clone(),
-                outcome_info_graph_fn: Box::new(|webi_output, outcome_info_graph_gen| {
+                outcome_input_diagram_fn: Box::new(|webi_output, outcome_input_diagram_gen| {
                     async move {
                         let cmd_ctx = EnvCmd::cmd_ctx(webi_output)
                             .await
@@ -169,7 +169,7 @@ async fn run_command(
                             ..
                         } = cmd_ctx.fields();
 
-                        outcome_info_graph_gen(flow, params_specs, mapping_fn_reg, resources)
+                        outcome_input_diagram_gen(flow, params_specs, mapping_fn_reg, resources)
                     }
                     .boxed_local()
                 }),

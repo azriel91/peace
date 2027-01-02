@@ -22,7 +22,10 @@ test = false
 [dependencies]
 axum = { workspace = true }
 cfg-if = { workspace = true }
-dot_ix_model = { workspace = true }
+disposition_input_ir_model = { workspace = true }
+disposition_input_ir_rt = { workspace = true }
+disposition_input_model = { workspace = true }
+disposition_model_common = { workspace = true }
 futures = { workspace = true }
 indexmap = { workspace = true }
 interruptible = { workspace = true }

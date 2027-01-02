@@ -176,8 +176,10 @@ chrono = { version = "0.4.46", default-features = false, features = [
 console = "0.16.8"
 derivative = "2.2.0"
 diff-struct = "0.5.3"
-dot_ix = { version = "0.10.0", default-features = false }
-dot_ix_model = "0.10.0"
+disposition_input_ir_model = "0.5.0"
+disposition_input_ir_rt = "0.5.0"
+disposition_input_model = "0.5.0"
+disposition_model_common = "0.5.0"
 downcast-rs = "2.0.3"
 dyn-clone = "1.0.20"
 enser = "0.1.4"

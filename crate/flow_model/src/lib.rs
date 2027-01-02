@@ -4,7 +4,8 @@
 //! `Flow` contains logic, it currently resides in `peace_rt_model`.
 
 // Re-exports;
-pub use dot_ix;
+pub use disposition_input_model;
+pub use disposition_model_common;
 pub use fn_graph::GraphInfo;
 pub use peace_static_check_macros::flow_id;
 

@@ -20,7 +20,6 @@ doctest = true
 test = false
 
 [dependencies]
-dot_ix = { workspace = true, features = ["rt", "web_components"] }
 futures = { workspace = true }
 gloo-timers = { workspace = true, features = ["futures"] }
 leptos = { workspace = true }
@@ -37,9 +36,6 @@ peace_webi_model = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }
 
-# Used to print serialized info graph for debugging.
-serde_yaml = { workspace = true }
-
 [features]
 default = []
 
@@ -52,7 +48,6 @@ item_state_example = [
 ]
 
 ssr = [
-    "dot_ix/ssr",
     "leptos/ssr",
     "leptos_meta/ssr",
     "leptos_router/ssr",

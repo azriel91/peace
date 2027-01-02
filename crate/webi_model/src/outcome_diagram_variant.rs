@@ -10,12 +10,12 @@ cfg_if::cfg_if! {
     }
 }
 
-/// How to style the outcome `InfoGraph`.
+/// How to style the outcome `InputDiagram`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum OutcomeInfoGraphVariant {
-    /// Example `InfoGraph` diagram with no special styling.
+pub enum OutcomeDiagramVariant {
+    /// Example `InputDiagram` diagram with no special styling.
     Example,
-    /// Current `InfoGraph` diagram that shows execution progress.
+    /// Current `InputDiagram` diagram that shows execution progress.
     Current {
         /// Type of interactions that a `CmdBlock`s has with `ItemLocation`s.
         #[cfg(feature = "output_progress")]

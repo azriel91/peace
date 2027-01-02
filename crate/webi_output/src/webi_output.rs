@@ -29,8 +29,8 @@ pub struct WebiOutput {
     ///
     /// This can be:
     ///
-    /// * Progress `InfoGraph` diagram needs to be restyled.
-    /// * Outcome `InfoGraph` diagram needs to be restyled.
+    /// * Progress `InputDiagram` diagram needs to be restyled.
+    /// * Outcome `InputDiagram` diagram needs to be restyled.
     /// * Execution result to show to the user.
     web_ui_update_tx: Option<mpsc::Sender<WebUiUpdate>>,
 }

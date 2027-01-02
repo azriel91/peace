@@ -2,12 +2,12 @@ use indexmap::IndexSet;
 use peace_item_model::ItemId;
 use serde::{Deserialize, Serialize};
 
-/// How to style the progress `InfoGraph`.
+/// How to style the progress `InputDiagram`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum ProgressInfoGraphVariant {
-    /// Example `InfoGraph` diagram with no special styling.
+pub enum ProgressDiagramVariant {
+    /// Example `InputDiagram` diagram with no special styling.
     Example,
-    /// Current `InfoGraph` diagram that shows execution progress.
+    /// Current `InputDiagram` diagram that shows execution progress.
     Current {
         /// IDs of items that are currently in progress.
         ///
