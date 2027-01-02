@@ -186,7 +186,7 @@ dyn-clone = "1.0.20"
 enser = "0.1.4"
 enum-iterator = "2.3.0"
 erased-serde = "0.4.12"
-fn_graph = { version = "0.18.0", features = [
+fn_graph = { version = "0.19.0", features = [
     "async",
     "graph_info",
     "interruptible",
@@ -207,7 +207,7 @@ proc-macro2 = "1.0.113"
 quote = "1.0.47"
 raw_tty = "0.1.0"
 reqwest = "0.13.6"
-resman = "0.19.0"
+resman = "0.20.0"
 serde = "1.0.230"
 serde-wasm-bindgen = "0.6.5"
 serde_json = "1.0.158"
@@ -221,7 +221,7 @@ tokio = "1.55"
 tokio-util = "0.7.20"
 tower-http = "0.7.1"
 tynm = "0.2.0"
-type_reg = { version = "0.9.0", features = ["debug", "untagged", "ordered"] }
+type_reg = { version = "0.10.0", features = ["debug", "untagged", "ordered"] }
 typed-builder = "0.24.1"
 url = "2.5.9"
 wasm-bindgen = "0.2.132"
