@@ -4,6 +4,9 @@
 
 * Take in `peace_params::MappingFns` type and serializable `MappingFnId` so that subsequent `CmdCtx`s don't need mapping functions to be passed in. ([#208], [#209])
 * Update `peace_params::ParamsKey` to require `enum_iterator::Sequence` for compile-time safety of registering parameter value types. ([#210], [#211])
+* Replace `dot_ix` with `disposition` for flow diagrams.
+* Replace `leptos` with `dioxus`. The `ssr` feature is renamed to `server`.
+* Update dependencies.
 
 [#208]: https://github.com/azriel91/peace/issues/208
 [#209]: https://github.com/azriel91/peace/pull/209
