@@ -1,0 +1,884 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>📐 disposition - The Peace Framework</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../src/css/layout.css">
+        <link rel="stylesheet" href="../src/css/presentation.css">
+        <link rel="stylesheet" href="../src/css/terminal.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../introduction.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="../background.html"><strong aria-hidden="true">2.</strong> Background</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../background/purpose.html"><strong aria-hidden="true">2.1.</strong> Purpose</a></li><li class="chapter-item "><a href="../background/strategy.html"><strong aria-hidden="true">2.2.</strong> Strategy</a></li></ol></li><li class="chapter-item expanded "><a href="../examples.html"><strong aria-hidden="true">3.</strong> Examples</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../examples/download.html"><strong aria-hidden="true">3.1.</strong> Download</a></li><li class="chapter-item "><a href="../examples/envman.html"><strong aria-hidden="true">3.2.</strong> Env Man</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../examples/envman/walkthrough.html"><strong aria-hidden="true">3.2.1.</strong> Walkthrough</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../technical_concepts.html"><strong aria-hidden="true">4.</strong> Technical Concepts</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/resources.html"><strong aria-hidden="true">4.1.</strong> Resources</a></li><li class="chapter-item "><a href="../technical_concepts/function_graph.html"><strong aria-hidden="true">4.2.</strong> Function Graph</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/function_graph/abstraction.html"><strong aria-hidden="true">4.2.1.</strong> Abstraction</a></li><li class="chapter-item "><a href="../technical_concepts/function_graph/ordering.html"><strong aria-hidden="true">4.2.2.</strong> Ordering</a></li><li class="chapter-item "><a href="../technical_concepts/function_graph/streaming.html"><strong aria-hidden="true">4.2.3.</strong> Streaming</a></li></ol></li><li class="chapter-item "><a href="../technical_concepts/item.html"><strong aria-hidden="true">4.3.</strong> Item</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/item/item_parameters.html"><strong aria-hidden="true">4.3.1.</strong> Item Parameters</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/item/item_parameters/value_specification.html"><strong aria-hidden="true">4.3.1.1.</strong> Value Specification</a></li><li class="chapter-item "><a href="../technical_concepts/item/item_parameters/params_specification.html"><strong aria-hidden="true">4.3.1.2.</strong> Params Specification</a></li><li class="chapter-item "><a href="../technical_concepts/item/item_parameters/params_framework_support.html"><strong aria-hidden="true">4.3.1.3.</strong> Params Framework Support</a></li><li class="chapter-item "><a href="../technical_concepts/item/item_parameters/mapping_functions.html"><strong aria-hidden="true">4.3.1.4.</strong> Mapping Functions</a></li></ol></li></ol></li><li class="chapter-item "><a href="../technical_concepts/item_graph.html"><strong aria-hidden="true">4.4.</strong> Item Graph</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/item_graph/initialization.html"><strong aria-hidden="true">4.4.1.</strong> Initialization</a></li><li class="chapter-item "><a href="../technical_concepts/item_graph/state_inspection.html"><strong aria-hidden="true">4.4.2.</strong> State Inspection</a></li><li class="chapter-item "><a href="../technical_concepts/item_graph/state_ensure.html"><strong aria-hidden="true">4.4.3.</strong> State Ensure</a></li><li class="chapter-item "><a href="../technical_concepts/item_graph/clean.html"><strong aria-hidden="true">4.4.4.</strong> Clean</a></li></ol></li><li class="chapter-item "><a href="../technical_concepts/state.html"><strong aria-hidden="true">4.5.</strong> State</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/state/logical_state.html"><strong aria-hidden="true">4.5.1.</strong> Logical State</a></li></ol></li><li class="chapter-item "><a href="../technical_concepts/output.html"><strong aria-hidden="true">4.6.</strong> Output</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/output/execution_progress.html"><strong aria-hidden="true">4.6.1.</strong> Execution Progress</a></li><li class="chapter-item "><a href="../technical_concepts/output/presentation.html"><strong aria-hidden="true">4.6.2.</strong> Presentation</a></li></ol></li><li class="chapter-item "><a href="../technical_concepts/diagrams.html"><strong aria-hidden="true">4.7.</strong> Diagrams</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/diagrams/progress.html"><strong aria-hidden="true">4.7.1.</strong> Progress</a></li><li class="chapter-item "><a href="../technical_concepts/diagrams/outcome.html"><strong aria-hidden="true">4.7.2.</strong> Outcome</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/diagrams/outcome/render_technology.html"><strong aria-hidden="true">4.7.2.1.</strong> Render Technology</a></li><li class="chapter-item "><a href="../technical_concepts/diagrams/outcome/html_flexbox.html"><strong aria-hidden="true">4.7.2.2.</strong> HTML + Flexbox</a></li><li class="chapter-item "><a href="../technical_concepts/diagrams/outcome/div_diag.html"><strong aria-hidden="true">4.7.2.3.</strong> Div Diag</a></li><li class="chapter-item "><a href="../technical_concepts/diagrams/outcome/api_design.html"><strong aria-hidden="true">4.7.2.4.</strong> API Design</a></li><li class="chapter-item "><a href="../technical_concepts/diagrams/outcome/interaction_merging.html"><strong aria-hidden="true">4.7.2.5.</strong> Interaction Merging</a></li><li class="chapter-item "><a href="../technical_concepts/diagrams/outcome/aesthetics_and_clarity.html"><strong aria-hidden="true">4.7.2.6.</strong> Aesthetics and Clarity</a></li></ol></li></ol></li><li class="chapter-item "><a href="../technical_concepts/endpoints_and_interaction.html"><strong aria-hidden="true">4.8.</strong> Endpoints and Interaction</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/endpoints_and_interaction/cmd_invocation.html"><strong aria-hidden="true">4.8.1.</strong> Cmd Invocation</a></li><li class="chapter-item "><a href="../technical_concepts/endpoints_and_interaction/interruption.html"><strong aria-hidden="true">4.8.2.</strong> Interruption</a></li><li class="chapter-item "><a href="../technical_concepts/endpoints_and_interaction/progress_output.html"><strong aria-hidden="true">4.8.3.</strong> Progress Output</a></li></ol></li><li class="chapter-item "><a href="../technical_concepts/workspace.html"><strong aria-hidden="true">4.9.</strong> Workspace</a></li><li class="chapter-item "><a href="../technical_concepts/commands.html"><strong aria-hidden="true">4.10.</strong> Commands</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/commands/scopes.html"><strong aria-hidden="true">4.10.1.</strong> Scopes</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/commands/scopes/reborrowing.html"><strong aria-hidden="true">4.10.1.1.</strong> Reborrowing</a></li></ol></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases.html"><strong aria-hidden="true">4.10.2.</strong> Use Cases</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/workspace_initialization.html"><strong aria-hidden="true">4.10.2.1.</strong> Workspace Initialization</a></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/profile_list.html"><strong aria-hidden="true">4.10.2.2.</strong> Profile List</a></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/workspace_stored_active_profile.html"><strong aria-hidden="true">4.10.2.3.</strong> Workspace Stored Active Profile</a></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/workspace_active_profile_switch.html"><strong aria-hidden="true">4.10.2.4.</strong> Workspace Active Profile Switch</a></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/state_discovery_and_display.html"><strong aria-hidden="true">4.10.2.5.</strong> State Discovery and Display</a></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/state_read_and_display.html"><strong aria-hidden="true">4.10.2.6.</strong> State Read and Display</a></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/state_diff.html"><strong aria-hidden="true">4.10.2.7.</strong> State Diff</a></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/state_apply.html"><strong aria-hidden="true">4.10.2.8.</strong> State Apply</a></li><li class="chapter-item "><a href="../technical_concepts/commands/use_cases/state_clean.html"><strong aria-hidden="true">4.10.2.9.</strong> State Clean</a></li></ol></li><li class="chapter-item "><a href="../technical_concepts/commands/cmd_execution.html"><strong aria-hidden="true">4.10.3.</strong> Cmd Execution</a></li><li class="chapter-item "><a href="../technical_concepts/commands/interruptibility.html"><strong aria-hidden="true">4.10.4.</strong> Interruptibility</a></li></ol></li><li class="chapter-item "><a href="../technical_concepts/flow_versioning.html"><strong aria-hidden="true">4.11.</strong> Flow Versioning</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../technical_concepts/flow_versioning/seamless_execution.html"><strong aria-hidden="true">4.11.1.</strong> Seamless Execution</a></li><li class="chapter-item "><a href="../technical_concepts/flow_versioning/upgrade_actions.html"><strong aria-hidden="true">4.11.2.</strong> Upgrade Actions</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../side_projects.html"><strong aria-hidden="true">5.</strong> Side Projects</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../side_projects/dot_ix.html"><strong aria-hidden="true">5.1.</strong> ✒️ Dot IX</a></li><li class="chapter-item expanded "><a href="../side_projects/disposition.html" class="active"><strong aria-hidden="true">5.2.</strong> 📐 disposition</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../side_projects/disposition/example_input.html"><strong aria-hidden="true">5.2.1.</strong> Example Input</a></li><li class="chapter-item "><a href="../side_projects/disposition/example_intermediate_representation.html"><strong aria-hidden="true">5.2.2.</strong> Example Intermediate Representation</a></li><li class="spacer"></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">6.</strong> Learning Material</div><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust.html"><strong aria-hidden="true">6.1.</strong> Why Rust</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust/topics.html"><strong aria-hidden="true">6.1.1.</strong> Topics</a></li><li class="chapter-item "><a href="../learning_material/why_rust/performance.html"><strong aria-hidden="true">6.1.2.</strong> ⚡ Performance</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust/performance/benchmarks.html"><strong aria-hidden="true">6.1.2.1.</strong> Benchmarks</a></li><li class="chapter-item "><a href="../learning_material/why_rust/performance/how_is_rust_fast.html"><strong aria-hidden="true">6.1.2.2.</strong> How Is Rust Fast</a></li><li class="chapter-item "><a href="../learning_material/why_rust/performance/compiled_vs_interpreted.html"><strong aria-hidden="true">6.1.2.3.</strong> Compiled vs Interpreted</a></li><li class="chapter-item "><a href="../learning_material/why_rust/performance/native_code.html"><strong aria-hidden="true">6.1.2.4.</strong> Native Code</a></li><li class="chapter-item "><a href="../learning_material/why_rust/performance/memory_usage.html"><strong aria-hidden="true">6.1.2.5.</strong> Memory Usage</a></li><li class="chapter-item "><a href="../learning_material/why_rust/performance/memory_freeing.html"><strong aria-hidden="true">6.1.2.6.</strong> Memory Freeing</a></li><li class="chapter-item "><a href="../learning_material/why_rust/performance/performance_summary.html"><strong aria-hidden="true">6.1.2.7.</strong> Performance Summary</a></li></ol></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints.html"><strong aria-hidden="true">6.1.3.</strong> 🚧 Constraints</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust/constraints/correct_programs.html"><strong aria-hidden="true">6.1.3.1.</strong> Correct Programs</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/unconstrained.html"><strong aria-hidden="true">6.1.3.2.</strong> Unconstrained</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/constrained.html"><strong aria-hidden="true">6.1.3.3.</strong> Constrained</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/constrained_fixed.html"><strong aria-hidden="true">6.1.3.4.</strong> Constrained - Fixed</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/less_vs_more.html"><strong aria-hidden="true">6.1.3.5.</strong> Less vs More</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/nullability_js.html"><strong aria-hidden="true">6.1.3.6.</strong> Nullability - JS</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/nullability_cs.html"><strong aria-hidden="true">6.1.3.7.</strong> Nullability - C#</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/nullability_rust.html"><strong aria-hidden="true">6.1.3.8.</strong> Nullability - Rust</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/data_race_cs.html"><strong aria-hidden="true">6.1.3.9.</strong> Data Race - C#</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/data_race_rust_1.html"><strong aria-hidden="true">6.1.3.10.</strong> Data Race - Rust 1</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/data_race_rust_2.html"><strong aria-hidden="true">6.1.3.11.</strong> Data Race - Rust 2</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/constraints_in_rust.html"><strong aria-hidden="true">6.1.3.12.</strong> Constraints in Rust</a></li><li class="chapter-item "><a href="../learning_material/why_rust/constraints/constraints_summary.html"><strong aria-hidden="true">6.1.3.13.</strong> Constraints Summary</a></li></ol></li><li class="chapter-item "><a href="../learning_material/why_rust/expressive.html"><strong aria-hidden="true">6.1.4.</strong> 💬 Expressive</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust/expressive/coco_mapping.html"><strong aria-hidden="true">6.1.4.1.</strong> Co/Co Mapping</a></li><li class="chapter-item "><a href="../learning_material/why_rust/expressive/traits.html"><strong aria-hidden="true">6.1.4.2.</strong> Traits</a></li><li class="chapter-item "><a href="../learning_material/why_rust/expressive/multiple_values_rust.html"><strong aria-hidden="true">6.1.4.3.</strong> Multiple Values</a></li><li class="chapter-item "><a href="../learning_material/why_rust/expressive/cloning.html"><strong aria-hidden="true">6.1.4.4.</strong> Cloning</a></li><li class="chapter-item "><a href="../learning_material/why_rust/expressive/cloning_others.html"><strong aria-hidden="true">6.1.4.5.</strong> Cloning - Others</a></li><li class="chapter-item "><a href="../learning_material/why_rust/expressive/cloning_rust.html"><strong aria-hidden="true">6.1.4.6.</strong> Cloning - Rust</a></li><li class="chapter-item "><a href="../learning_material/why_rust/expressive/expressive_summary.html"><strong aria-hidden="true">6.1.4.7.</strong> Expressive Summary</a></li></ol></li><li class="chapter-item "><a href="../learning_material/why_rust/unambiguous.html"><strong aria-hidden="true">6.1.5.</strong> 😵‍💫 Unambiguous</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust/unambiguous/equality.html"><strong aria-hidden="true">6.1.5.1.</strong> Equality</a></li><li class="chapter-item "><a href="../learning_material/why_rust/unambiguous/equality_java.html"><strong aria-hidden="true">6.1.5.2.</strong> Equality - Java</a></li><li class="chapter-item "><a href="../learning_material/why_rust/unambiguous/equality_rust_1.html"><strong aria-hidden="true">6.1.5.3.</strong> Equality - Rust 1</a></li><li class="chapter-item "><a href="../learning_material/why_rust/unambiguous/equality_rust_2.html"><strong aria-hidden="true">6.1.5.4.</strong> Equality - Rust 2</a></li><li class="chapter-item "><a href="../learning_material/why_rust/unambiguous/control_flow.html"><strong aria-hidden="true">6.1.5.5.</strong> Control Flow</a></li><li class="chapter-item "><a href="../learning_material/why_rust/unambiguous/control_flow_java.html"><strong aria-hidden="true">6.1.5.6.</strong> Control Flow - Java</a></li><li class="chapter-item "><a href="../learning_material/why_rust/unambiguous/control_flow_rust.html"><strong aria-hidden="true">6.1.5.7.</strong> Control Flow - Rust</a></li><li class="chapter-item "><a href="../learning_material/why_rust/expressive/unambiguous_summary.html"><strong aria-hidden="true">6.1.5.8.</strong> Unambiguous Summary</a></li></ol></li><li class="chapter-item "><a href="../learning_material/why_rust/tooling.html"><strong aria-hidden="true">6.1.6.</strong> 🛠️ Tooling</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust/tooling/formatter.html"><strong aria-hidden="true">6.1.6.1.</strong> Formatter</a></li><li class="chapter-item "><a href="../learning_material/why_rust/tooling/linter.html"><strong aria-hidden="true">6.1.6.2.</strong> Linter</a></li><li class="chapter-item "><a href="../learning_material/why_rust/tooling/package_manager.html"><strong aria-hidden="true">6.1.6.3.</strong> Package Manager</a></li><li class="chapter-item "><a href="../learning_material/why_rust/tooling/others.html"><strong aria-hidden="true">6.1.6.4.</strong> Others</a></li><li class="chapter-item "><a href="../learning_material/why_rust/tooling/tooling_summary.html"><strong aria-hidden="true">6.1.6.5.</strong> Tooling Summary</a></li></ol></li><li class="chapter-item "><a href="../learning_material/why_rust/ecosystem.html"><strong aria-hidden="true">6.1.7.</strong> 🚛 Ecosystem</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust/variety.html"><strong aria-hidden="true">6.1.7.1.</strong> Variety</a></li><li class="chapter-item "><a href="../learning_material/why_rust/stable.html"><strong aria-hidden="true">6.1.7.2.</strong> Stable</a></li></ol></li><li class="chapter-item "><a href="../learning_material/why_rust/second_order.html"><strong aria-hidden="true">6.1.8.</strong> 🦋 Second Order</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/why_rust/second_order/chain_of_events.html"><strong aria-hidden="true">6.1.8.1.</strong> Chain of Events</a></li><li class="chapter-item "><a href="../learning_material/why_rust/second_order/topics_again.html"><strong aria-hidden="true">6.1.8.2.</strong> Topics Again</a></li><li class="chapter-item "><a href="../learning_material/why_rust/second_order/try_rust.html"><strong aria-hidden="true">6.1.8.3.</strong> Try Rust</a></li></ol></li><li class="chapter-item "><a href="../learning_material/why_rust/qna.html"><strong aria-hidden="true">6.1.9.</strong> Q & A</a></li></ol></li><li class="chapter-item "><a href="../learning_material/user_facing_automation_part_1.html"><strong aria-hidden="true">6.2.</strong> User Facing Automation - Part 1</a></li><li class="chapter-item "><a href="../learning_material/user_facing_automation_part_2.html"><strong aria-hidden="true">6.3.</strong> User Facing Automation - Part 2</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design.html"><strong aria-hidden="true">6.4.</strong> Empathetic Code Design</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/empathetic_code_design/background.html"><strong aria-hidden="true">6.4.1.</strong> Background</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/scenario.html"><strong aria-hidden="true">6.4.2.</strong> Scenario</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/flow_definition.html"><strong aria-hidden="true">6.4.3.</strong> Flow Definition</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/inputs_and_outputs.html"><strong aria-hidden="true">6.4.4.</strong> Inputs and Outputs</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/parameters_specification.html"><strong aria-hidden="true">6.4.5.</strong> Parameters Specification</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/output_and_presentation.html"><strong aria-hidden="true">6.4.6.</strong> Output and Presentation</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/command_invocation.html"><strong aria-hidden="true">6.4.7.</strong> Command Invocation</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/parameters_recall.html"><strong aria-hidden="true">6.4.8.</strong> Parameters Recall</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/workspace.html"><strong aria-hidden="true">6.4.9.</strong> Workspace</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/profiles.html"><strong aria-hidden="true">6.4.10.</strong> Profiles</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/summary.html"><strong aria-hidden="true">6.4.11.</strong> Summary</a></li><li class="chapter-item "><a href="../learning_material/empathetic_code_design/qna.html"><strong aria-hidden="true">6.4.12.</strong> Q & A</a></li></ol></li><li class="chapter-item "><a href="../learning_material/interruptible_software.html"><strong aria-hidden="true">6.5.</strong> Interruptible Software</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/interruptible_software/processes.html"><strong aria-hidden="true">6.5.1.</strong> Processes</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/execution.html"><strong aria-hidden="true">6.5.2.</strong> Execution</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/bus_analogy.html"><strong aria-hidden="true">6.5.3.</strong> Bus Analogy</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_interruptibility.html"><strong aria-hidden="true">6.5.4.</strong> Designing Interruptibility</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_interruptibility/stop_button.html"><strong aria-hidden="true">6.5.4.1.</strong> Stop Button</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_interruptibility/stopping_point.html"><strong aria-hidden="true">6.5.4.2.</strong> Stopping Point</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_interruptibility/parallelism.html"><strong aria-hidden="true">6.5.4.3.</strong> Parallelism</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_interruptibility/reporting.html"><strong aria-hidden="true">6.5.4.4.</strong> Reporting</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_interruptibility/strategy.html"><strong aria-hidden="true">6.5.4.5.</strong> Strategy</a></li></ol></li><li class="chapter-item "><a href="../learning_material/interruptible_software/interruptible_implementation.html"><strong aria-hidden="true">6.5.5.</strong> Interruptible Implementation</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/resumability.html"><strong aria-hidden="true">6.5.6.</strong> Resumability</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_resumability.html"><strong aria-hidden="true">6.5.7.</strong> Designing Resumability</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_resumability/executor_resumability.html"><strong aria-hidden="true">6.5.7.1.</strong> Executor Resumability</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/designing_resumability/stepwise_resumability.html"><strong aria-hidden="true">6.5.7.2.</strong> Stepwise Resumability</a></li></ol></li><li class="chapter-item "><a href="../learning_material/interruptible_software/resumable_implementation.html"><strong aria-hidden="true">6.5.8.</strong> Resumable Implementation</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/real_crates.html"><strong aria-hidden="true">6.5.9.</strong> Real Crates</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/summary.html"><strong aria-hidden="true">6.5.10.</strong> Summary</a></li><li class="chapter-item "><a href="../learning_material/interruptible_software/qna.html"><strong aria-hidden="true">6.5.11.</strong> Q & A</a></li></ol></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator.html"><strong aria-hidden="true">6.6.</strong> Dot IX: Diagram Generator</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/everyday_diagrams.html"><strong aria-hidden="true">6.6.1.</strong> Everyday Diagrams</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/problems.html"><strong aria-hidden="true">6.6.2.</strong> 🛑 Problems</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/problems/appearance.html"><strong aria-hidden="true">6.6.2.1.</strong> Appearance</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/problems/accuracy.html"><strong aria-hidden="true">6.6.2.2.</strong> Accuracy</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/problems/portability.html"><strong aria-hidden="true">6.6.2.3.</strong> Portability</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/problems/dynamics.html"><strong aria-hidden="true">6.6.2.4.</strong> Dynamics</a></li></ol></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/ideation.html"><strong aria-hidden="true">6.6.3.</strong> 💡 Ideation</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/ideation/output_format.html"><strong aria-hidden="true">6.6.3.1.</strong> Output Format</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/ideation/input_format.html"><strong aria-hidden="true">6.6.3.2.</strong> Input Format</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/ideation/logistics.html"><strong aria-hidden="true">6.6.3.3.</strong> Logistics</a></li></ol></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/demo.html"><strong aria-hidden="true">6.6.4.</strong> 🎨 Demo</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/solution.html"><strong aria-hidden="true">6.6.5.</strong> 🧪 Solution</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/solution/supported_usages.html"><strong aria-hidden="true">6.6.5.1.</strong> Supported Usages</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/solution/generation_process.html"><strong aria-hidden="true">6.6.5.2.</strong> Generation Process</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/solution/challenges.html"><strong aria-hidden="true">6.6.5.3.</strong> Challenges</a></li></ol></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/whats_next.html"><strong aria-hidden="true">6.6.6.</strong> What's Next</a></li><li class="chapter-item "><a href="../learning_material/dot_ix_diagram_generator/qna.html"><strong aria-hidden="true">6.6.7.</strong> Q & A</a></li></ol></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation.html"><strong aria-hidden="true">6.7.</strong> Peace: Zero Stress Automation</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/origin_story.html"><strong aria-hidden="true">6.7.1.</strong> 🐉 Origin Story</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/origin_story/manual_deployment.html"><strong aria-hidden="true">6.7.1.1.</strong> Manual Deployment</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/origin_story/automation.html"><strong aria-hidden="true">6.7.1.2.</strong> Automation</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/origin_story/engineering_eyes.html"><strong aria-hidden="true">6.7.1.3.</strong> Engineering Eyes</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/origin_story/engineering_success.html"><strong aria-hidden="true">6.7.1.4.</strong> Engineering Success</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/origin_story/automation_for_real.html"><strong aria-hidden="true">6.7.1.5.</strong> Automation (For Real)</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/origin_story/human_eyes.html"><strong aria-hidden="true">6.7.1.6.</strong> Human Eyes</a></li></ol></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/peace_framework.html"><strong aria-hidden="true">6.7.2.</strong> 🕊️ Peace Framework</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/envman_example_tool.html"><strong aria-hidden="true">6.7.3.</strong> 🏗️ envman (example tool)</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/understandability.html"><strong aria-hidden="true">6.7.4.</strong> 💡 Understandability</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/understandability/demo.html"><strong aria-hidden="true">6.7.4.1.</strong> Demo</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/understandability/goldilocks_principle.html"><strong aria-hidden="true">6.7.4.2.</strong> Goldilocks Principle</a></li></ol></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/control.html"><strong aria-hidden="true">6.7.5.</strong> 🎮 Control</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/control/minimal_control.html"><strong aria-hidden="true">6.7.5.1.</strong> Minimal Control</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/control/discovery.html"><strong aria-hidden="true">6.7.5.2.</strong> Discovery</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/control/interruption.html"><strong aria-hidden="true">6.7.5.3.</strong> Interruption</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/control/demo.html"><strong aria-hidden="true">6.7.5.4.</strong> Demo</a></li></ol></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/morale.html"><strong aria-hidden="true">6.7.6.</strong> 💟 Morale</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/morale/aesthetics_outcome.html"><strong aria-hidden="true">6.7.6.1.</strong> Aesthetics: Outcome</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/morale/aesthetics_progress.html"><strong aria-hidden="true">6.7.6.2.</strong> Aesthetics: Progress</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/morale/aesthetics_errors.html"><strong aria-hidden="true">6.7.6.3.</strong> Aesthetics: Errors</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/morale/automation_clarified.html"><strong aria-hidden="true">6.7.6.4.</strong> Automation Clarified</a></li></ol></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/how_does_it_work.html"><strong aria-hidden="true">6.7.7.</strong> ⚙️ How Does It Work</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/architecture.html"><strong aria-hidden="true">6.7.8.</strong> 🏭 Architecture</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/architecture/components.html"><strong aria-hidden="true">6.7.8.1.</strong> Components</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/architecture/item.html"><strong aria-hidden="true">6.7.8.2.</strong> Item</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/architecture/flow.html"><strong aria-hidden="true">6.7.8.3.</strong> Flow</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/architecture/commands.html"><strong aria-hidden="true">6.7.8.4.</strong> Commands</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/architecture/tool.html"><strong aria-hidden="true">6.7.8.5.</strong> Tool</a></li></ol></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/project_status.html"><strong aria-hidden="true">6.7.9.</strong> 🦖 Project Status</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/project_status/readiness.html"><strong aria-hidden="true">6.7.9.1.</strong> Readiness</a></li></ol></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/links.html"><strong aria-hidden="true">6.7.10.</strong> 🔗 Links</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/thank_you.html"><strong aria-hidden="true">6.7.11.</strong> 🙇‍♂️ Thank You</a></li><li class="chapter-item "><a href="../learning_material/peace_zero_stress_automation/qna.html"><strong aria-hidden="true">6.7.12.</strong> ❓ Q & A</a></li></ol></li></ol></li><li class="chapter-item expanded "><a href="../ideas.html"><strong aria-hidden="true">7.</strong> Ideas</a><a class="toggle"><div>❱</div></a></li><li><ol class="section"><li class="chapter-item "><a href="../ideas/feature_gated_incremental_functionality.html"><strong aria-hidden="true">7.1.</strong> Feature Gated Incremental Functionality</a></li></ol></li><li class="chapter-item expanded "><a href="../licenses.html"><strong aria-hidden="true">8.</strong> Licenses</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Peace Framework</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/azriel91/peace" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/azriel91/peace/edit/main/doc/src/side_projects/disposition.md" title="Suggest an edit" aria-label="Suggest an edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="-disposition"><a class="header" href="#-disposition">📐 disposition</a></h1>
+<p>Diagrams to SVG.</p>
+<ul>
+<li>Source: <a href="https://github.com/azriel91/disposition">https://github.com/azriel91/disposition</a></li>
+</ul>
+<p>Decisions:</p>
+<ul>
+<li><strong>Diagrams:</strong> Represents things or a process.</li>
+<li><strong>SVG:</strong> Portable, supports styling, interactivity, can be generated in-memory -- browser not needed.</li>
+</ul>
+<p>This is a new library / app intended to take the place of <a href="https://azriel.im/dot_ix/"><code>dot_ix</code></a>.</p>
+<h2 id="background"><a class="header" href="#background">Background</a></h2>
+<p><a href="https://azriel.im/dot_ix/"><code>dot_ix</code></a> is a useful tool to generate diagrams backing on to GraphViz and Tailwind CSS.</p>
+<p>The following learnings have come from using <a href="https://azriel.im/dot_ix/"><code>dot_ix</code></a> for 2 years:</p>
+<ol>
+<li>Requiring GraphViz to be installed / a browser to run the WASM version limits the ability to write a headless application and how cleanly we can write a web UI.</li>
+<li>GraphViz's layout engine is not predictable -- positioning of nodes is unstable when edges are added -- and this requires the input to be tuned to get an "expected" positioning of nodes / edges.</li>
+<li>The <code>dot_ix</code> input structure is relatively good, but can be further refined with better top-level concepts (<code>node_type</code>, better tag support).</li>
+<li>Native markdown support is desired.</li>
+</ol>
+<h3 id="alternatives"><a class="header" href="#alternatives">Alternatives</a></h3>
+<details>
+<ul>
+<li>
+<p><a href="https://azriel.im/dot_ix/"><code>dot_ix</code></a>: This is/was the previous project, so we're creating the next evolution of it.</p>
+</li>
+<li>
+<p><strong>Browser web driver:</strong> We generate HTML, browser renders it, and we generate SVG off the browser DOM element positions.</p>
+<p>Doesn't work great for CLI -- need to have a headless browser.</p>
+</li>
+</ul>
+</details>
+<h2 id="design"><a class="header" href="#design">Design</a></h2>
+<p>There are multiple parts to generating a diagram:</p>
+<ol>
+<li><strong>Diagram Structure:</strong> Capturing the information that the diagram represents in a suitable data structure.</li>
+<li><strong>Layout Document Object Model (DOM):</strong> Calculating the DOM element structure (visual hierarchy) of that information.</li>
+<li><strong>Layout:</strong> Calculating the positions of the layout DOM on a viewport with fixed dimensions.</li>
+<li><strong>Full Document Object Model (DOM):</strong> Adding edges after the elements are positioned, and adding the attributes that the layout DOM doesn't have.</li>
+<li><strong>Rendering:</strong> Producing the visual representation from the full DOM elements.</li>
+</ol>
+<h3 id="1-high-level-diagram-structure--capturing-information"><a class="header" href="#1-high-level-diagram-structure--capturing-information">1. High Level Diagram Structure / Capturing Information</a></h3>
+<p>Capturing the information for the diagram, in a structure that is easy to reason about and work with. Ideally easy for both humans and computers to read and write.</p>
+<ul>
+<li><strong>Input:</strong> Input formats, e.g. JSON, YAML, in-memory objects, etc.</li>
+<li><strong>Output:</strong> High Level diagram data structure.</li>
+</ul>
+<h4 id="11-nodes--clusters"><a class="header" href="#11-nodes--clusters">1.1. Nodes / Clusters</a></h4>
+<ol>
+<li>Stable IDs</li>
+<li>Display names</li>
+<li>Descriptions / additional detail</li>
+<li>"type"(s) -- the primary way how this node / cluster should be rendered</li>
+<li>Tags -- what groups it is part of / affected by.</li>
+<li>Hierarchy / Nesting / Level of detail</li>
+</ol>
+<p>Kinds of diagrams we want to support:</p>
+<ol>
+<li><strong>Things:</strong> Shows things, where they are, and their relationship with other things.</li>
+<li><strong>Process:</strong> Shows steps in a process, and status / progress of each step.</li>
+</ol>
+<p>We don't want to use the names "entity diagram" or "sequence diagram", because it can cause confusion with those terms in the software development context.</p>
+<h4 id="12-edges"><a class="header" href="#12-edges">1.2. Edges</a></h4>
+<ol>
+<li>From / to which node / cluster.</li>
+<li>Direction</li>
+<li>Type</li>
+<li>Multiple edges between nodes</li>
+<li>Edges on the correct point (north, south, east, west) on the node.</li>
+</ol>
+<h3 id="2-intermediate-representation-ir-diagram-structure"><a class="header" href="#2-intermediate-representation-ir-diagram-structure">2. Intermediate Representation (IR) Diagram Structure</a></h3>
+<ul>
+<li><strong>Input:</strong> High Level Diagram Structure, or serialized IR, e.g. JSON, YAML.</li>
+<li><strong>Output:</strong> IR Diagram data structure.</li>
+</ul>
+<p>Similar to 1., except we want to define everything in terms of nodes and edges.</p>
+<p>Technically we can begin at this step instead of 1., and define the high level diagram structure later, as long as we can represent the complex diagram in this intermediate representation.</p>
+<h3 id="3-document-object-model-dom"><a class="header" href="#3-document-object-model-dom">3. Document Object Model (DOM)</a></h3>
+<p>Turn the diagram data structure into DOM elements.</p>
+<ul>
+<li><strong>Input:</strong> IR Diagram data structure.</li>
+<li><strong>Output:</strong> Layout DOM elements which are not viewport bound.</li>
+</ul>
+<p>We need to choose one or a combination of:</p>
+<ul>
+<li>HTML DOM</li>
+<li><a href="https://github.com/DioxusLabs/taffy"><code>taffy</code></a> format.</li>
+</ul>
+<p>ℹ️ <strong>Note:</strong> we also need to consider edge descriptions -- how do we place these in the DOM? <code>taffy</code> will be used for flex layout, but where would we place edge DOM elements?</p>
+<h3 id="4-layout"><a class="header" href="#4-layout">4. Layout</a></h3>
+<p>Placement of nodes, padding, reflowing text, etc.</p>
+<ul>
+<li><strong>Input:</strong> Layout DOM elements which are not viewport bound.</li>
+<li><strong>Output:</strong> DOM elements / text with XY coordinates in a fixed viewport, with tailwind classes.</li>
+</ul>
+<p>ℹ️ <strong>Note:</strong> To make markdown content calculations easier, we will render content as text (e.g. lists and tables are still rendered as <code>* description</code> and <code>| key | value |</code>). This is because rendering tables as proper elements is pretty much reinventing HTML.</p>
+<p>If we use:</p>
+<ul>
+<li><a href="https://github.com/DioxusLabs/taffy"><code>taffy</code></a>: We need to translate its output into the SVG DOM.</li>
+<li><a href="https://github.com/DioxusLabs/blitz"><code>blitz</code></a>: We need to translate HTML elements into SVG DOM.</li>
+<li>Headless browser: We need to translate HTML elements into SVG DOM, and we'd need a headless browser, which isn't convenient for CI.</li>
+</ul>
+<p>ℹ️ <strong>Note:</strong> we also need to consider edge descriptions -- if there is a lot of text, should we have spacing for those labels?</p>
+<h4 id="41-dom-representation"><a class="header" href="#41-dom-representation">4.1. DOM representation</a></h4>
+<p>Because we want node descriptions to be markdown, we need to convert them to an appropriate DOM structure that can represent the rendered markdown, as well as encode the layout and styling information.</p>
+<h5 id="411-option-1-svg"><a class="header" href="#411-option-1-svg">4.1.1. Option 1: SVG</a></h5>
+<ol>
+<li>We have to calculate the positions of nodes and text ourselves, including padding etc.</li>
+<li>Markdown is converted to HTML, then we use those to position the text.</li>
+<li>i.e. we'd have to know / calculate the font metrics for bold/italicized text.</li>
+<li><a href="https://github.com/DioxusLabs/taffy"><code>taffy</code></a> is what <code>servo</code> uses, and does element layouting.</li>
+<li><a href="https://crates.io/crates/cosmic-text"><code>cosmic-text</code></a> is needed for text width calculations.</li>
+<li>See the <a href="https://github.com/DioxusLabs/taffy/blob/v0.9.1/examples/cosmic_text/src/main.rs"><code>cosmic_text</code> example</a> -- you need font metrics to know how text renders.</li>
+</ol>
+<h5 id="412-option-2-html--html-to-svg"><a class="header" href="#412-option-2-html--html-to-svg">4.1.2. Option 2: HTML + HTML to SVG</a></h5>
+<ol>
+<li>HTML rendering engine does the layout of text positioning for us.</li>
+<li>Markdown will easily be supported here, because we can convert to HTML, then the rendering engine takes care of the rest.</li>
+</ol>
+<h4 id="42-images"><a class="header" href="#42-images">4.2. Images</a></h4>
+<p>Images can be inlined in markdown, and based on the image data or a provided value, we can pass that to <code>taffy</code> to calculate the position.</p>
+<p>If we use <a href="https://github.com/kivikakk/comrak"><code>comrak</code></a>, then we need to wait for <a href="https://github.com/kivikakk/comrak/issues/586"><code>comrak#586</code></a> to be resolved to get the passed in dimensions of the image.</p>
+<p>Note: <a href="https://github.com/kivikakk/comrak"><code>comrak</code></a> also supports <a href="https://github.com/trishume/syntect"><code>syntect</code></a> for highlighting code blocks.</p>
+<p>If we use <a href="https://github.com/pulldown-cmark/pulldown-cmark"><code>pulldown-cmark</code></a>, then we need to wait for <a href="https://github.com/pulldown-cmark/pulldown-cmark/issues/992"><code>pulldown-cmark#992</code></a> to be resolved to get the passed in dimensions of the image. Or, look at <a href="https://github.com/pulldown-cmark/pulldown-cmark/issues/462"><code>pulldown-cmark#462</code></a> to see if we can extract image dimensions from the URL.</p>
+<p>Side note, <a href="https://github.com/pulldown-cmark/pulldown-cmark"><code>pulldown-cmark</code></a> was deemed 1.9x faster than <a href="https://github.com/kivikakk/comrak"><code>comrak</code></a> in 2017 (<a href="https://users.rust-lang.org/t/release-comrak-commonmark-gfm-compatible-markdown-parser/10340">source</a>). <a href="https://github.com/pulldown-cmark/pulldown-cmark"><code>pulldown-cmark</code></a> doesn't construct an AST, so it should be faster than <a href="https://github.com/kivikakk/comrak"><code>comrak</code></a>, though it may not be as feature-rich.</p>
+<h3 id="5-full-document-object-model-dom"><a class="header" href="#5-full-document-object-model-dom">5. Full Document Object Model (DOM)</a></h3>
+<p>Adding edges after the elements are positioned, and adding the attributes that the layout DOM doesn't have.</p>
+<ul>
+<li><strong>Input:</strong> Layout DOM elements with fixed coordinates.</li>
+<li><strong>Output:</strong> Render DOM elements (including text) with XY coordinates in a fixed viewport, with tailwind classes.</li>
+</ul>
+<h4 id="51-edges"><a class="header" href="#51-edges">5.1. Edges</a></h4>
+<p>For flex type layouts / non-rank layouts, edges are intended to be hidden until a process / a step in a process is selected. This means there is no need to consider edges crossing each other, and they should generally have their start and end points in the middle of a <code>thing</code>'s border. Multiple edges may be offset from the middle by a few points so that it's clear there are multiple edges.</p>
+<p>For rank type layouts, edges <em>may</em> be always visible, and are highlighted when a <code>thing</code> is focused. The highlighting makes it clearer when things are related, and layout stability is a goal of this tool, so edge crossing minimization will not be done at the expense of stable node positions.</p>
+<p><a href="https://github.com/linebender/kurbo"><code>kurbo</code></a> may be useful to calculate the coordinates along the curve for the path. Check how SVG paths take in input for curved lines -- we might not need to use <code>kurbo</code> if the SVG renderer calculates the curves.</p>
+<h3 id="6-rendering"><a class="header" href="#6-rendering">6. Rendering</a></h3>
+<p>Rendering of the DOM into a visual and interactive format.</p>
+<ul>
+<li><strong>Input:</strong> Render DOM elements with XY coordinates in a fixed viewport, with tailwind classes.</li>
+<li><strong>Output:</strong> Visual and interactive diagram.</li>
+</ul>
+<p>Any browser could render HTML / SVG. If we want a non-browser solution, look at:</p>
+<ol>
+<li><a href="https://crates.io/crates/stylo"><code>stylo</code></a> is the CSS engine servo uses. Do we need it? If we do, there's <a href="https://crates.io/crates/stylo_taffy"><code>stylo_taffy</code></a></li>
+<li><a href="https://github.com/DioxusLabs/blitz"><code>blitz</code></a> seems to be doing what we want (and more), but in HTML.</li>
+<li><a href="https://github.com/DioxusLabs/blitz/issues/260"><code>blitz</code>#260</a> is where they'd add SVG support.</li>
+</ol>
+<h3 id="solution"><a class="header" href="#solution">Solution</a></h3>
+<p>Probably:</p>
+<ol>
+<li>
+<p><input disabled="" type="checkbox" checked=""/>
+Define high level diagram structure based on concepts we want to display.</p>
+</li>
+<li>
+<p><input disabled="" type="checkbox" checked=""/>
+Define intermediate diagram structure based on <code>dot_ix</code>'s learnings.</p>
+</li>
+<li>
+<p><input disabled="" type="checkbox" checked=""/>
+Compute the rendered content text.</p>
+</li>
+<li>
+<p><input disabled="" type="checkbox" checked=""/>
+Map the IR to <a href="https://github.com/DioxusLabs/taffy"><code>taffy</code></a>'s nodes with <code>NodeContext</code>.</p>
+<p>Taffy nodes know their <code>x/y/w/h/content_w/content_h/border/padding</code>.</p>
+<p><code>content_w</code> and <code>content_h</code> is the width and height of the content, which may exceed w/h when <code>taffy</code> is used in a UI that can scroll.</p>
+<p>What we need in the <code>NodeContext</code> is then:</p>
+<ol>
+<li>
+<p>The IR entity ID (<code>node_id</code>, <code>edge_group_id</code>, <code>edge_id</code>).</p>
+</li>
+<li>
+<p>What kind of entity it is (<code>Thing</code>, <code>Process</code>, <code>ProcessStep</code>, <code>Tag</code>, <code>EdgeGroup</code>, <code>Edge</code>).</p>
+<p>With that, we can work out:</p>
+<ol>
+<li>The text content of the node.</li>
+<li>Any interaction buttons / menu (includes node copy text).</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+<p><input disabled="" type="checkbox" checked=""/>
+Use <a href="https://github.com/DioxusLabs/taffy"><code>taffy</code></a> to lay out the diagram.</p>
+<p>We need to compute measurements for a number of variations for the diagram in order to provide responsiveness.</p>
+<ol>
+<li>The list of dimensions (small, medium, large) that the full diagram should be responsive to.</li>
+<li>Whether zero, one, or many processes are included.</li>
+<li>If one SVG diagram should be generated per step in the process.</li>
+<li>Whether tags are included.</li>
+</ol>
+<p>The <code>measure_function</code> for each node needs:</p>
+<ol>
+<li>The text content.</li>
+<li>Font metrics.</li>
+<li>Image dimensions.</li>
+<li>Whether an interaction menu button is present.</li>
+</ol>
+</li>
+<li>
+<p><input disabled="" type="checkbox"/>
+Convert to SVG, adding edges and attributes from the input structure. <a href="https://github.com/linebender/kurbo"><code>kurbo</code></a> may be useful to compute the edge path coordinates.</p>
+<p>Need:</p>
+<ol>
+<li>The markdown events that lets us write out an svg element.</li>
+<li>The text broken into lines.</li>
+<li>But, the markdown events don't know that some text needs to move to the next line.</li>
+<li>Also, the text broken into lines needs to have been measured based on the condensed / rendered text.</li>
+<li>Need the coordinates of each line computed by <code>cosmic-text</code>.</li>
+</ol>
+</li>
+<li>
+<p><input disabled="" type="checkbox"/>
+Return that to the caller -- SVG can be rendered in a browser. In the future, we might use <a href="https://github.com/DioxusLabs/blitz"><code>blitz</code></a> to render the SVG.</p>
+</li>
+</ol>
+<p>Not yet implemented:</p>
+<ol>
+<li><input disabled="" type="checkbox"/>
+Rendered text.</li>
+<li><input disabled="" type="checkbox"/>
+Copy text.</li>
+<li><input disabled="" type="checkbox"/>
+Node menu button.</li>
+<li><input disabled="" type="checkbox"/>
+Images.</li>
+<li><input disabled="" type="checkbox"/>
+Combine processes into a "drop down menu" (using <code>:target</code>), by finding the longest process name, and the one with the most steps.</li>
+</ol>
+<h3 id="computing-rendered-text"><a class="header" href="#computing-rendered-text">Computing rendered text</a></h3>
+<p>We'll render the text as monospace, but styled like <a href="https://github.com/trishume/syntect"><code>syntect</code></a>. It may be worth collapsing certain things:</p>
+<ul>
+<li>Links like <code>[something](url)</code> will only take up <code>something</code>'s space.</li>
+<li>Images like <code>![alt](url#w=320&amp;h=240)</code> (syntax may differ) will take up 320 x 240.</li>
+<li>See <a href="https://github.com/azriel91/pulldown-cmark/tree/feature/attributes-extension"><code>pulldown-cmark/feature/attributes-extension</code></a> for a branch that adds support for attributes: <code>![](url){width=320 height=240}</code>.</li>
+<li>We probably will end up using <code>comrak</code> because it has <code>syntect</code> support.</li>
+</ul>
+<p>See the <code>taffy</code> <a href="https://github.com/DioxusLabs/taffy/blob/v0.9.2/examples/cosmic_text/src/main.rs"><code>cosmic_text</code></a> example for width and height.</p>
+<p>We should use <a href="https://docs.rs/cosmic-text/0.16.0/cosmic_text/struct.Buffer.html#method.set_rich_text"><code>cosmic_text::Buffer::set_rich_text</code></a> to calculate the width and height of the styled compressed text, though since we'd likely be using monospace font, the non-styled text may be the same as the styled text.</p>
+<p>What we can't avoid is determining the compressed text. i.e.</p>
+<ol>
+<li><code>Some [link text](https://example.com)</code> will take up the space of <code>Some link text</code>.</li>
+<li><code>![alt](https://example.com/image.png)</code> should be the image's width and height, and not measured by <code>cosmic-text</code>. Possibly place the image on its own line.</li>
+</ol>
+<h4 id="option-a-supporting-inline-images"><a class="header" href="#option-a-supporting-inline-images">Option A: Supporting Inline Images</a></h4>
+<ol>
+<li>
+<p>Parse all markdown as a whole. This is needed so that markdown elements are parsed in context, i.e. if we parsed markdown in individual lines, nested lists will be parsed as code instead of nested lists.</p>
+</li>
+<li>
+<p>We can extract / capture the text / image to render from each markdown node event, e.g. the link text or the image path from a link.</p>
+</li>
+<li>
+<p>We need to map each markdown element into its plain text form for <code>cosmic-text</code> measurement. An example of some markdown elements:</p>
+<pre><pre class="playground"><code class="language-rust edition2021"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub enum MarkdownElement {
+    Text(String),
+    Image {
+        src: String,
+        alt: String,
+        width: Option&lt;u32&gt;,
+        height: Option&lt;u32&gt;,
+    },
+    Link {
+        text: String,
+        url: String,
+    },
+    Code {
+        language: String,
+        code: String,
+    },
+}
+
+impl MarkdownElement {
+    pub fn plain_text(&amp;self) -&gt; &amp;str {
+        match self {
+            Self::Text(text) =&gt; text.as_str(),
+            Self::Image { alt, .. } =&gt; alt.as_str(),
+            Self::Link { text, .. } =&gt; text.as_str(),
+            Self::Code { code, .. } =&gt; code.as_str(),
+        }
+    }
+}
+<span class="boring">}</span></code></pre></pre>
+<p><code>pulldown-cmark::Event</code> / <code>comrak::nodes::NodeValue</code> already parse the markdown elements into their respective variants; we could implement a trait to extract the plain text form for each element that we support condensing.</p>
+</li>
+<li>
+<p>Start first line.</p>
+</li>
+<li>
+<p>For every markdown <code>Event::SoftBreak</code>, move to a new line.</p>
+</li>
+<li>
+<p>For every markdown <code>Event::HardBreak</code> or block element, move to a new line with an empty line in between.</p>
+</li>
+<li>
+<p>All other kinds of elements should be inline elements, which we need to track the <code>x</code> and <code>y</code> coordinates for, as well as measure the width and height.</p>
+</li>
+<li>
+<p>For each line:</p>
+<ol>
+<li>
+<p>For all consecutive non-image elements, combine the <code>plain_text</code>, then use <code>cosmic-text</code> to measure the size of each line.</p>
+<ol>
+<li>Feed the combined text into a <code>cosmic_text::Buffer</code> using <code>buffer.set_text(..)</code>.</li>
+<li>Run <code>buffer.shape_until_scroll(..)</code> for the chunked lines to be computed.</li>
+<li>Run <code>buffer.layout_runs()</code> to iterate over the layout runs.</li>
+</ol>
+</li>
+<li>
+<p>If there is an image within the line, determine its width and height, and if it will fit into the last <code>layout_run</code>. If it will, then the last layout run's height should be <code>max(layout_run.line_height, image.height())</code>; otherwise, place the image on the next line.</p>
+<p>To determine the image's width and height, if its <code>dest_url</code> ends with a fragment which looks like query params for <code>w</code> and <code>h</code>, e.g. <code>#w=100&amp;h=200</code>, then we parse the width and height from the fragment. Otherwise we default to width: 50 and height: 40.</p>
+</li>
+<li>
+<p>Store each layout run against the markdown element, as each of these will be needed to specify the coordinates of the SVG element that will be rendered.</p>
+</li>
+<li>
+<p>Repeat until all markdown elements have been measured.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>?? How do we handle images that are too large to fit on a single line?</p>
+</li>
+<li>
+<p>?? How do we handle nested lists -- do we track indentation level?</p>
+</li>
+</ol>
+<p>This is high complexity to support -- we would end up writing a sub-par layout engine which may be best left to HTML.</p>
+<p><code>comrak::nodes::NodeValue</code> and <code>pulldown_cmark::Event</code> provide the <code>LineBreak</code> variant which allows tracking of when nodes would break.</p>
+<details><summary>Possible data structure</summary>
+<pre><code class="language-yaml">provided_desc: |
+  Some provided text:
+
+  - **Item 1:** Some description with [link](https://example.com).
+  - **Item 2:** Some description with ![image](https://example.com/image.png).
+  - **Item 3:** Some code:
+
+      ```yaml
+      key: value
+      ```
+
+node_content_blocks:
+  rendered_text: "Some provided text:\n\n- **Item 1:** Some description with link.\n- **Item 2:** Some description with "
+  # first level (container) taffy nodes (containers of multiple lines) have:
+  #
+  # * flex_direction: row
+  # * flex_wrap: nowrap
+  #
+  # so that each line will be on its own row.
+  #
+  # second level taffy nodes (each line) have:
+  #
+  # * flex_direction: row
+  # * flex_wrap: wrap
+  taffy_nodes:  # `NodeContentBlocks`, which is a `Vec&lt;NodeContentBlock&gt;` newtype
+    -           # `NodeContentBlock` for first line
+      spans:    # `Vec&lt;NodeContentSpan&gt;`
+        - text: # `NodeContentSpan::Text`
+            value: "Some provided text:\n"
+    - # second line
+      spans:
+        - text:
+            value: "\n"
+    - # third line
+      spans:
+        - text:
+            value: "- "
+        - text:
+            value: "**Item 1:**"
+            attrs: { family: "Monospace", weight: "Bold" }
+        - text:
+            value: " Some description with link.\n"
+    - # fourth line
+      spans:
+        - text:
+            value: "- "
+        - text:
+            value: "**Item 2:**"
+            attrs: { family: "Monospace", weight: "Bold" }
+        - text:
+            value: " Some description with "
+        - image:  # `NodeContentSpan::Image`
+            path: https://example.com/image.png
+            width: 100  # TODO: either load the image
+            height: 100
+        - text:
+            value: ".\n"
+    - # fifth line
+      spans:
+        - text:
+            value: "- "
+        - text:
+            value: "**Item 2:**"
+            attrs: { family: "Monospace", weight: "Bold" }
+        - text:
+            value: " Some code:"
+    - # code block, need to somehow indicate it is indented
+      spans:
+        - text:
+            value: "```yaml\n"
+        - text:
+            value: "key:"
+            attrs: { family: "Monospace", color: "blue" }
+        - text:
+            value: " "
+        - text:
+            value: "value\n"
+            attrs: { family: "Monospace", color: "green" }
+        - text:
+            value: "```\n"
+</code></pre>
+</details>
+<h4 id="option-b-no-images-in-markdown"><a class="header" href="#option-b-no-images-in-markdown">Option B: No Images in Markdown</a></h4>
+<ol>
+<li>Parse all markdown as a whole. This is needed to retain context, e.g. nested lists.</li>
+<li>We can extract / capture the text / image to render from each markdown node event, e.g. the link text or the image path from a link.</li>
+<li>Use <code>cosmic-text</code> to measure text runs.</li>
+<li>Within each text run, we still need to track the spans for normal text, bold text, etc.</li>
+<li>We may add support for including images with a separate taffy node next to the text, and the width and height can be provided/loaded width/height for each image.</li>
+</ol>
+<details><summary>Possible data structure</summary>
+<pre><code class="language-yaml">provided_desc: |
+  Some provided text:
+
+  - **Item 1:** Some description with [link](https://example.com).
+  - **Item 2:** Some description with ![image](https://example.com/image.png).
+  - **Item 3:** Some code:
+
+      ```yaml
+      key: value
+      ```
+
+node_content_blocks:
+  rendered_text: |
+    Some provided text:
+
+    - Item 1: Some description with link.
+    - Item 2: Some description with image.
+    - Item 3: Some code:
+
+        ```yaml
+        key: value
+        ```
+  spans: # we could store indices instead of duplicates of the text
+    - value: "Some provided text:\n"
+    - value: "\n"
+    - value: "- "
+    - value: "Item 1:"
+      attrs: { weight: "Bold" }
+    - value: " Some description with "
+    - value: "link"
+      attrs: { color: Color::rgb(0, 0, 255) }
+    - value: ".\n"
+    - value: "- "
+    - value: "Item 2:"
+      attrs: { weight: "Bold" }
+    - value: " Some description with "
+    - value: "image"
+      attrs: { color: Color::rgb(0, 0, 255) }
+    - value: ".\n"
+    - value: "- "
+    - value: "Item 3:"
+      attrs: { weight: "Bold" }
+    - value: " Some code:\n"
+    - value: "\n"
+    - value: "    ```yaml\n"
+    - value: "    "
+    - value: "key:"
+      attrs: { color: Color::rgb(0, 255, 100) }
+    - value: " "
+    - value: "value\n"
+      attrs: { color: Color::rgb(0, 100, 255) }
+    - value: "    ```\n"
+</code></pre>
+</details>
+<h4 id="option-c-syntax-highlighted-markdown"><a class="header" href="#option-c-syntax-highlighted-markdown">Option C: Syntax Highlighted Markdown</a></h4>
+<p>Most straightforward -- don't condense text / load images, just use the description as is:</p>
+<ol>
+<li>
+<p>Use <code>cosmic-text</code> to measure monospace text dimensions, and chunk the text into lines.</p>
+</li>
+<li>
+<p>Use <code>syntect</code> to style the text chunked by <code>cosmic-text</code>, as the chunked text is split correctly so that we can compute the SVG text positions. We don't need to parse markdown because <code>syntect</code> uses built-in grammars for highlighting.</p>
+<p>This means we:</p>
+<ol>
+<li>
+<p>Use <code>cosmic-text</code> to measure monospace text dimensions to get the <code>layout_runs</code>.</p>
+</li>
+<li>
+<p>Compute the width of the taffy node based on the max width of each <code>layout_run</code></p>
+</li>
+<li>
+<p>Compute the height of the taffy node based on the number of layout_runs + 1 <code>* buffer.metrics().line_height</code>.</p>
+</li>
+<li>
+<p>Compute the syntax highlighted spans by concatenating all <code>layout_run.text</code>s with <code>\n</code>.</p>
+</li>
+<li>
+<p><code>syntect</code> highlight it:</p>
+<pre><pre class="playground"><code class="language-rust edition2021"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::io::BufRead;
+
+use syntect::{
+    parsing::SyntaxSet,
+    highlighting::{ThemeSet, Style},
+    easy::HighlightFile,
+};
+
+let node_id = "example_node_id";
+let syntax_set = SyntaxSet::load_defaults_newlines();
+let theme_set = ThemeSet::load_defaults();
+let mut highlighter = HighlightFile::new(node_id, &amp;syntax_set, &amp;theme_set.themes["InspiredGitHub"]).unwrap();
+let mut line_buffer = String::new();
+
+while highlighter.reader.read_line(&amp;mut line_buffer)? &gt; 0 {
+    let highlighted_spans: Vec&lt;(Style, &amp;str)&gt; = highlighter.highlight_lines.highlight_line(&amp;line_buffer, &amp;syntax_set).expect("Failed to highlight line.");
+
+    // TODO: store `highlighted_spans` against the node,
+    // e.g. add an `Option&lt;Vec&lt;(Style, &amp;str)&gt;&gt;` field in `NodeContext`.
+    // That way, we can output the appropriate `&lt;text&gt;` element in the SVG with styling.
+
+    line_buffer.clear(); // read_line appends so we need to clear between lines
+}
+<span class="boring">}</span></code></pre></pre>
+</li>
+</ol>
+</li>
+</ol>
+<p>Note: We need to store the <code>syntect</code> syntax highlighting data for each chunked line in the node context, because it is dependent on the diagram dimensions. If we compute it without the dimensions, we need to store range / span information per syntax highlight, and intersect words in each chunk spans, which is complicated.</p>
+<h4 id="thinking"><a class="header" href="#thinking">Thinking</a></h4>
+<p>Arguably:</p>
+<ul>
+<li>Most nodes would have zero or one image, and placing the image at a fixed position is sufficient.</li>
+<li>However! It's very tempting to include images, and expect them to "just work" and render inside the node.</li>
+</ul>
+<p>It make sense to either go with option A (full markdown support) or option C: syntax highlighted markdown (simplest, common use case).</p>
+<ol>
+<li>
+<p><input disabled="" type="checkbox" checked=""/>
+Let's attempt option A first.</p>
+<p>After working through how we'd do layouting, it is clear it's not sensible to parse markdown for the links and images (which discards the original text, e.g. list nesting), and then trying to layout markdown elements without an HTML layout engine.</p>
+<p>We should either fully implement markdown support (e.g. with <code>blitz</code>), or just syntax highlight the provided markdown (e.g. with <code>syntect</code>) without attempting to condense links or load images (option C).</p>
+</li>
+<li>
+<p><input disabled="" type="checkbox"/>
+Attempt option C.</p>
+</li>
+</ol>
+<h2 id="ideas--learnings-from-dot_ix"><a class="header" href="#ideas--learnings-from-dot_ix">Ideas / Learnings from <code>dot_ix</code></a></h2>
+<ol>
+<li>
+<p>✅ Ability to combine both <code>Thing</code> diagrams and <code>Process</code> diagrams. i.e. a process diagram whose steps show what is happening on the things. Maybe we just have one kind of diagram that does both.</p>
+<ol>
+<li>✅ Maybe we just have one kind of diagram that does both.</li>
+<li>✅ What <code>dot_ix</code> has as tags can be distinguished as <code>Process</code>es or <code>TagGroup</code>s.</li>
+</ol>
+</li>
+<li>
+<p>When a node is styled with certain colours, apply it to all child nodes.</p>
+</li>
+<li>
+<p>✅ Light / Medium / Dark presets for shading.</p>
+</li>
+<li>
+<p>✅ Dependency diagrams: is it possible to select a node, and a menu appears, with buttons each to highlight:</p>
+<ol>
+<li>All transitive dependencies this depends on.</li>
+<li>All transitive dependents that depend on this.</li>
+<li>Immediate neighbours.</li>
+</ol>
+<p>Need to experiment with <code>group-focus-within</code> from tailwind.</p>
+<p>Looks like it may be possible with different CSS pseudo classes / pseudo elements.</p>
+<p>e.g. when an element is clicked on, it becomes the <code>:target</code> element in the document, and the css selector <code>#element-id:target ~ #other</code> allows you to style <code>#other</code> when <code>#element-id</code> was clicked, presumably when the focus is changed from  <code>#element-id</code> to something else.</p>
+<p>Tried this, it works if we use <code>:target</code> -- see experiment 4.</p>
+<p>Notes:</p>
+<ol>
+<li>We must have a <code>group/root</code> top level element, so that we can use <code>group-[:has(#proc-three:target)]/root:visible</code> to set visibility based on the document containing a particular <code>:target</code>.</li>
+<li><code>z-index</code> has no effect on the stacking order of elements in SVGs, so process steps must be placed before the process nodes to be rendered below them.</li>
+<li>That also means, <code>tabindex="0"</code> cannot be used on every element, because we want the process nodes to be tabbed to before process steps.</li>
+<li><code>encrecss</code> doesn't correctly handle IDs with underscores in class names -- it changes them to spaces. We can probably get this bug fixed.</li>
+</ol>
+</li>
+<li>
+<p>Use <a href="https://github.com/oxalica/async-lsp"><code>async-lsp</code></a> to provide context-aware completions.</p>
+</li>
+<li>
+<p>❌ SVG has the [<code>&lt;set&gt;</code>][<code>&lt;set&gt;</code>] element which allows you to change the value of an attribute over time, or on event. Try it with the <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/end"><code>end</code></a> attribute, which lets you go <code>end="elementId.click"</code>. Maybe we can use <code>&lt;set attributeName="class" to="round" begin="me.focus" end="me.blur" /&gt;</code>.</p>
+<p>Tried this -- see experiment 3. It functionally could work, but github blocks SVG animations.</p>
+<p>So the animation state <em>could</em> be used to store the selected process state, but we can't rely on it working in all cases.</p>
+</li>
+<li>
+<p>Render <code>taffy</code> trees for different screen sizes, and use CSS media queries to position the nodes instead of <code>x</code> and <code>y</code> coordinates.</p>
+<pre><code class="language-svg">&lt;svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;style&gt;
+    rect {
+    fill: black;
+    transform: translateX(10px);
+    }
+&lt;/style&gt;
+&lt;style media="(width &gt;= 600px)"&gt;
+    rect {
+    fill: seagreen;
+    transform: translateX(50px);
+    }
+&lt;/style&gt;
+
+&lt;text y="15"&gt;Resize the window to see the effect&lt;/text&gt;
+&lt;rect y="20" width="200" height="200" /&gt;
+&lt;/svg&gt;
+</code></pre>
+</li>
+</ol>
+<h2 id="example-input"><a class="header" href="#example-input">Example Input</a></h2>
+<p>See <a href="example_input.html"><code>example_input.md</code></a> for an example.</p>
+<h2 id="example-intermediate-representation-ir"><a class="header" href="#example-intermediate-representation-ir">Example Intermediate Representation (IR)</a></h2>
+<p>See <a href="example_intermediate_representation.html"><code>example_intermediate_representation.md</code></a> for an example.</p>
+<h2 id="experiments"><a class="header" href="#experiments">Experiments</a></h2>
+<h3 id="1-group-focus"><a class="header" href="#1-group-focus">1. Group Focus</a></h3>
+<p><object
+    type="image/svg+xml"
+    data="disposition/group_focus_experiment.svg"
+    /></object>
+<br/></p>
+<h3 id="2-peer-data-attribute"><a class="header" href="#2-peer-data-attribute">2. Peer Data Attribute</a></h3>
+<p><object
+    type="image/svg+xml"
+    data="disposition/peer_data_attribute_experiment.svg"
+    /></object>
+<br/></p>
+<h3 id="3-animation--set-for-selecting-process"><a class="header" href="#3-animation--set-for-selecting-process">3. Animation / <code>&lt;set&gt;</code> for selecting process</a></h3>
+<p>The concept looks good using <code>&lt;set&gt;</code>, but in <a href="https://github.com/azriel91/dot_ix/pull/38#issuecomment-3691322557"><code>dot_ix#38 (comment)</code></a> we should that it doesn't work -- the rendered SVG's animations don't show the processes.</p>
+<p><object
+    type="image/svg+xml"
+    data="disposition/process_input_set_experiment.svg"
+    /></object>
+<br/></p>
+<h3 id="4-target-for-selecting-process"><a class="header" href="#4-target-for-selecting-process">4. <code>:target</code> for selecting process</a></h3>
+<p>This works, as seen on <a href="https://github.com/azriel91/dot_ix/pull/38#issuecomment-3691322557"><code>dot_ix#38 (comment)</code></a>. To not affect the document's bookmark, the SVG needs to be inside its own frame / opened in its own tab.</p>
+<p><object
+    type="image/svg+xml"
+    data="disposition/process_input_target_experiment.svg"
+    /></object>
+<br/></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../side_projects/dot_ix.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../side_projects/disposition/example_input.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../side_projects/dot_ix.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../side_projects/disposition/example_input.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../src/js/highlightjs-line-numbers.min.js"></script>
+
+
+    </div>
+    </body>
+</html>

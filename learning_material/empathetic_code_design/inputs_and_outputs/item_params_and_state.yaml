@@ -1,0 +1,68 @@
+things:
+  a:
+    a_params_src: {}
+    a_params_dest: {}
+    a_state: {}
+  b:
+    b_params_name: {}
+    b_state: {}
+  c:
+    c_params_file_path: {}
+    c_params_bucket_name: {}
+    c_params_object_key: {}
+    c_state: {}
+thing_names:
+  a: "a: 📥 file download"
+  b: "b: 🪣 s3 bucket"
+  c: "c: 📤 s3 object"
+  a_params_src: "src"
+  a_params_dest: "dest"
+  a_state: "FileDownload State"
+  b_params_name: "name"
+  b_state: "S3Bucket State"
+  c_params_file_path: "file_path"
+  c_params_bucket_name: "bucket_name"
+  c_params_object_key: "object_key"
+  c_state: "S3Object State"
+thing_descs:
+  a_state: |-
+    **path:**\
+    PathBuf\
+    **md5:**\
+    Md5Sum
+  b_state: |-
+    **name:**\
+    String
+  c_state: ".."
+thing_dependencies:
+  edge_a__b:
+    kind: "sequence"
+    things: [a, b]
+  edge_b__c:
+    kind: "sequence"
+    things: [b, c]
+thing_layouts:
+  a: "column"
+  b: "column"
+  c: "column"
+entity_types:
+  a_params_src: [type_param]
+  a_params_dest: [type_param]
+  a_state: [type_state]
+  b_params_name: [type_param]
+  b_state: [type_state]
+  c_params_file_path: [type_param]
+  c_params_bucket_name: [type_param]
+  c_params_object_key: [type_param]
+  c_state: [type_state]
+theme_types_styles:
+  type_param:
+    node_defaults:
+      shape_color: "fuchsia"
+  type_state:
+    node_defaults:
+      shape_color: "yellow"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"
+  dependency_edge_curvature: "curved"

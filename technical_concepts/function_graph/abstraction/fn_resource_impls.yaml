@@ -1,0 +1,29 @@
+things:
+  fn_res_trait: {}
+  fn_resource: {}
+thing_names:
+  fn_res_trait: "trait FnRes {}"
+  fn_resource: "struct FnResource<Fun, Ret, Args> {}"
+thing_descs:
+  fn_resource: |-
+    `struct FnResource<Fn1, (), (&mut A, &mut B)> {}`\
+    `struct FnResource<Fn2, (), (&mut C, &A)> {}`\
+    `struct FnResource<Fn3, (), (&mut C, &B)> {}`\
+    `struct FnResource<Fn4, (), (&mut D, &C)> {}`\
+    `struct FnResource<Fn5, (), (&A, &B, &C)> {}`
+thing_dependencies:
+  edge_fn_resource__fn_res_trait:
+    kind: "sequence"
+    things: [fn_resource, fn_res_trait]
+entity_types:
+  fn_res_trait: [type_node]
+theme_types_styles:
+  type_node:
+    node_defaults:
+      padding: "8"
+      margin_x: "8"
+      margin_y: "2"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "bottom_to_top"
+  dependency_edge_curvature: "curved"
