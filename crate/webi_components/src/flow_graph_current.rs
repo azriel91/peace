@@ -1,120 +1,110 @@
-use dot_ix::{
-    model::{common::GraphvizDotTheme, info_graph::InfoGraph},
-    rt::IntoGraphvizDotSrc,
-    web_components::DotSvg,
+#[cfg(feature = "server")]
+use dioxus::prelude::dioxus_server;
+use dioxus::{
+    fullstack::post,
+    html::{div::div, GlobalAttributesExtension},
+    prelude::{
+        component, dioxus_fullstack, dioxus_signals, dioxus_vdom, html, rsx, spawn, use_effect,
+        use_signal, Element, ReadableExt, ServerFnError, WritableExt,
+    },
 };
-use leptos::{
-    component,
-    prelude::{ClassAttribute, ElementChild, GetUntracked, ServerFnError, Set, Transition},
-    server, view, IntoView,
-};
+use gloo_timers::future::TimeoutFuture;
+use peace_webi_model::{FlowSvgRevisions, FlowSvgs};
 
-/// Renders the flow graph.
+/// Renders the progress and outcome diagrams of the latest command execution.
 ///
 /// # Future
 ///
 /// * Take in whether any execution is running. Use that info to style
 ///   nodes/edges.
-/// * Take in values so they can be rendered, or `WriteSignal`s, to notify the
+/// * Take in values so they can be rendered, or `Signal`s, to notify the
 ///   component that will render values about which node is selected.
 #[component]
-pub fn FlowGraphCurrent() -> impl IntoView {
-    let (progress_info_graph_get, progress_info_graph_set) =
-        leptos::prelude::signal(InfoGraph::default());
-    let (progress_dot_src_and_styles, progress_dot_src_and_styles_set) =
-        leptos::prelude::signal(None);
+pub fn FlowGraphCurrent() -> Element {
+    let mut flow_svgs = use_signal(FlowSvgs::default);
 
-    let (outcome_info_graph_get, outcome_info_graph_set) =
-        leptos::prelude::signal(InfoGraph::default());
-    let (outcome_dot_src_and_styles, outcome_dot_src_and_styles_set) =
-        leptos::prelude::signal(None);
-
-    leptos::prelude::LocalResource::new(move || async move {
-        use gloo_timers::future::TimeoutFuture;
-
-        loop {
-            if let Ok(Some((progress_info_graph, outcome_info_graph))) = info_graphs_fetch().await {
-                // Progress
-                let progress_dot_src_and_styles =
-                    IntoGraphvizDotSrc::into(&progress_info_graph, &GraphvizDotTheme::default());
-
-                if progress_info_graph != progress_info_graph_get.get_untracked() {
-                    progress_info_graph_set.set(progress_info_graph);
-                    progress_dot_src_and_styles_set.set(Some(progress_dot_src_and_styles));
+    // Effects only run in the browser, so the server does not call the server
+    // function while rendering the page.
+    use_effect(move || {
+        spawn(async move {
+            loop {
+                let revisions_known = flow_svgs.peek().revisions;
+                if let Ok(Some(flow_svgs_new)) = flow_svgs_current_fetch(revisions_known).await {
+                    flow_svgs.set(flow_svgs_new);
                 }
 
-                // Outcome
-                let outcome_dot_src_and_styles =
-                    IntoGraphvizDotSrc::into(&outcome_info_graph, &GraphvizDotTheme::default());
-
-                if outcome_info_graph != outcome_info_graph_get.get_untracked() {
-                    if let Ok(outcome_info_graph_serialized) =
-                        serde_yaml::to_string(&outcome_info_graph)
-                    {
-                        leptos::logging::log!("{outcome_info_graph_serialized}");
-                    }
-
-                    outcome_info_graph_set.set(outcome_info_graph);
-                    outcome_dot_src_and_styles_set.set(Some(outcome_dot_src_and_styles));
-                }
+                TimeoutFuture::new(250).await;
             }
-
-            TimeoutFuture::new(250).await;
-        }
+        });
     });
 
-    view! {
-        <div class="flex items-center justify-center">
-            <Transition fallback=move || view! { <p>"Loading graph..."</p> }>
-                <DotSvg
-                    info_graph=progress_info_graph_get.into()
-                    dot_src_and_styles=progress_dot_src_and_styles.into()
-                />
-                <DotSvg
-                    info_graph=outcome_info_graph_get.into()
-                    dot_src_and_styles=outcome_dot_src_and_styles.into()
-                />
-            </Transition>
-        </div>
+    let flow_svgs = flow_svgs.read();
+    let FlowSvgs {
+        progress_svg,
+        outcome_svg,
+        revisions: _,
+    } = &*flow_svgs;
+
+    rsx! {
+        div {
+            class: "flex items-center justify-center",
+            div { dangerous_inner_html: "{progress_svg}" }
+            div { dangerous_inner_html: "{outcome_svg}" }
+        }
     }
 }
 
-#[server]
-async fn info_graphs_fetch() -> Result<Option<(InfoGraph, InfoGraph)>, ServerFnError> {
-    use std::sync::{Arc, Mutex};
+/// Returns the SVGs of the latest command execution, if their revisions are
+/// different to `revisions_known`.
+#[post(
+    "/api/webi/flow_svgs_current",
+    cmd_execution_id: dioxus::server::axum::Extension<
+        std::sync::Arc<std::sync::Mutex<Option<peace_cmd_model::CmdExecutionId>>>,
+    >,
+    flow_progress_diagrams: dioxus::server::axum::Extension<
+        peace_webi_model::FlowProgressDiagrams<peace_cmd_model::CmdExecutionId>,
+    >,
+    flow_outcome_diagrams: dioxus::server::axum::Extension<
+        peace_webi_model::FlowOutcomeDiagrams<peace_cmd_model::CmdExecutionId>,
+    >
+)]
+async fn flow_svgs_current_fetch(
+    revisions_known: FlowSvgRevisions,
+) -> Result<Option<FlowSvgs>, ServerFnError> {
+    let cmd_execution_id = cmd_execution_id.lock().ok().as_deref().copied().flatten();
+    let Some(cmd_execution_id) = cmd_execution_id else {
+        return Ok(None);
+    };
 
-    use peace_cmd_model::CmdExecutionId;
-    use peace_webi_model::{FlowOutcomeInfoGraphs, FlowProgressInfoGraphs};
+    let flow_progress_diagrams = flow_progress_diagrams.lock().ok();
+    let flow_outcome_diagrams = flow_outcome_diagrams.lock().ok();
+    let flow_diagram_progress = flow_progress_diagrams
+        .as_ref()
+        .and_then(|flow_diagrams| flow_diagrams.get(&cmd_execution_id));
+    let flow_diagram_outcome = flow_outcome_diagrams
+        .as_ref()
+        .and_then(|flow_diagrams| flow_diagrams.get(&cmd_execution_id));
 
-    let cmd_execution_id = leptos::prelude::use_context::<Arc<Mutex<Option<CmdExecutionId>>>>();
-    let flow_progress_info_graphs =
-        leptos::prelude::use_context::<FlowProgressInfoGraphs<CmdExecutionId>>();
-    let flow_outcome_info_graphs =
-        leptos::prelude::use_context::<FlowOutcomeInfoGraphs<CmdExecutionId>>();
+    let flow_svgs = flow_diagram_progress.zip(flow_diagram_outcome).and_then(
+        |(flow_diagram_progress, flow_diagram_outcome)| {
+            let revisions = FlowSvgRevisions {
+                progress: flow_diagram_progress.revision,
+                outcome: flow_diagram_outcome.revision,
+            };
+            if revisions == revisions_known {
+                return None;
+            }
 
-    if let Some(((cmd_execution_id, flow_progress_info_graphs), flow_outcome_info_graphs)) =
-        cmd_execution_id
-            .zip(flow_progress_info_graphs)
-            .zip(flow_outcome_info_graphs)
-    {
-        let cmd_execution_id = cmd_execution_id.lock().ok().as_deref().copied().flatten();
-        let flow_progress_info_graphs = flow_progress_info_graphs.lock().ok();
+            let progress_svg = flow_diagram_progress.svg.clone();
+            let outcome_svg = flow_diagram_outcome.svg.clone();
+            let flow_svgs = FlowSvgs {
+                progress_svg,
+                outcome_svg,
+                revisions,
+            };
+            Some(flow_svgs)
+        },
+    );
 
-        let progress_info_graph = cmd_execution_id.zip(flow_progress_info_graphs).and_then(
-            |(cmd_execution_id, flow_progress_info_graphs)| {
-                flow_progress_info_graphs.get(&cmd_execution_id).cloned()
-            },
-        );
-
-        let flow_outcome_info_graphs = flow_outcome_info_graphs.lock().ok();
-        let outcome_info_graph = cmd_execution_id.zip(flow_outcome_info_graphs).and_then(
-            |(cmd_execution_id, flow_outcome_info_graphs)| {
-                flow_outcome_info_graphs.get(&cmd_execution_id).cloned()
-            },
-        );
-
-        Ok(progress_info_graph.zip(outcome_info_graph))
-    } else {
-        Ok(None)
-    }
+    Ok(flow_svgs)
 }

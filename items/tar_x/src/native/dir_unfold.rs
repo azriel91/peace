@@ -51,7 +51,8 @@ impl DirUnfold {
 
                     if let Some(dir_entry) = dir_entry {
                         let entry_path = dir_entry.path();
-                        // Don't include directories as dir entries, but recursively descend
+                        // Don't include directories as dir entries, but
+                        // recursively descend
                         let file_type = dir_entry.file_type().await.map_err(
                             // We don't cover corrupted tar contents in tests.
                             #[cfg_attr(coverage_nightly, coverage(off))]
@@ -63,11 +64,13 @@ impl DirUnfold {
 
                         let dest_dir_relative_path = dir_path_base_rel.join(dir_entry.file_name());
 
-                        // Ignore directories in tracked `FileMetadata`s, because:
+                        // Ignore directories in tracked `FileMetadata`s,
+                        // because:
                         //
                         // * mtime of tar entries is the mtime it was created.
-                        // * mtime of directories on the file system is always the time it is
-                        //   unpacked, even if the unpack is told to `preserve_mtime`.
+                        // * mtime of directories on the file system is always
+                        //   the time it is unpacked, even if the unpack is told
+                        //   to `preserve_mtime`.
                         if file_type.is_dir() {
                             dir_to_reads.push_back(DirToRead {
                                 dir_path: entry_path,
@@ -108,7 +111,8 @@ impl DirUnfold {
                         tokio::fs::read_dir(&dir_path)
                             .await
                             .map_err(
-                                // We don't cover corrupted tar contents in tests.
+                                // We don't cover corrupted tar contents in
+                                // tests.
                                 #[cfg_attr(coverage_nightly, coverage(off))]
                                 |error| TarXError::TarDestReadDir {
                                     dir: dir_path,

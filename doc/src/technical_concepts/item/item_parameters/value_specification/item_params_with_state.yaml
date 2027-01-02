@@ -1,0 +1,59 @@
+things:
+  a: {}
+  b: {}
+  c: {}
+  a_state: {}
+thing_names:
+  a: "a: ⚙️ app compile"
+  b: "b: 🖥️ server launch"
+  c: "c: 📤 file upload"
+  a_state: "State"
+thing_descs:
+  a: |-
+    **Params**
+
+    **repo_path:**\
+    /path/to/project
+  b: |-
+    **Params**
+
+    **image_id:**\
+    abcd1234
+
+    **instance_size:**\
+    large
+  c: |-
+    **Params**
+
+    **src:**\
+    `${app_path}`
+
+    **dest:**\
+    user@ip:/path/to/dest
+  a_state: |-
+    **app_path:**\
+    target/debug/app
+thing_dependencies:
+  edge_a__b:
+    kind: "sequence"
+    things: [a, b]
+  edge_b__c:
+    kind: "sequence"
+    things: [b, c]
+  edge_a_state__c:
+    kind: "sequence"
+    things: [a_state, c]
+entity_types:
+  a_state: [type_state]
+  edge_a_state__c__0: [type_edge_violet]
+theme_types_styles:
+  type_state:
+    node_defaults:
+      shape_color: "yellow"
+  type_edge_violet:
+    edge_defaults:
+      shape_color: "violet"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"
+  dependency_edge_curvature: "curved"

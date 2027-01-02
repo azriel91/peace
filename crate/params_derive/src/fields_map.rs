@@ -18,12 +18,12 @@ where
             let fields_named: FieldsNamed = parse_quote!({
                 #(#fields_mapped,)*
             });
-            Fields::from(fields_named)
+            Fields::Named(fields_named)
         }
         Fields::Unnamed(_fields_unnamed) => {
             let fields_mapped = fields_mapped.map(|(_field, expr)| expr);
             let fields_unnamed: FieldsUnnamed = parse_quote!((#(#fields_mapped,)*));
-            Fields::from(fields_unnamed)
+            Fields::Unnamed(fields_unnamed)
         }
         Fields::Unit => fields.clone(),
     }
@@ -50,16 +50,17 @@ pub fn fields_to_value_spec(fields: &mut Fields, peace_params_path: &Path) {
         if is_phantom_data(field_ty) {
             field_ty.clone()
         } else {
-            // For external types, we don't know if they implement `ValueSpec`, so we treat
-            // fields with this attribute as `ParamsSpecFieldless`. Have tried to hold a
-            // `Box<dyn ValueSpecRt>`, so it could delegate to either the `ValueSpec` or
-            // `ParamsSpecFieldless`. However, it makes it hard to deserialize from a
-            // serialized `ValueSpec` because we would have to generate a concrete type with
-            // the `field_ty`, which may make it impossible to handle upgrades / evolving
-            // params types.
+            // For external types, we don't know if they implement `ValueSpec`,
+            // so we treat fields with this attribute as `ParamsSpecFieldless`.
+            // Have tried to hold a `Box<dyn ValueSpecRt>`, so it could delegate
+            // to either the `ValueSpec` or `ParamsSpecFieldless`. However, it
+            // makes it hard to deserialize from a serialized `ValueSpec`
+            // because we would have to generate a concrete type with
+            // the `field_ty`, which may make it impossible to handle upgrades /
+            // evolving params types.
             //
-            // In #119, we tried using `ValueSpec` for recursive value spec resolution, but
-            // it proved too difficult.
+            // In #119, we tried using `ValueSpec` for recursive value spec
+            // resolution, but it proved too difficult.
             syn::parse2(field_spec_ty(peace_params_path, field_ty))
                 .expect("Failed to parse field to value spec.")
         }

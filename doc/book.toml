@@ -8,9 +8,6 @@ title = "The Peace Framework"
 [rust]
 edition = "2021"
 
-[preprocessor.graphviz]
-command = "mdbook-graphviz"
-
 [output.html]
 theme = "theme"
 additional-css = [

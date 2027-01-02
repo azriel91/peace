@@ -59,29 +59,14 @@ cfg_if::cfg_if! {
 }
 
 cfg_if::cfg_if! {
-    if #[cfg(feature = "hydrate")] {
-        use wasm_bindgen::prelude::wasm_bindgen;
-        use leptos::prelude::view;
-        use peace::webi_components::{App, ChildrenFn};
-
-        #[wasm_bindgen]
-        pub async fn hydrate() {
-            use crate::web_components::EnvDeployHome;
-
-            // initializes logging using the `log` crate
-            let _log = console_log::init_with_level(log::Level::Debug);
-            console_error_panic_hook::set_once();
-
-            let app_home = ChildrenFn::new(EnvDeployHome);
-
-            leptos::mount::hydrate_body(move || {
-                view! {
-                    <App app_home />
-                }
-            });
-        }
+    if #[cfg(any(feature = "server", feature = "web"))] {
+        pub mod app;
+        pub mod cmd_exec_request;
+        pub mod components;
+        pub mod route;
+        pub mod views;
     }
 }
 
-#[cfg(any(feature = "web_server", feature = "hydrate"))]
-pub mod web_components;
+#[cfg(feature = "server")]
+pub mod web_server;

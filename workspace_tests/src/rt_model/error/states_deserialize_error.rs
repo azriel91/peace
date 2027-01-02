@@ -9,8 +9,7 @@ fn coverage_diagnostic() {
         states_file_source: NamedSource::new("states_current.yaml", String::from("vec_item: ~")),
         error_span: None,
         error_message: String::from("Failed to deserialize states."),
-        context_span: None,
-        error: serde_yaml::Error::custom("custom error"),
+        error: serde_saphyr::Error::custom("custom error"),
     });
 
     std::borrow::Borrow::<dyn miette::Diagnostic + '_>::borrow(&error);

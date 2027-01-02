@@ -764,8 +764,10 @@ async fn goal_runs_state_goal_for_each_item() -> Result<(), Box<dyn std::error::
         let mut type_reg = TypeReg::<ItemId, BoxDtDisplay>::new_typed();
         type_reg.register::<VecCopyState>(VecCopyItem::ID_DEFAULT.clone());
 
-        let deserializer = serde_yaml::Deserializer::from_slice(&states_slice);
-        StatesGoal::from(type_reg.deserialize_map(deserializer)?)
+        let type_map = serde_saphyr::with_deserializer_from_slice(&states_slice, |deserializer| {
+            type_reg.deserialize_map(deserializer)
+        })?;
+        StatesGoal::from(type_map)
     };
     assert_eq!(
         Some(VecCopyState::from(vec![0u8, 1, 2, 3, 4, 5, 6, 7])).as_ref(),

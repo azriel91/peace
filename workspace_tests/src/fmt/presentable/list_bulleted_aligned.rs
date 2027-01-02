@@ -71,21 +71,21 @@ fn debug() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     assert_eq!(
         r#"- - abc
   - def
 "#,
-        serde_yaml::to_string(&ListBulletedAligned::new(vec![("abc", "def")]))?
+        serde_saphyr::to_string(&ListBulletedAligned::new(vec![("abc", "def")]))?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
+fn deserialize() -> Result<(), serde_saphyr::Error> {
     assert_eq!(
         ListBulletedAligned::new(vec![(String::from("abc"), String::from("def"))]),
-        serde_yaml::from_str("- [abc, def]")?,
+        serde_saphyr::from_str("- [abc, def]")?,
     );
     Ok(())
 }

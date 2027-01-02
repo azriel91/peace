@@ -26,6 +26,7 @@ use crate::ProgressComplete;
 /// function to render as part of the progress output, and that detail may not
 /// be `Copy` -- not sure yet.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ProgressStatus {
     /// This item is registered for execution.
     ///

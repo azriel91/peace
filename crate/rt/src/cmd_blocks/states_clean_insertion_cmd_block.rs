@@ -24,6 +24,8 @@ cfg_if::cfg_if! {
 ///
 /// This calls [`Item::state_clean`] for each item, and groups them together
 /// into `StatesClean`.
+///
+/// [`Item::state_clean`]: peace_cfg::Item::state_clean
 #[derive(Debug)]
 pub struct StatesCleanInsertionCmdBlock<CmdCtxTypesT>(PhantomData<CmdCtxTypesT>);
 

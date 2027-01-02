@@ -1,6 +1,6 @@
 use std::fmt::{self, Debug};
 
-use dot_ix_model::info_graph::InfoGraph;
+use disposition_input_model::InputDiagram;
 use futures::future::LocalBoxFuture;
 use peace_flow_rt::Flow;
 use peace_params::{MappingFnReg, ParamsSpecs};
@@ -14,7 +14,7 @@ use crate::{CmdExecSpawnCtx, WebiOutput};
 pub struct FlowWebiFns<E, CmdExecReqT> {
     /// Flow to work with.
     pub flow: Flow<E>,
-    /// Function to create an `InfoGraph`.
+    /// Function to create an `InputDiagram`.
     ///
     /// # Design
     ///
@@ -22,11 +22,18 @@ pub struct FlowWebiFns<E, CmdExecReqT> {
     /// getting the tool developer to instantiate the `CmdCtx`, then pass the
     /// relevant parameters to the function that we pass in.
     #[allow(clippy::type_complexity)]
-    pub outcome_info_graph_fn: Box<
+    pub outcome_input_diagram_fn: Box<
         dyn Fn(
             &mut WebiOutput,
-            Box<dyn Fn(&Flow<E>, &ParamsSpecs, &MappingFnReg, &Resources<SetUp>) -> InfoGraph>,
-        ) -> LocalBoxFuture<InfoGraph>,
+            Box<
+                dyn Fn(
+                    &Flow<E>,
+                    &ParamsSpecs,
+                    &MappingFnReg,
+                    &Resources<SetUp>,
+                ) -> InputDiagram<'static>,
+            >,
+        ) -> LocalBoxFuture<InputDiagram<'static>>,
     >,
     /// Function to spawn a `CmdExecution`.
     ///
@@ -51,13 +58,19 @@ where
         f.debug_struct("FlowWebiFns")
             .field("flow", &self.flow)
             .field(
-                "outcome_info_graph_fn",
+                "outcome_input_diagram_fn",
                 &stringify!(
                     Box<
                         dyn Fn(
                             &mut WebiOutput,
-                            Box<dyn Fn(&Flow<E>, &ParamsSpecs, &Resources<SetUp>) -> InfoGraph>,
-                        ) -> LocalBoxFuture<InfoGraph>,
+                            Box<
+                                dyn Fn(
+                                    &Flow<E>,
+                                    &ParamsSpecs,
+                                    &Resources<SetUp>,
+                                ) -> InputDiagram<'static>,
+                            >,
+                        ) -> LocalBoxFuture<InputDiagram<'static>>,
                     >
                 ),
             )

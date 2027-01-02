@@ -26,7 +26,8 @@ impl<CmdCtxTypesT> StatesDiscoverCmd<CmdCtxTypesT>
 where
     CmdCtxTypesT: CmdCtxTypes,
 {
-    /// Runs [`try_state_current`] for each [`Item`].
+    /// Runs [`try_state_current`] for each
+    /// [`Item`].
     ///
     /// At the end of this function, [`Resources`] will be populated with
     /// [`StatesCurrent`], and will be serialized to
@@ -41,7 +42,7 @@ where
     /// This function will always serialize states to storage.
     ///
     /// [`Current<T>`]: https://docs.rs/peace_data/latest/peace_data/marker/struct.Current.html
-    /// [`Data`]: peace_cfg::TryFnSpec::Data
+    /// [`Data`]: peace_cfg::Item::Data
     /// [`Item`]: peace_cfg::Item
     /// [`try_state_current`]: peace_cfg::Item::try_state_current
     pub async fn current<'ctx>(
@@ -56,7 +57,8 @@ where
         Self::current_with(cmd_ctx, true).await
     }
 
-    /// Runs [`try_state_current`] for each [`Item`].
+    /// Runs [`try_state_current`] for each
+    /// [`Item`].
     ///
     /// See [`Self::current`] for full documentation.
     ///
@@ -70,6 +72,7 @@ where
     ///   discovery.
     ///
     /// [`try_state_current`]: peace_cfg::Item::try_state_current
+    /// [`Item`]: peace_cfg::Item
     pub async fn current_with<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
         serialize_to_storage: bool,
@@ -108,7 +111,8 @@ where
         Ok(cmd_outcome)
     }
 
-    /// Runs [`try_state_goal`] for each [`Item`].
+    /// Runs [`try_state_goal`] for each
+    /// [`Item`].
     ///
     /// At the end of this function, [`Resources`] will be populated with
     /// [`StatesGoal`], and will be serialized to
@@ -122,7 +126,7 @@ where
     ///
     /// This function will always serialize states to storage.
     ///
-    /// [`Data`]: peace_cfg::TryFnSpec::Data
+    /// [`Data`]: peace_cfg::Item::Data
     /// [`Goal<T>`]: https://docs.rs/peace_data/latest/peace_data/marker/struct.Goal.html
     /// [`Item`]: peace_cfg::Item
     /// [`try_state_goal`]: peace_cfg::Item::try_state_goal
@@ -138,7 +142,8 @@ where
         Self::goal_with(cmd_ctx, true).await
     }
 
-    /// Runs [`try_state_goal`] for each [`Item`].
+    /// Runs [`try_state_goal`] for each
+    /// [`Item`].
     ///
     /// See [`Self::goal`] for full documentation.
     ///
@@ -152,6 +157,7 @@ where
     ///   discovery.
     ///
     /// [`try_state_goal`]: peace_cfg::Item::try_state_goal
+    /// [`Item`]: peace_cfg::Item
     pub async fn goal_with<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
         serialize_to_storage: bool,
@@ -212,7 +218,7 @@ where
     /// This function will always serialize states to storage.
     ///
     /// [`Current<T>`]: https://docs.rs/peace_data/latest/peace_data/marker/struct.Current.html
-    /// [`Data`]: peace_cfg::TryFnSpec::Data
+    /// [`Data`]: peace_cfg::Item::Data
     /// [`Goal<T>`]: https://docs.rs/peace_data/latest/peace_data/marker/struct.Goal.html
     /// [`Item`]: peace_cfg::Item
     /// [`try_state_current`]: peace_cfg::Item::try_state_current

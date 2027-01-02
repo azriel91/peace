@@ -3,10 +3,10 @@ use peace::params::{AnySpecRt, AnySpecRtBoxed, ParamsSpec};
 use crate::mock_item::MockSrc;
 
 #[test]
-fn is_usable_returns_true_for_deserialized_mapping_fn() -> Result<(), serde_yaml::Error> {
-    let params_spec: ParamsSpec<MockSrc> = serde_yaml::from_str(
-        r#"!MappingFn
-field_name: !Some "field_name"
+fn is_usable_returns_true_for_deserialized_mapping_fn() -> Result<(), serde_saphyr::Error> {
+    let params_spec: ParamsSpec<MockSrc> = serde_saphyr::from_str(
+        r#"!mapping_fn
+field_name: !some "field_name"
 mapping_fn_id: "mapping_fn_id"
 "#,
     )?;

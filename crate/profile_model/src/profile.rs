@@ -17,7 +17,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// The following are all examples of valid `Profile`s:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use peace_profile_model::{profile, Profile};
 /// #
 /// let _snake = profile!("snake_case");

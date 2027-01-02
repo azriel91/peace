@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 
 /// Diff between current (dest) and goal (src) state.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
 pub enum S3ObjectStateDiff {
     /// S3 object would be added.
     Added,

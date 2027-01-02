@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@source "./src";
+@source "../../crate/webi_components/src";
+
+/*
+ * `disposition` diagrams use dark colours when the operating system is in dark
+ * mode, so the page does too.
+ */
+@layer base {
+    body {
+        @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+    }
+}

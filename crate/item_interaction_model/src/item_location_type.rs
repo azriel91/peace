@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// [`ItemLocation`]: crate::ItemLocation
 #[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Ord, Eq, Hash, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ItemLocationType {
     /// Rendered with dashed lines.
     ///

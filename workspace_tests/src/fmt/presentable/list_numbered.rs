@@ -57,19 +57,19 @@ fn debug() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     assert_eq!(
         "- abc\n",
-        serde_yaml::to_string(&ListNumbered::new(vec!["abc"]))?
+        serde_saphyr::to_string(&ListNumbered::new(vec!["abc"]))?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
+fn deserialize() -> Result<(), serde_saphyr::Error> {
     assert_eq!(
         ListNumbered::new(vec![(String::from("abc"))]),
-        serde_yaml::from_str("- abc")?,
+        serde_saphyr::from_str("- abc")?,
     );
     Ok(())
 }

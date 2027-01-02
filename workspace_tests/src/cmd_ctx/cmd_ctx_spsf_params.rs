@@ -866,8 +866,8 @@ async fn build_with_item_params_returns_err_when_params_stored_mismatch(
     let item_graph = {
         let mut item_graph_builder = ItemGraphBuilder::new();
         // Without the original ID also registered for the item,
-        // item_params deserialization will fail before reaching the params merge
-        // error.
+        // item_params deserialization will fail before reaching the params
+        // merge error.
         item_graph_builder.add_fn(VecCopyItem::new(item_id!("original_id")).into());
         item_graph_builder.add_fn(VecCopyItem::new(item_id!("new_id")).into());
         item_graph_builder.build()
@@ -1090,8 +1090,8 @@ async fn build_with_item_params_returns_ok_when_spec_fully_not_provided_for_prev
 
     // TODO: without the `u8` resource, we get the following error.
     // The `ParamsResolveError::FromMap` error actually gives us a hint that the
-    // `u8` resource may be missing. We may need to change the test runner to render
-    // the `miette` graphical report.
+    // `u8` resource may be missing. We may need to change the test runner to
+    // render the `miette` graphical report.
     //
     // ```
     // ({
@@ -1169,8 +1169,8 @@ async fn build_with_item_params_returns_ok_when_empty_field_wise_spec_provided_f
         // Note: item_params provided, but not enough to replace mapping function.
         .with_item_params::<VecCopyItem>(
             VecCopyItem::ID_DEFAULT.clone(),
-            // Up for debate, but current implementation is to merge each `ValueSpec` per field
-            // (`ParamsSpec` recurses into `ValueSpec`).
+            // Up for debate, but current implementation is to merge each
+            // `ValueSpec` per field (`ParamsSpec` recurses into `ValueSpec`).
             VecA::field_wise_spec().build(),
         )
         .build()
@@ -1370,6 +1370,7 @@ impl CmdCtxTypes for TestCctCmdCtxSpsf {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Sequence)]
 #[enum_iterator(crate = peace::enum_iterator)]
+#[serde(rename_all = "snake_case")]
 pub enum TestMappingFns {
     Vec1u8,
 }

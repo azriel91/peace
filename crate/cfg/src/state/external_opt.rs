@@ -18,6 +18,7 @@ use serde::{Deserialize, Serialize};
 /// [`External`]: crate::state::External
 #[enser::enser]
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ExternalOpt<V> {
     /// Placeholder indicating this value is not yet defined.
     Tbd,

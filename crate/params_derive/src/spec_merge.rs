@@ -21,7 +21,7 @@ pub fn spec_merge(
             variants_spec_merge(params_field_wise_name, variants, peace_params_path)
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_spec_merge(params_field_wise_name, &fields, peace_params_path)
         }
@@ -164,8 +164,9 @@ pub fn variants_spec_merge(
 
                     // Note: This only merges fields of the same variant.
                     //
-                    // If we wanted to compare different variants, then we'd have to generate a
-                    // `variant_match_arm` for each of the variants.
+                    // If we wanted to compare different variants, then we'd
+                    // have to generate a `variant_match_arm` for each of the
+                    // variants.
                     quote! {
                         match other {
                             #variant_deconstruct_other_and_merge

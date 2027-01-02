@@ -122,8 +122,9 @@ where
                     }
                     #[cfg(feature = "output_progress")]
                     {
-                        // Technically could be 1 or 2, whether we detach an existing before
-                        // attaching another, or just attach one.
+                        // Technically could be 1 or 2, whether we detach an
+                        // existing before attaching another, or just attach
+                        // one.
                         let progress_limit = ProgressLimit::Steps(2);
                         ApplyCheck::ExecRequired { progress_limit }
                     }

@@ -6,6 +6,7 @@ use crate::FileMetadatas;
 
 /// Diff between the tar and extraction directory.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum TarXStateDiff {
     /// Files in the tar are in sync with extraction directory.
     ExtractionInSync,

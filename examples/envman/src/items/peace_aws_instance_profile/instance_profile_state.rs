@@ -10,6 +10,7 @@ use peace::item_interaction_model::ItemLocationState;
 
 /// Instance profile state.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum InstanceProfileState {
     /// Instance profile does not exist.
     None,

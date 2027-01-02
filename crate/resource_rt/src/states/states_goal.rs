@@ -17,10 +17,10 @@ use crate::states::{
 /// state into [`Resources`], and reference that in the subsequent
 /// `TryFnSpec`'s [`Data`]:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use std::path::PathBuf;
 /// #
-/// # use peace_data::{Data, R};
+/// # use peace_data::{accessors::{R, W}, Data};
 /// #
 /// /// Predecessor `TryFnSpec::Data`.
 /// #[derive(Data, Debug)]

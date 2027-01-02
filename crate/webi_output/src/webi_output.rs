@@ -25,12 +25,12 @@ cfg_if::cfg_if! {
 /// An `OutputWrite` implementation that writes to web elements.
 #[derive(Clone, Debug)]
 pub struct WebiOutput {
-    /// Channel to notify the `CmdExecution` task / `leptos` to update the UI.
+    /// Channel to notify the `CmdExecution` task / `dioxus` to update the UI.
     ///
     /// This can be:
     ///
-    /// * Progress `InfoGraph` diagram needs to be restyled.
-    /// * Outcome `InfoGraph` diagram needs to be restyled.
+    /// * Progress `InputDiagram` diagram needs to be restyled.
+    /// * Outcome `InputDiagram` diagram needs to be restyled.
     /// * Execution result to show to the user.
     web_ui_update_tx: Option<mpsc::Sender<WebUiUpdate>>,
 }

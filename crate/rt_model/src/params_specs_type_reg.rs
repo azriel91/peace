@@ -15,6 +15,7 @@ use peace_resource_rt::type_reg::untagged::TypeReg;
 /// [`BoxDtDisplay`]: peace_resource_rt::type_reg::untagged::BoxDtDisplay
 /// [`Params`]: peace_cfg::Item::Params
 /// [`StatesTypeReg`]: crate::StatesTypeReg
+/// [`ParamsSpecsFile`]: peace_resource_rt::paths::ParamsSpecsFile
 #[derive(Debug, Default)]
 pub struct ParamsSpecsTypeReg(TypeReg<ItemId, AnySpecRtBoxed>);
 

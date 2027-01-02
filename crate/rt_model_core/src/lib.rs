@@ -25,6 +25,12 @@ mod error;
 mod items_state_stored_stale;
 mod state_stored_and_discovered;
 
+#[cfg(feature = "error_reporting")]
+pub use crate::yaml_error_report::YamlErrorReport;
+
+#[cfg(feature = "error_reporting")]
+mod yaml_error_report;
+
 cfg_if::cfg_if! {
     if #[cfg(feature = "output_progress")] {
         pub use peace_progress_model::ProgressUpdate;

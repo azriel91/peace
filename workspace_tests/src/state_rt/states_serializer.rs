@@ -165,13 +165,11 @@ async fn deserialize_stored_error_maps_byte_indices() -> Result<(), Box<dyn std:
                 states_file_source: _,
                 error_span,
                 error_message,
-                context_span,
                 error: _,
             } = *states_deserialize_error;
             assert_eq!(flow_id, flow_id_actual);
             assert_eq!(error_span_expected, error_span);
-            assert_eq!("a: invalid type: sequence, expected u32", error_message);
-            assert_eq!(None, context_span);
+            assert_eq!("expected string scalar", error_message);
         } else {
             panic!("Expected error to be `Error::StatesDeserialize {{ .. }}`, but was {error:?}");
         }
@@ -190,6 +188,46 @@ async fn deserialize_stored_error_maps_byte_indices() -> Result<(), Box<dyn std:
             }
         ));
     }
+
+    Ok(())
+}
+
+#[cfg(feature = "error_reporting")]
+#[tokio::test]
+async fn deserialize_stored_error_points_to_nested_value() -> Result<(), Box<dyn std::error::Error>>
+{
+    use peace::miette::SourceOffset;
+
+    let tempdir = tempfile::tempdir()?;
+    let flow_id = flow_id!("test_flow");
+    let storage = Storage;
+    let item_id = item_id!("a");
+    let mut states_type_reg = TypeReg::new_typed();
+    states_type_reg.register::<VecCopyState>(item_id.clone());
+    let states_current_file = StatesCurrentFile::new(tempdir.path().join("states_current.yaml"));
+
+    // `serde_saphyr::Error::location` returns the location of the sequence for
+    // this error, instead of the location of `abc`.
+    let contents = "a:\n  - 1\n  - abc\n";
+    tokio::fs::write(&states_current_file, contents).await?;
+
+    let error = StatesSerializer::<PeaceTestError>::deserialize_stored(
+        &flow_id,
+        &storage,
+        &states_type_reg,
+        &states_current_file,
+    )
+    .await
+    .unwrap_err();
+
+    let line = 3;
+    let column = 5;
+    let error_span_expected = Some(SourceOffset::from_location(contents, line, column));
+    let PeaceTestError::PeaceRt(Error::StatesDeserialize(states_deserialize_error)) = error else {
+        panic!("Expected error to be `Error::StatesDeserialize {{ .. }}`, but was {error:?}");
+    };
+    assert_eq!(error_span_expected, states_deserialize_error.error_span);
+    assert_eq!("invalid u8", states_deserialize_error.error_message);
 
     Ok(())
 }

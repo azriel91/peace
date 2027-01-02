@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 
 /// Unit of measurement and total number of units.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ProgressLimit {
     /// There is no meaningful way to measure progress.
     #[default]

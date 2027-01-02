@@ -12,7 +12,7 @@ use crate::Data;
 ///
 /// For an immutable version of this, see [`RMaybe`].
 ///
-/// [`RMaybe`]: crate::RMaybe
+/// [`RMaybe`]: crate::accessors::RMaybe
 #[derive(Debug, PartialEq)]
 pub struct WMaybe<'borrow, T>(Option<RefMut<'borrow, T>>)
 where

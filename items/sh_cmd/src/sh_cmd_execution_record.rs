@@ -1,10 +1,11 @@
 use std::fmt;
 
-use chrono::{offset::Local, DateTime, Utc};
+use jiff::{tz::TimeZone, Timestamp};
 use serde::{Deserialize, Serialize};
 
 /// Record of a shell command execution.
 #[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ShCmdExecutionRecord {
     /// There is no execution record.
     ///
@@ -14,9 +15,9 @@ pub enum ShCmdExecutionRecord {
     /// Record of the command's last execution.
     Some {
         /// Timestamp of beginning of execution.
-        start_datetime: chrono::DateTime<Utc>,
+        start_datetime: Timestamp,
         /// Timestamp that the execution ended.
-        end_datetime: chrono::DateTime<Utc>,
+        end_datetime: Timestamp,
         /// Exit code of the process, if any.
         ///
         /// See [`ExitStatus::code()`].
@@ -36,8 +37,11 @@ impl fmt::Display for ShCmdExecutionRecord {
                 ..
             } => match exit_code {
                 Some(0) => {
-                    let start_datetime_local = DateTime::<Local>::from(*start_datetime);
-                    write!(f, "executed successfully at {start_datetime_local}")
+                    let time_zone = TimeZone::system();
+                    let start_datetime_local = start_datetime.to_zoned_datetime(time_zone);
+                    let start_datetime_display =
+                        start_datetime_local.strftime("%Y-%m-%d %H:%M:%S %:z");
+                    write!(f, "executed successfully at {start_datetime_display}")
                 }
                 Some(code) => write!(f, "execution failed with code: {code}"),
                 None => write!(f, "execution was interrupted"),

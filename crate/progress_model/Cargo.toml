@@ -5,6 +5,7 @@ documentation = "https://docs.rs/peace_progress_model/"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 homepage.workspace = true
 repository.workspace = true
 readme.workspace = true
@@ -20,9 +21,8 @@ doctest = true
 test = false
 
 [dependencies]
-chrono = { workspace = true, default-features = false }
 indicatif = { workspace = true }
+jiff = { workspace = true }
 peace_item_model = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
-serde_yaml = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }

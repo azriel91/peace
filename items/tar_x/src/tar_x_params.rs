@@ -3,7 +3,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use derivative::Derivative;
+use educe::Educe;
 use peace::params::Params;
 use serde::{Deserialize, Serialize};
 
@@ -20,8 +20,8 @@ use serde::{Deserialize, Serialize};
 //
 // * keep or remove unknown files
 // * force re-extraction
-#[derive(Derivative, Params, PartialEq, Eq, Deserialize, Serialize)]
-#[derivative(Clone, Debug)]
+#[derive(Educe, Params, PartialEq, Eq, Deserialize, Serialize)]
+#[educe(Clone, Debug)]
 #[serde(bound = "")]
 pub struct TarXParams<Id> {
     /// Path of the tar file to extract.

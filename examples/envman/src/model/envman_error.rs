@@ -147,12 +147,16 @@ pub enum EnvManError {
     ),
 
     // === Scaffolding errors === //
+    /// Failed to read the current user's username.
+    #[error("Failed to read the current user's username.")]
+    UsernameRead(#[source] whoami::Error),
+
     #[error("Failed to initialize tokio runtime.")]
     TokioRuntimeInit(#[source] std::io::Error),
 
     // === Web Server errors === //
     /// Web interface server produced an error.
-    #[cfg(feature = "ssr")]
+    #[cfg(feature = "server")]
     #[error("Web interface server produced an error.")]
     #[cfg_attr(feature = "error_reporting", diagnostic(code(envman::webi)))]
     Webi {
@@ -164,7 +168,7 @@ pub enum EnvManError {
     },
 
     /// Web server ended due to an error.
-    #[cfg(feature = "ssr")]
+    #[cfg(feature = "server")]
     #[error("Web server ended due to an error.")]
     #[cfg_attr(
         feature = "error_reporting",
@@ -177,7 +181,7 @@ pub enum EnvManError {
     },
 
     /// Failed to join thread that rendered web server home page.
-    #[cfg(feature = "ssr")]
+    #[cfg(feature = "server")]
     #[error("Failed to join thread that rendered web server home page.")]
     #[cfg_attr(
         feature = "error_reporting",

@@ -89,7 +89,8 @@ where
         let path = params.path().to_string();
         let policy_document = params.policy_document().to_string();
         let policy_id_arn_version = {
-            let aws_account_id = "123456789012"; // Can this be looked up without calling AWS?
+            let aws_account_id = "123456789012"; // Can this be looked up
+                                                 // without calling AWS?
             let id = String::from("iam_role_example_id");
             let arn = format!("arn:aws:iam::{aws_account_id}:policy/{name}");
             let version = String::from("v1");

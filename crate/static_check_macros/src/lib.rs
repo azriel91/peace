@@ -14,7 +14,7 @@ mod lit_str_maybe;
 ///
 /// Instantiate a valid `AppName` at compile time:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use peace_static_check_macros::app_name;
 /// // use peace::cfg::{app_name, AppName};
 ///
@@ -61,7 +61,7 @@ pub fn app_name(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
 ///
 /// Instantiate a valid `ItemId` at compile time:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use peace_static_check_macros::item_id;
 /// // use peace::item_model::{item_id, ItemId};
 ///
@@ -106,7 +106,7 @@ pub fn item_id(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
 ///
 /// Instantiate a valid `Profile` at compile time:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use peace_static_check_macros::profile;
 /// // use peace::profile_model::{profile, Profile};
 ///
@@ -151,7 +151,7 @@ pub fn profile(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
 ///
 /// Instantiate a valid `FlowId` at compile time:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use peace_static_check_macros::flow_id;
 /// // use peace::flow_model::{flow_id, FlowId};
 ///

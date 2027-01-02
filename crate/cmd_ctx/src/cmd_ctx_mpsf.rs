@@ -81,7 +81,7 @@ where
     ///
     /// See [`OutputWrite`].
     ///
-    /// [`OutputWrite`]: peace_rt_model_core::OutputWrite
+    /// [`OutputWrite`]: peace_rt_model_core::output::OutputWrite
     pub output: OwnedOrMutRef<'ctx, CmdCtxTypesT::Output>,
     /// Inner fields without the `output`.
     ///

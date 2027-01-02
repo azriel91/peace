@@ -119,8 +119,9 @@ where
                 // Ignore directories in tracked `FileMetadata`s, because:
                 //
                 // * mtime of tar entries is the mtime it was created.
-                // * mtime of directories on the file system is always the time it is unpacked,
-                //   even if the unpack is told to `preserve_mtime`.
+                // * mtime of directories on the file system is always the time
+                //   it is unpacked, even if the unpack is told to
+                //   `preserve_mtime`.
                 if entry.header().entry_type().is_dir() {
                     return Ok(files_in_tar);
                 }

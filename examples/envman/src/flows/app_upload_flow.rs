@@ -87,7 +87,7 @@ impl AppUploadFlow {
         .into();
 
         let bucket_name = {
-            let username = whoami::username();
+            let username = whoami::username().map_err(EnvManError::UsernameRead)?;
             let app_name = app_name!();
             format!("{username}-peace-{app_name}-{profile}").replace('_', "-")
         };

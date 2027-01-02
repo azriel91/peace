@@ -77,7 +77,7 @@ async fn reads_states_goal_from_disk_when_present() -> Result<(), Box<dyn std::e
     assert_eq!(
         vec![FnInvocation::new(
             "present",
-            vec![Some(serde_yaml::to_string(states_goal_from_read)?)],
+            vec![Some(serde_saphyr::to_string(states_goal_from_read)?)],
         )],
         fn_tracker_output.fn_invocations()
     );

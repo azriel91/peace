@@ -36,7 +36,7 @@ cfg_if::cfg_if! {
 /// sync. I didn't figure out how to write the in-memory term contents to the
 /// `W` writer correctly.
 ///
-/// [`with_colorized`]: Self::with_colorized
+/// [`with_colorize`]: Self::with_colorize
 /// [`with_progress_format`]: Self::with_progress_format
 /// [`with_progress_target`]: Self::with_progress_target
 #[derive(Debug)]
@@ -79,8 +79,8 @@ where
     /// # Examples
     ///
     /// ```rust
-    /// # use peace_rt_model_native::output::CliOutput;
-    /// // use peace::rt_model::output::CliOutputBuilder;
+    /// # use peace_cli::output::CliOutputBuilder;
+    /// // use peace::cli::output::CliOutputBuilder;
     ///
     /// let mut buffer = Vec::<u8>::new();
     /// let cli_output = CliOutputBuilder::new_with_writer(&mut buffer).build();
@@ -130,9 +130,9 @@ where
     /// # Examples
     ///
     /// ```rust
-    /// # use peace_rt_model_core::output::OutputFormat;
-    /// # use peace_rt_model_native::output::CliOutput;
-    /// // use peace::rt_model::output::{CliOutput, OutputFormat};
+    /// # use peace_cli::output::CliOutput;
+    /// # use peace_cli_model::OutputFormat;
+    /// // use peace::{cli::output::CliOutput, cli_model::OutputFormat};
     ///
     /// let cli_output = CliOutput::builder().with_outcome_format(OutputFormat::Yaml);
     /// ```
@@ -146,10 +146,10 @@ where
     /// # Examples
     ///
     /// ```rust
-    /// # use peace_rt_model_native::output::CliOutput;
-    /// // use peace::rt_model::output::{CliColorize, CliOutput};
+    /// # use peace_cli::output::{CliColorizeOpt, CliOutput};
+    /// // use peace::cli::output::{CliColorizeOpt, CliOutput};
     ///
-    /// let cli_output = CliOutput::new().with_colorized(CliColorize::Auto);
+    /// let cli_output = CliOutput::builder().with_colorize(CliColorizeOpt::Auto);
     /// ```
     pub fn with_colorize(mut self, colorize: CliColorizeOpt) -> Self {
         self.colorize = colorize;
@@ -184,21 +184,25 @@ where
 
         let colorize = match colorize {
             CliColorizeOpt::Auto => {
-                // Even though we're using `tokio::io::stdout` / `stderr`, `IsTerminal` is only
-                // implemented on `std::io::stdout` / `stderr`.
+                // Even though we're using `tokio::io::stdout` / `stderr`,
+                // `IsTerminal` is only implemented on `std::io::stdout` /
+                // `stderr`.
                 //
                 // TODO: This should really determine this based on `W`, but:
                 //
-                // * We cannot easily tell if we are using `stdout`, `stderr`, or some arbitrary
-                //   thing.
-                // * We *could* implement a function per `CliOutputBuilder<Stdout>` or
-                //   `CliOutputBuilder<Stderr>`, but then we're missing it for arbitrary `W`s.
-                // * If we take in a `CliOutputTarget` for outcome output instead of `W`, then
-                //   we cannot pass in an arbitrary `AsyncWrite`.
-                // * If we extend `CliOutputTarget` to support any `W`, that variant will no
-                //   longer be compatible with the progress output, handled by `indicatif`.
-                // * We *could* add another enum just like `CliOutputTarget`, with the
-                //   additional variant.
+                // * We cannot easily tell if we are using `stdout`, `stderr`,
+                //   or some arbitrary thing.
+                // * We *could* implement a function per
+                //   `CliOutputBuilder<Stdout>` or `CliOutputBuilder<Stderr>`,
+                //   but then we're missing it for arbitrary `W`s.
+                // * If we take in a `CliOutputTarget` for outcome output
+                //   instead of `W`, then we cannot pass in an arbitrary
+                //   `AsyncWrite`.
+                // * If we extend `CliOutputTarget` to support any `W`, that
+                //   variant will no longer be compatible with the progress
+                //   output, handled by `indicatif`.
+                // * We *could* add another enum just like `CliOutputTarget`,
+                //   with the additional variant.
                 if std::io::stdout().is_terminal() {
                     CliColorize::Colored
                 } else {
@@ -213,8 +217,9 @@ where
         let progress_format = {
             let progress_format = match progress_format {
                 CliProgressFormatOpt::Auto => {
-                    // Even though we're using `tokio::io::stdout` / `stderr`, `IsTerminal` is only
-                    // implemented on `std::io::stdout` / `stderr`.
+                    // Even though we're using `tokio::io::stdout` / `stderr`,
+                    // `IsTerminal` is only implemented on `std::io::stdout` /
+                    // `stderr`.
                     match &progress_target {
                         CliOutputTarget::Stdout => {
                             if std::io::stdout().is_terminal() {
@@ -245,7 +250,8 @@ where
             }
         };
 
-        // We need to suppress the `^C\n` characters that come through the terminal.
+        // We need to suppress the `^C\n` characters that come through the
+        // terminal.
         //
         // This is a combination of reading the following:
         //
@@ -255,11 +261,11 @@ where
         //
         // Also considered were:
         //
-        // * [`uu_stty`](https://crates.io/crates/uu_stty)], but it doesn't look like it
-        //   supports modifying the terminal.
-        // * [`unix_tty`](https://docs.rs/unix-tty/0.3.4/unix_tty/), which looks like it
-        //   can do the job, but `raw_tty` has a drop guard to restore the original tty
-        //   settings.
+        // * [`uu_stty`](https://crates.io/crates/uu_stty)], but it doesn't look
+        //   like it supports modifying the terminal.
+        // * [`unix_tty`](https://docs.rs/unix-tty/0.3.4/unix_tty/), which looks
+        //   like it can do the job, but `raw_tty` has a drop guard to restore
+        //   the original tty settings.
         #[cfg(unix)]
         let stdin_tty_with_guard = {
             use raw_tty::GuardMode;

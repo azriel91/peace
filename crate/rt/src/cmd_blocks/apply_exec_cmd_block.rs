@@ -220,8 +220,8 @@ where
                         );
 
                         // TODO: write test for this case
-                        // In case of an interrupt or power failure, we may not have written states
-                        // to disk.
+                        // In case of an interrupt or power failure, we may not
+                        // have written states to disk.
                         outcomes_tx
                             .send(ItemApplyOutcome::Success {
                                 item_id: item.id().clone(),
@@ -375,8 +375,8 @@ where
             } => {
                 errors.insert(item_id.clone(), error);
 
-                // Save `state_target` (which is `state_goal`) if we are not cleaning
-                // up.
+                // Save `state_target` (which is `state_goal`) if we are not
+                // cleaning up.
                 match apply_for {
                     ApplyFor::Ensure => {
                         if let Some(state_target) = item_apply_partial.state_target() {
@@ -397,8 +397,8 @@ where
                     // No change to current state.
                 }
 
-                // Save `state_target` (which is state_target) if we are not cleaning
-                // up.
+                // Save `state_target` (which is state_target) if we are not
+                // cleaning up.
                 match apply_for {
                     ApplyFor::Ensure => {
                         let state_target = item_apply.state_target();
@@ -417,8 +417,8 @@ where
                     states_applied_mut.insert_raw(item_id.clone(), state_applied);
                 }
 
-                // Save `state_target` (which is `state_goal`) if we are not cleaning
-                // up.
+                // Save `state_target` (which is `state_goal`) if we are not
+                // cleaning up.
                 match apply_for {
                     ApplyFor::Ensure => {
                         let state_target = item_apply.state_target();
@@ -493,8 +493,8 @@ where
         let (states_current, states_target) = input;
         let (states_previous, states_applied_mut, states_target_mut) = {
             let states_previous = StatesPrevious::from(states_current.clone());
-            // `Ensured`, `EnsuredDry`, `Cleaned`, `CleanedDry` states start as the current
-            // state, and are altered.
+            // `Ensured`, `EnsuredDry`, `Cleaned`, `CleanedDry` states start as
+            // the current state, and are altered.
             let states_applied_mut =
                 StatesMut::<StatesTs>::from(states_current.clone().into_inner());
             let states_target_mut =

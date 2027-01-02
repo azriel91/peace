@@ -193,8 +193,9 @@ where
             ValueResolutionMode::Goal,
         )?;
 
-        // If a predecessor's goal state is the same as current, then a successor's
-        // `state_goal_try_exec` should kind of use `ValueResolutionMode::Current`.
+        // If a predecessor's goal state is the same as current, then a
+        // successor's `state_goal_try_exec` should kind of use
+        // `ValueResolutionMode::Current`.
         //
         // But really we should insert the predecessor's current state as the
         // `Goal<Predecessor::State>`.
@@ -270,11 +271,12 @@ where
         } else {
             // When we reach here, one of the following is true:
             //
-            // * The current state cannot be retrieved, due to a predecessor's state not
-            //   existing.
-            // * The goal state cannot be retrieved, due to a predecessor's state not
-            //   existing.
-            // * A bug exists, e.g. the state is stored against the wrong type parameter.
+            // * The current state cannot be retrieved, due to a predecessor's
+            //   state not existing.
+            // * The goal state cannot be retrieved, due to a predecessor's
+            //   state not existing.
+            // * A bug exists, e.g. the state is stored against the wrong type
+            //   parameter.
 
             Ok(None)
         }
@@ -289,19 +291,20 @@ where
         state_b: &I::State,
     ) -> Result<I::StateDiff, E> {
         let state_diff: I::StateDiff = {
-            // Running `diff` for a single profile will be between the current and goal
-            // states, and parameters are not really intended to be used for diffing.
+            // Running `diff` for a single profile will be between the current
+            // and goal states, and parameters are not really intended to be
+            // used for diffing.
             //
-            // However for `ShCmdItem`, the shell script for diffing's path is in
-            // params, which *likely* would be provided as direct `Value`s instead of
-            // mapped from predecessors' state(s). Iff the values are mapped from a
-            // predecessor's state, then we would want it to be the goal state, as that
-            // is closest to the correct value -- `ValueResolutionMode::ApplyDry` is used in
-            // `Item::apply_dry`, and `ValueResolutionMode::Apply` is used in
-            // `Item::apply`.
+            // However for `ShCmdItem`, the shell script for diffing's path is
+            // in params, which *likely* would be provided as direct `Value`s
+            // instead of mapped from predecessors' state(s). Iff the values are
+            // mapped from a predecessor's state, then we would want it to be
+            // the goal state, as that is closest to the correct value --
+            // `ValueResolutionMode::ApplyDry` is used in `Item::apply_dry`, and
+            // `ValueResolutionMode::Apply` is used in `Item::apply`.
             //
-            // Running `diff` for multiple profiles will likely be between two profiles'
-            // current states.
+            // Running `diff` for multiple profiles will likely be between two
+            // profiles' current states.
             let params_partial = self.params_partial(
                 params_specs,
                 mapping_fn_reg,
@@ -317,6 +320,7 @@ where
         Ok(state_diff)
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn apply_check(
         &self,
         params_specs: &ParamsSpecs,
@@ -329,11 +333,11 @@ where
     ) -> Result<ApplyCheck, E> {
         // Normally an `apply_check` only compares the states / state diff.
         //
-        // We use `ValueResolutionMode::Goal` because an apply is between the current
-        // and goal states, and when resolving values, we want the target state's
-        // parameters to be used. Note that during an apply, the goal state is
-        // resolved as execution happens -- values that rely on predecessors' applied
-        // state will be fed into successors' goal state.
+        // We use `ValueResolutionMode::Goal` because an apply is between the
+        // current and goal states, and when resolving values, we want the
+        // target state's parameters to be used. Note that during an apply, the
+        // goal state is resolved as execution happens -- values that rely on
+        // predecessors' applied state will be fed into successors' goal state.
         let params_partial = self.params_partial(
             params_specs,
             mapping_fn_reg,
@@ -356,6 +360,7 @@ where
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn apply_exec_dry(
         &self,
         params_specs: &ParamsSpecs,
@@ -383,6 +388,7 @@ where
         Ok(state_ensured_dry)
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn apply_exec(
         &self,
         params_specs: &ParamsSpecs,
@@ -433,7 +439,7 @@ where
             tynm::type_name::<I::Params<'_>>(),
         );
         Ok(params_spec
-            .resolve_partial(&mapping_fn_reg, resources, &mut value_resolution_ctx)
+            .resolve_partial(mapping_fn_reg, resources, &mut value_resolution_ctx)
             .map_err(crate::Error::ParamsResolveError)?)
     }
 
@@ -456,7 +462,7 @@ where
             tynm::type_name::<I::Params<'_>>(),
         );
         Ok(params_spec
-            .resolve(&mapping_fn_reg, resources, &mut value_resolution_ctx)
+            .resolve(mapping_fn_reg, resources, &mut value_resolution_ctx)
             .map_err(crate::Error::ParamsResolveError)?)
     }
 }
@@ -686,13 +692,14 @@ where
         fn_ctx: FnCtx<'_>,
     ) -> Result<BoxDtDisplay, E> {
         self.state_goal_exec(
-            // Use the would-be state of predecessor to discover goal state of this item.
+            // Use the would-be state of predecessor to discover goal state of
+            // this item.
             //
-            // TODO: this means we may need to overlay the goal state with the predecessor's
-            // current state.
-            //
-            // Or more feasibly, if predecessor's ApplyCheck is ExecNotRequired, then we can use
+            // TODO: this means we may need to overlay the goal state with the
             // predecessor's current state.
+            //
+            // Or more feasibly, if predecessor's ApplyCheck is ExecNotRequired,
+            // then we can use predecessor's current state.
             ValueResolutionMode::Goal,
             params_specs,
             mapping_fn_reg,
@@ -890,9 +897,9 @@ where
         if let Some(state_current) = states_current.get::<I::State, _>(self.id()) {
             item_apply_partial.state_current = Some(state_current.clone());
         } else {
-            // Hack: Setting ItemApplyPartial state_current to state_clean is a hack,
-            // which allows successor items to read the state of a predecessor, when
-            // none can be discovered.
+            // Hack: Setting ItemApplyPartial state_current to state_clean is a
+            // hack, which allows successor items to read the state of a
+            // predecessor, when none can be discovered.
             //
             // This may not necessarily be a hack.
             match self
@@ -1094,10 +1101,11 @@ where
                     .into()
             }
             Err(params_partial_current) => {
-                // Rust cannot guarantee that `I::Params.try_from(params_partial)`'s
-                // `TryFrom::Error` type is exactly the same as `Params::Partial`, so we have to
-                // explicitly add the `ParamsPartial: From<TryFrom::Error>` bound, and call
-                // `.into()` over here.
+                // Rust cannot guarantee that
+                // `I::Params.try_from(params_partial)`'s `TryFrom::Error` type
+                // is exactly the same as `Params::Partial`, so we have to
+                // explicitly add the `ParamsPartial: From<TryFrom::Error>`
+                // bound, and call `.into()` over here.
                 ParamsMergeExt::merge(&mut params_example, params_partial_current.into());
                 let params_merged = params_example;
                 let item_interactions = I::interactions(&params_merged, data);

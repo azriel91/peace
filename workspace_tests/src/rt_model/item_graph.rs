@@ -93,7 +93,7 @@ fn states_serde_from_item_graph() {
         item_graph_builder.build()
     };
 
-    let states_serde = StatesSerde::<serde_yaml::Value>::from(&item_graph);
+    let states_serde = StatesSerde::<serde_json::Value>::from(&item_graph);
 
     assert_eq!(Some(None), states_serde.get::<VecCopyState, _>(&one));
     assert_eq!(Some(None), states_serde.get::<MockState, _>(&two));
@@ -129,7 +129,7 @@ fn states_serde_from_item_graph_and_states() {
         StatesCurrent::from(states_mut)
     };
 
-    let states_serde = item_graph.states_serde::<serde_yaml::Value, _>(&states);
+    let states_serde = item_graph.states_serde::<serde_json::Value, _>(&states);
 
     assert_eq!(
         Some(Some(&VecCopyState::from(vec![1u8]))),

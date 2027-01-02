@@ -70,8 +70,8 @@ yanked = "warn"
 # A list of advisory IDs to ignore. Note that ignored advisories will still
 # output a note when they are encountered.
 ignore = [
-    # `paste` is no longer maintained, Mainly used by `leptos`.
-    "RUSTSEC-2024-0436",
+    # `dioxus` still uses `chrono`: <https://github.com/DioxusLabs/dioxus/issues/5759>
+    "RUSTSEC-2026-0543",
 ]
 
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
@@ -94,15 +94,13 @@ allow = [
     "0BSD",
     "Apache-2.0",
     "BSD-2-Clause",
-    "BSD-3-Clause",     # wasm
+    "BSD-3-Clause",        # wasm
     "BSL-1.0",
-    "CC0-1.0",          # base16
+    "CDLA-Permissive-2.0", # webpki-roots, webpki-root-certs
+    "CC0-1.0",             # base16
     "ISC",
     "MIT",
-    "Unicode-DFS-2016",
     "Unicode-3.0",
-    "NOASSERTION",
-    "OpenSSL",
     "Zlib",
 ]
 # The confidence threshold for detecting a license from license text.

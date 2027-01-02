@@ -4,11 +4,20 @@
 
 * Take in `peace_params::MappingFns` type and serializable `MappingFnId` so that subsequent `CmdCtx`s don't need mapping functions to be passed in. ([#208], [#209])
 * Update `peace_params::ParamsKey` to require `enum_iterator::Sequence` for compile-time safety of registering parameter value types. ([#210], [#211])
+* Replace `dot_ix` with `disposition` for flow diagrams. ([#218], [#219])
+* Replace `leptos` with `dioxus`. The `ssr` feature is renamed to `server`. ([#218], [#219])
+* Update dependency versions. ([#218], [#219])
+* Replace `chrono` with `jiff`. ([#218], [#219])
+* Replace `serde_yaml` with `serde-saphyr`. ([#218], [#219])
+* Enums are serialized as `variant_name: value` instead of `!VariantName value`, with variant names in `snake_case`. ([#218], [#219])
+* Replace `derivative` with `educe`. ([#218], [#219])
 
 [#208]: https://github.com/azriel91/peace/issues/208
 [#209]: https://github.com/azriel91/peace/pull/209
 [#210]: https://github.com/azriel91/peace/issues/210
 [#211]: https://github.com/azriel91/peace/pull/211
+[#218]: https://github.com/azriel91/peace/issues/218
+[#219]: https://github.com/azriel91/peace/pull/219
 
 
 ## 0.0.15 (2025-04-18)

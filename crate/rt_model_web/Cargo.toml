@@ -5,6 +5,7 @@ documentation = "https://docs.rs/peace_web_support/"
 authors.workspace = true
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 homepage.workspace = true
 readme.workspace = true
@@ -25,9 +26,9 @@ peace_core = { workspace = true }
 peace_resource_rt = { workspace = true }
 peace_rt_model_core = { workspace = true }
 serde = { workspace = true }
+serde-saphyr = { workspace = true }
 serde-wasm-bindgen = { workspace = true }
 serde_json = { workspace = true }
-serde_yaml = { workspace = true }
 thiserror = { workspace = true }
 wasm-bindgen = { workspace = true }
 web-sys = { workspace = true, features = ["Storage", "Window"] }

@@ -118,8 +118,9 @@ where
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let State { logical, physical } = self;
 
-        // Perhaps we should provide a separate trait instead of using `Display`, which
-        // returns an optional function for each logical / physical state.
+        // Perhaps we should provide a separate trait instead of using
+        // `Display`, which returns an optional function for each logical /
+        // physical state.
         if TypeId::of::<Physical>() == TypeId::of::<Nothing>() {
             write!(f, "{logical}")
         } else {

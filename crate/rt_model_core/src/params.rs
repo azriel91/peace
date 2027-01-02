@@ -14,7 +14,7 @@
 //! * User ID
 //! * Customer ID
 //!
-//! [`ProfilesParams`] are information that are shared across flows in within a
+//! [`ProfileParams`] are information that are shared across flows in within a
 //! profile, but specific to a profile -- `dev`, `prod` -- such as:
 //!
 //! * Profile name

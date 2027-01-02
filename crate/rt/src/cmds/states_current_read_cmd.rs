@@ -17,11 +17,10 @@ where
 {
     /// Reads [`StatesCurrentStored`]s from storage.
     ///
-    /// Either [`StatesCurrentStoredDiscoverCmd`] or [`StatesDiscoverCmd`] must
-    /// have run prior to this command to read the state.
+    /// [`StatesDiscoverCmd`] must have run prior to this command to read the
+    /// state.
     ///
-    /// [`StatesCurrentStoredDiscoverCmd`]: crate::StatesCurrentStoredDiscoverCmd
-    /// [`StatesDiscoverCmd`]: crate::StatesDiscoverCmd
+    /// [`StatesDiscoverCmd`]: crate::cmds::StatesDiscoverCmd
     pub async fn exec<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
     ) -> Result<

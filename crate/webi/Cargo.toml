@@ -5,6 +5,7 @@ documentation = "https://docs.rs/peace_webi/"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 homepage.workspace = true
 repository.workspace = true
 readme.workspace = true
@@ -38,8 +39,4 @@ output_progress = [
     "peace_webi_model/output_progress",
     "peace_webi_output?/output_progress",
 ]
-ssr = [
-    "dep:peace_webi_output",
-    "peace_webi_output/ssr",
-    "peace_webi_components/ssr",
-]
+server = ["dep:peace_webi_output", "peace_webi_components/server"]

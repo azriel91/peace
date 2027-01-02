@@ -19,13 +19,13 @@ fn debug() {
 
 #[test]
 fn serialize() -> Result<(), Box<dyn std::error::Error>> {
-    assert_eq!("null\n", serde_yaml::to_string(&Nothing)?);
+    assert_eq!("null\n", serde_saphyr::to_string(&Nothing)?);
     Ok(())
 }
 
 #[test]
 fn deserialize() -> Result<(), Box<dyn std::error::Error>> {
-    let external = serde_yaml::from_str::<Nothing>("null\n")?;
+    let external = serde_saphyr::from_str::<Nothing>("null\n")?;
     assert_eq!(Nothing, external);
 
     Ok(())

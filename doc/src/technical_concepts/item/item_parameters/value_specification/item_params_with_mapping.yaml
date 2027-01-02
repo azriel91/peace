@@ -1,0 +1,69 @@
+things:
+  a: {}
+  b: {}
+  c: {}
+  b_state: {}
+thing_names:
+  a: "a: ⚙️ app compile"
+  b: "b: 🖥️ server launch"
+  c: "c: 📤 file upload"
+  b_state: "State"
+thing_descs:
+  a: |-
+    **Params**
+
+    **repo_path:**\
+    /path/to/project
+  b: |-
+    **Params**
+
+    **image_id:**\
+    abcd1234
+
+    **instance_size:**\
+    large
+  c: |-
+    **Params**
+
+    **src:**\
+    `${app_path}`
+
+    **dest:**\
+    `user@${server.ip}:/path/to/dest`
+  b_state: |-
+    **ip:**\
+    192.168.0.100
+thing_dependencies:
+  edge_a__b:
+    kind: "sequence"
+    things: [a, b]
+  edge_b__c:
+    kind: "sequence"
+    things: [b, c]
+  edge_b_state__c:
+    kind: "sequence"
+    things: [b_state, c]
+entity_types:
+  b_state: [type_state]
+  edge_b_state__c__0: [type_edge_violet]
+theme_types_styles:
+  type_state:
+    node_defaults:
+      shape_color: "yellow"
+  type_edge_violet:
+    edge_defaults:
+      shape_color: "violet"
+theme_default:
+  base_styles:
+    node_defaults:
+      style_aliases_applied: [shade_light, padding_tight, focus_outline]
+      shape_color: "slate"
+      stroke_style: "solid"
+      stroke_width: "2"
+      text_color: "neutral"
+      visibility: "visible"
+      gap: "2.0"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"
+  dependency_edge_curvature: "curved"

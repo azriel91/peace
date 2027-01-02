@@ -97,7 +97,7 @@ impl EnvDeployFlow {
         let iam_role_name = profile.to_string();
         let instance_profile_name = profile.to_string();
         let bucket_name = {
-            let username = whoami::username();
+            let username = whoami::username().map_err(EnvManError::UsernameRead)?;
             let app_name = app_name!();
             format!("{username}-peace-{app_name}-{profile}").replace('_', "-")
         };

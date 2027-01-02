@@ -48,121 +48,123 @@ fn debug() {
 }
 
 #[test]
-fn serialize_stored() -> Result<(), serde_yaml::Error> {
+fn serialize_stored() -> Result<(), serde_saphyr::SerializeError> {
     let vec_a_spec: <VecA as Params>::Spec = <VecA as Params>::Spec::Stored;
     assert_eq!(
-        r#"Stored
+        r#"stored
 "#,
-        serde_yaml::to_string(&vec_a_spec)?,
+        serde_saphyr::to_string(&vec_a_spec)?,
     );
 
     Ok(())
 }
 
 #[test]
-fn serialize_value() -> Result<(), serde_yaml::Error> {
+fn serialize_value() -> Result<(), serde_saphyr::SerializeError> {
     let vec_a_spec: <VecA as Params>::Spec = VecA(vec![1u8]).into();
     assert_eq!(
-        r#"!Value
-value:
-- 1
-"#,
-        serde_yaml::to_string(&vec_a_spec)?,
-    );
-
-    Ok(())
-}
-
-#[test]
-fn serialize_in_memory() -> Result<(), serde_yaml::Error> {
-    let vec_a_spec: <VecA as Params>::Spec = <VecA as Params>::Spec::InMemory;
-    assert_eq!(
-        r#"InMemory
-"#,
-        serde_yaml::to_string(&vec_a_spec)?,
-    );
-
-    Ok(())
-}
-
-#[test]
-fn serialize_mapping_fn() -> Result<(), serde_yaml::Error> {
-    let vec_a_spec: <VecA as Params>::Spec =
-        ParamsSpec::<VecA>::mapping_fn(None, TestMappingFns::MockSrcFromU8);
-    assert_eq!(
-        r#"!MappingFn
-field_name: null
-mapping_fn_id: MockSrcFromU8
-"#,
-        serde_yaml::to_string(&vec_a_spec)?,
-    );
-
-    Ok(())
-}
-
-#[test]
-fn serialize_field_wise_stored() -> Result<(), serde_yaml::Error> {
-    let vec_a_spec: <VecA as Params>::Spec = VecA::field_wise_spec().build();
-    assert_eq!(
-        r#"!FieldWise
-field_wise_spec: Stored
-"#,
-        serde_yaml::to_string(&vec_a_spec)?,
-    );
-
-    Ok(())
-}
-
-#[test]
-fn serialize_field_wise_value() -> Result<(), serde_yaml::Error> {
-    let vec_a_spec: <VecA as Params>::Spec = VecA::field_wise_spec().with_0(vec![1u8]).build();
-    assert_eq!(
-        r#"!FieldWise
-field_wise_spec: !Value
+        r#"value:
   value:
   - 1
 "#,
-        serde_yaml::to_string(&vec_a_spec)?,
+        serde_saphyr::to_string(&vec_a_spec)?,
     );
 
     Ok(())
 }
 
 #[test]
-fn serialize_field_wise_in_memory() -> Result<(), serde_yaml::Error> {
+fn serialize_in_memory() -> Result<(), serde_saphyr::SerializeError> {
+    let vec_a_spec: <VecA as Params>::Spec = <VecA as Params>::Spec::InMemory;
+    assert_eq!(
+        r#"in_memory
+"#,
+        serde_saphyr::to_string(&vec_a_spec)?,
+    );
+
+    Ok(())
+}
+
+#[test]
+fn serialize_mapping_fn() -> Result<(), serde_saphyr::SerializeError> {
+    let vec_a_spec: <VecA as Params>::Spec =
+        ParamsSpec::<VecA>::mapping_fn(None, TestMappingFns::MockSrcFromU8);
+    assert_eq!(
+        r#"mapping_fn:
+  field_name: null
+  mapping_fn_id: MockSrcFromU8
+"#,
+        serde_saphyr::to_string(&vec_a_spec)?,
+    );
+
+    Ok(())
+}
+
+#[test]
+fn serialize_field_wise_stored() -> Result<(), serde_saphyr::SerializeError> {
+    let vec_a_spec: <VecA as Params>::Spec = VecA::field_wise_spec().build();
+    assert_eq!(
+        r#"field_wise:
+  field_wise_spec: stored
+"#,
+        serde_saphyr::to_string(&vec_a_spec)?,
+    );
+
+    Ok(())
+}
+
+#[test]
+fn serialize_field_wise_value() -> Result<(), serde_saphyr::SerializeError> {
+    let vec_a_spec: <VecA as Params>::Spec = VecA::field_wise_spec().with_0(vec![1u8]).build();
+    assert_eq!(
+        r#"field_wise:
+  field_wise_spec:
+    value:
+      value:
+      - 1
+"#,
+        serde_saphyr::to_string(&vec_a_spec)?,
+    );
+
+    Ok(())
+}
+
+#[test]
+fn serialize_field_wise_in_memory() -> Result<(), serde_saphyr::SerializeError> {
     let vec_a_spec: <VecA as Params>::Spec = VecA::field_wise_spec().with_0_in_memory().build();
     assert_eq!(
-        r#"!FieldWise
-field_wise_spec: InMemory
+        r#"field_wise:
+  field_wise_spec: in_memory
 "#,
-        serde_yaml::to_string(&vec_a_spec)?,
+        serde_saphyr::to_string(&vec_a_spec)?,
     );
 
     Ok(())
 }
 
 #[test]
-fn serialize_field_wise_mapping_fn() -> Result<(), serde_yaml::Error> {
+fn serialize_field_wise_mapping_fn() -> Result<(), serde_saphyr::SerializeError> {
     let vec_a_spec: <VecA as Params>::Spec = VecA::field_wise_spec()
         .with_0_from_mapping_fn(TestMappingFns::VecU8FromBoolAndU16)
         .build();
     assert_eq!(
-        r#"!FieldWise
-field_wise_spec: !MappingFn
-  field_name: _0
-  mapping_fn_id: VecU8FromBoolAndU16
+        r#"field_wise:
+  field_wise_spec:
+    mapping_fn:
+      field_name: "_0"
+      mapping_fn_id: VecU8FromBoolAndU16
 "#,
-        serde_yaml::to_string(&vec_a_spec)?,
+        serde_saphyr::to_string(&vec_a_spec)?,
     );
 
     Ok(())
 }
 
 #[test]
-fn deserialize_stored() -> Result<(), serde_yaml::Error> {
+fn deserialize_stored() -> Result<(), serde_saphyr::Error> {
     assert!(matches!(
-        serde_yaml::from_str(
-            r#"Stored
+        serde_saphyr::from_str(
+            r#"stored
         "#
         )?,
         ParamsSpec::<VecA>::Stored
@@ -172,10 +174,10 @@ fn deserialize_stored() -> Result<(), serde_yaml::Error> {
 }
 
 #[test]
-fn deserialize_value() -> Result<(), serde_yaml::Error> {
+fn deserialize_value() -> Result<(), serde_saphyr::Error> {
     assert!(matches!(
-        serde_yaml::from_str(
-            r#"!Value
+        serde_saphyr::from_str(
+            r#"!value
 value:
 - 1
 "#
@@ -190,9 +192,9 @@ value:
 }
 
 #[test]
-fn deserialize_in_memory() -> Result<(), serde_yaml::Error> {
-    let deserialized = serde_yaml::from_str(
-        r#"InMemory
+fn deserialize_in_memory() -> Result<(), serde_saphyr::Error> {
+    let deserialized = serde_saphyr::from_str(
+        r#"in_memory
 "#,
     )?;
 
@@ -210,9 +212,9 @@ fn deserialize_in_memory() -> Result<(), serde_yaml::Error> {
 }
 
 #[test]
-fn deserialize_from_mapping_fn() -> Result<(), serde_yaml::Error> {
-    let deserialized = serde_yaml::from_str(
-        r#"!MappingFn
+fn deserialize_from_mapping_fn() -> Result<(), serde_saphyr::Error> {
+    let deserialized = serde_saphyr::from_str(
+        r#"!mapping_fn
 field_name: serialized_field_name
 mapping_fn_id: VecU8FromBoolAndU16
 "#,
@@ -249,9 +251,9 @@ fn deserialize_field_wise_value() -> Result<(), Box<dyn std::error::Error>> {
     );
     let mapping_fn_reg = MappingFnReg::new();
 
-    let deserialized = serde_yaml::from_str(
-        r#"!FieldWise
-field_wise_spec: !Value
+    let deserialized = serde_saphyr::from_str(
+        r#"!field_wise
+field_wise_spec: !value
   value:
   - 1
 "#,
@@ -288,10 +290,10 @@ field_wise_spec: !Value
 }
 
 #[test]
-fn deserialize_field_wise_in_memory() -> Result<(), serde_yaml::Error> {
-    let deserialized = serde_yaml::from_str(
-        r#"!FieldWise
-field_wise_spec: InMemory
+fn deserialize_field_wise_in_memory() -> Result<(), serde_saphyr::Error> {
+    let deserialized = serde_saphyr::from_str(
+        r#"!field_wise
+field_wise_spec: in_memory
 "#,
     )?;
 
@@ -314,10 +316,10 @@ field_wise_spec: InMemory
 }
 
 #[test]
-fn deserialize_field_wise_mapping_fn() -> Result<(), serde_yaml::Error> {
-    let deserialized = serde_yaml::from_str(
-        r#"!FieldWise
-field_wise_spec: !MappingFn
+fn deserialize_field_wise_mapping_fn() -> Result<(), serde_saphyr::Error> {
+    let deserialized = serde_saphyr::from_str(
+        r#"!field_wise
+field_wise_spec: !mapping_fn
   field_name: serialized_field_name
   mapping_fn_id: VecU8FromBoolAndU16
 "#,
@@ -370,9 +372,9 @@ fn is_usable_returns_true_when_mapping_fn_is_some() {
 }
 
 #[test]
-fn is_usable_returns_true_for_deserialized_mapping_fn() -> Result<(), serde_yaml::Error> {
-    let params_spec: ParamsSpec<VecA> = serde_yaml::from_str(
-        r#"!MappingFn
+fn is_usable_returns_true_for_deserialized_mapping_fn() -> Result<(), serde_saphyr::Error> {
+    let params_spec: ParamsSpec<VecA> = serde_saphyr::from_str(
+        r#"!mapping_fn
 field_name: null
 mapping_fn_id: VecU8FromBoolAndU16
 "#,
@@ -383,10 +385,10 @@ mapping_fn_id: VecU8FromBoolAndU16
 }
 
 #[test]
-fn is_usable_returns_true_when_field_wise_is_usable() -> Result<(), serde_yaml::Error> {
-    let params_spec: ParamsSpec<VecA> = serde_yaml::from_str(
-        r#"!FieldWise
-field_wise_spec: InMemory
+fn is_usable_returns_true_when_field_wise_is_usable() -> Result<(), serde_saphyr::Error> {
+    let params_spec: ParamsSpec<VecA> = serde_saphyr::from_str(
+        r#"!field_wise
+field_wise_spec: in_memory
 "#,
     )?;
 
@@ -396,10 +398,10 @@ field_wise_spec: InMemory
 
 #[test]
 fn is_usable_returns_true_when_field_wise_with_mapping_fn_is_deserialized(
-) -> Result<(), serde_yaml::Error> {
-    let params_spec: ParamsSpec<VecA> = serde_yaml::from_str(
-        r#"!FieldWise
-field_wise_spec: !MappingFn
+) -> Result<(), serde_saphyr::Error> {
+    let params_spec: ParamsSpec<VecA> = serde_saphyr::from_str(
+        r#"!field_wise
+field_wise_spec: !mapping_fn
   field_name: field_name
   mapping_fn_id: VecU8FromBoolAndU16
 "#,
@@ -410,7 +412,7 @@ field_wise_spec: !MappingFn
 }
 
 #[test]
-fn is_usable_returns_false_when_field_wise_contains_stored() -> Result<(), serde_yaml::Error> {
+fn is_usable_returns_false_when_field_wise_contains_stored() -> Result<(), serde_saphyr::Error> {
     let params_spec = ParamsSpec::<VecA>::FieldWise {
         field_wise_spec: VecAFieldWise(ValueSpec::<Vec<u8>>::Stored),
     };
@@ -1154,6 +1156,7 @@ fn merge_field_wise_with_field_wise_deep_merges() {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize, Sequence)]
 #[enum_iterator(crate = peace::enum_iterator)]
+#[serde(rename_all = "snake_case")]
 enum TestMappingFns {
     MockSrcFromU8,
     MockSrcFromU8AndU16,

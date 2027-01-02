@@ -1,0 +1,47 @@
+things:
+  fn_res_trait: {}
+  fn1: {}
+  fn2: {}
+  fn3: {}
+  fn4: {}
+  fn5: {}
+thing_names:
+  fn_res_trait: "trait FnRes {}"
+  fn1: "Fn1"
+  fn2: "Fn2"
+  fn3: "Fn3"
+  fn4: "Fn4"
+  fn5: "Fn5"
+thing_dependencies:
+  edge_fn1__fn_res_trait:
+    kind: "sequence"
+    things: [fn1, fn_res_trait]
+  edge_fn2__fn_res_trait:
+    kind: "sequence"
+    things: [fn2, fn_res_trait]
+  edge_fn3__fn_res_trait:
+    kind: "sequence"
+    things: [fn3, fn_res_trait]
+  edge_fn4__fn_res_trait:
+    kind: "sequence"
+    things: [fn4, fn_res_trait]
+  edge_fn5__fn_res_trait:
+    kind: "sequence"
+    things: [fn5, fn_res_trait]
+entity_types:
+  fn_res_trait: [type_node]
+  fn1: [type_node]
+  fn2: [type_node]
+  fn3: [type_node]
+  fn4: [type_node]
+  fn5: [type_node]
+theme_types_styles:
+  type_node:
+    node_defaults:
+      padding: "8"
+      margin_x: "8"
+      margin_y: "2"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "bottom_to_top"
+  dependency_edge_curvature: "curved"

@@ -8,6 +8,7 @@ use peace_data::fn_graph::FnId;
 /// [`ItemId`].
 ///
 /// [`ItemId`]: peace_item_model::ItemId
+/// [`Item`]: https://docs.rs/peace_cfg/latest/peace_cfg/trait.Item.html
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ItemRtId(FnId);
 

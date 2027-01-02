@@ -137,7 +137,7 @@ fn partial_eq_ne() -> Result<(), ProfileInvalidFmt<'static>> {
 fn serialize() -> Result<(), Box<dyn std::error::Error>> {
     let profile = Profile::new("profile")?;
 
-    assert_eq!("profile\n", serde_yaml::to_string(&profile)?);
+    assert_eq!("profile\n", serde_saphyr::to_string(&profile)?);
     Ok(())
 }
 
@@ -145,6 +145,6 @@ fn serialize() -> Result<(), Box<dyn std::error::Error>> {
 fn deserialize() -> Result<(), Box<dyn std::error::Error>> {
     let profile = Profile::new("profile")?;
 
-    assert_eq!(profile, serde_yaml::from_str("profile")?);
+    assert_eq!(profile, serde_saphyr::from_str("profile")?);
     Ok(())
 }

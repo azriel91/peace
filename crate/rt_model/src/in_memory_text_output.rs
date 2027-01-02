@@ -82,7 +82,7 @@ impl OutputWrite for InMemoryTextOutput {
         P: Presentable,
     {
         self.buffer
-            .push_str(&serde_yaml::to_string(&presentable).map_err(Error::StatesSerialize)?);
+            .push_str(&serde_saphyr::to_string(&presentable).map_err(Error::StatesSerialize)?);
 
         Ok(())
     }

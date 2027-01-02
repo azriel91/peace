@@ -13,49 +13,7 @@ The concept applies to function with any number of parameters<sup>1</sup>; the c
 
 We can store different types under a single abstraction by defining a trait, and implementing the trait for each of those different types.
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.25
-        ranksep   = 0.3
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-
-    fn_res_trait [label = <<b><font color="#9d00ec">trait</font> <font color="#0030f2">FnRes</font>&nbsp;{}</b>>, shape = "rectangle", style = "rounded,filled", margin = "0.15,0.04"]
-
-    fn1 [label = <<b>Fn1</b>>]
-    fn2 [label = <<b>Fn2</b>>]
-    fn3 [label = <<b>Fn3</b>>]
-    fn4 [label = <<b>Fn4</b>>]
-    fn5 [label = <<b>Fn5</b>>]
-
-    fn_res_trait -> fn1 [dir = back]
-    fn_res_trait -> fn3 [dir = back]
-    fn_res_trait -> fn2 [dir = back]
-    fn_res_trait -> fn5 [dir = back]
-    fn_res_trait -> fn4 [dir = back]
-}
-```
+<object class="diagram" data="abstraction/fn_res_trait.svg" type="image/svg+xml"></object>
 
 ```rust ,ignore
 // Trait for all logic types to implement.
@@ -72,53 +30,7 @@ In order to name the logic type in code, the logic is stored in a wrapper type c
 
 [`FnRes`][`FnRes`] is implemented for each type parameter combination of [`FnResource`][`FnResource`]<sup>1</sup>:
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.25
-        ranksep   = 0.3
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-
-    fn_res_trait [label = <<b><font color="#9d00ec">trait</font> <font color="#0030f2">FnRes</font>&nbsp;{}</b>>, shape = "rectangle", style = "rounded,filled", margin = "0.15,0.04"]
-
-    fn_resource [
-        label  =
-<<b><font color="#9d00ec">struct</font> <font color="#0030f2">FnResource</font>&lt;Fun, Ret, Args&gt; {}</b><br align="left"/>
-<br/>
-<font color="#9d00ec">struct</font> <font color="#0030f2">FnResource</font>&lt;Fn1, (), (&amp;<font color="#9d00ec">mut</font>&nbsp;A, &amp;<font color="#9d00ec">mut</font>&nbsp;B)&gt; {}<br align="left"/>
-<font color="#9d00ec">struct</font> <font color="#0030f2">FnResource</font>&lt;Fn2, (), (&amp;<font color="#9d00ec">mut</font>&nbsp;C, &amp;A)&gt; {}<br align="left"/>
-<font color="#9d00ec">struct</font> <font color="#0030f2">FnResource</font>&lt;Fn3, (), (&amp;<font color="#9d00ec">mut</font>&nbsp;C, &amp;B)&gt; {}<br align="left"/>
-<font color="#9d00ec">struct</font> <font color="#0030f2">FnResource</font>&lt;Fn4, (), (&amp;<font color="#9d00ec">mut</font>&nbsp;D, &amp;C)&gt; {}<br align="left"/>
-<font color="#9d00ec">struct</font> <font color="#0030f2">FnResource</font>&lt;Fn5, (), (&amp;A, &amp;B, &amp;C)&gt; {}<br align="left"/>>
-        shape  = "rectangle"
-        style  = "rounded,filled"
-        margin = "0.15,0.04"
-    ]
-
-    fn_res_trait -> fn_resource [dir = back]
-}
-```
+<object class="diagram" data="abstraction/fn_resource_impls.svg" type="image/svg+xml"></object>
 
 ```rust ,ignore
 // Intermediate type so that traits can be implemented on this.

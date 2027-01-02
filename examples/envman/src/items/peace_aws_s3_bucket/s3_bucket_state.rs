@@ -1,6 +1,6 @@
 use std::fmt;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use peace::cfg::state::Timestamped;
 use serde::{Deserialize, Serialize};
 
@@ -9,6 +9,7 @@ use peace::item_interaction_model::ItemLocationState;
 
 /// S3 bucket state.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum S3BucketState {
     /// S3 bucket does not exist.
     None,
@@ -21,7 +22,7 @@ pub enum S3BucketState {
         /// TODO: newtype + proc macro.
         name: String,
         /// Timestamp that the S3Bucket was created.
-        creation_date: Timestamped<DateTime<Utc>>,
+        creation_date: Timestamped<Timestamp>,
     },
 }
 

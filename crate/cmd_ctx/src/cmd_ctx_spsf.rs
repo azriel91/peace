@@ -52,7 +52,7 @@ where
     ///
     /// See [`OutputWrite`].
     ///
-    /// [`OutputWrite`]: peace_rt_model_core::OutputWrite
+    /// [`OutputWrite`]: peace_rt_model_core::output::OutputWrite
     pub output: OwnedOrMutRef<'ctx, CmdCtxTypesT::Output>,
     /// Tracks progress of each function execution.
     #[cfg(feature = "output_progress")]

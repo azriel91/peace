@@ -1,0 +1,53 @@
+things:
+  workspace_dir: {}
+  peace_dir: {}
+  peace_app_dir: {}
+  profile_dir: {}
+  flow_dir: {}
+thing_names:
+  workspace_dir: "Workspace Dir"
+  peace_dir: "Peace Dir"
+  peace_app_dir: "Peace App Dir"
+  profile_dir: "🌏 Profile Dir"
+  flow_dir: "🌊 Flow Dir"
+thing_descs:
+  workspace_dir: "path/to/my_repo"
+  peace_dir: ".peace"
+  peace_app_dir: "envman"
+  profile_dir: |-
+    internal_dev_a\
+    internal_dev_b\
+    customer_a_dev\
+    customer_a_prod\
+    customer_b_dev\
+    customer_b_prod
+  flow_dir: |-
+    deploy\
+    config\
+    benchmark
+thing_layout_edges:
+  edge_layout_workspace_dir__peace_dir:
+    from: "workspace_dir"
+    to: "peace_dir"
+  edge_layout_peace_dir__peace_app_dir:
+    from: "peace_dir"
+    to: "peace_app_dir"
+  edge_layout_peace_app_dir__profile_dir:
+    from: "peace_app_dir"
+    to: "profile_dir"
+  edge_layout_profile_dir__flow_dir:
+    from: "profile_dir"
+    to: "flow_dir"
+theme_default:
+  base_styles:
+    node_defaults:
+      style_aliases_applied: [shade_light, padding_tight, focus_outline]
+      shape_color: "slate"
+      stroke_style: "solid"
+      stroke_width: "2"
+      text_color: "neutral"
+      visibility: "visible"
+      gap: "2.0"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "left_to_right"

@@ -14,14 +14,14 @@ fn clone() {
 fn deserialize() {
     assert_eq!(
         ProgressDelta::Inc(3),
-        serde_yaml::from_str("!Inc 3\n").unwrap()
+        serde_saphyr::from_str("!inc 3\n").unwrap()
     )
 }
 
 #[test]
 fn serialize() {
     assert_eq!(
-        "!Inc 3\n",
-        serde_yaml::to_string(&ProgressDelta::Inc(3)).unwrap()
+        "inc: 3\n",
+        serde_saphyr::to_string(&ProgressDelta::Inc(3)).unwrap()
     )
 }

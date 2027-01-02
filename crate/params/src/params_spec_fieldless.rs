@@ -32,6 +32,7 @@ use crate::{
 ///    MFns>` when resolving values for item params and params partials.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(bound = "T: ParamsFieldless")]
+#[serde(rename_all = "snake_case")]
 pub enum ParamsSpecFieldless<T>
 where
     T: ParamsFieldless + Clone + Debug + Send + Sync + 'static,

@@ -124,133 +124,11 @@ slow_cp "${src}" "${dest}"
 
 **Execution 1:**
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    start -> b -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_b.svg" type="image/svg+xml"></object>
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    b [color = "#88bbff", fillcolor = "#bbddff"]
-    start -> b -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_b_blue.svg" type="image/svg+xml"></object>
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    b [color = "#88ffbb", fillcolor = "#bbffdd"]
-    start -> b -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_b_green.svg" type="image/svg+xml"></object>
 
 </div>
 
@@ -258,90 +136,9 @@ digraph {
 
 **Execution 2:**
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    start -> b -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_b.svg" type="image/svg+xml"></object>
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    b [color = "#88ffbb", fillcolor = "#bbffdd"]
-    start -> b -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_b_green.svg" type="image/svg+xml"></object>
 
 </div>
 
@@ -413,47 +210,7 @@ dest_3="/tmp/automation_demo/b3.txt"
 
 #### Serial
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    start -> b1 -> b2 -> b3 -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_sequential.svg" type="image/svg+xml"></object>
 
 ```bash
 # Serial execution
@@ -488,49 +245,7 @@ time (
 
 #### Parallel
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    start -> b1 -> end
-    start -> b2 -> end
-    start -> b3 -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_parallel.svg" type="image/svg+xml"></object>
 
 ```bash
 # Parallel execution
@@ -578,49 +293,7 @@ time (
 <details>
 <summary>Example</summary>
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    start -> b1
-    b1 -> end [minlen = 2]
-    start -> b2 -> b3 -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_mixed.svg" type="image/svg+xml"></object>
 
 ```bash
 # Logical dependency
@@ -947,52 +620,7 @@ informational_idempotent_cp "${src}" "${dest}" | jq '.progress_remaining'
 <details>
 <summary>Example</summary>
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    b1 [color = "#88ffbb", fillcolor = "#bbffdd"]
-    b2 [color = "#ff8888", fillcolor = "#ffbbbb"]
-    b3 [color = "#88ffbb", fillcolor = "#bbffdd"]
-    start -> b1 -> end
-    start -> b2 -> end
-    start -> b3 -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_b2_failed.svg" type="image/svg+xml"></object>
 
 <details open>
 <summary><b>Don't Do This:</b></summary>
@@ -1095,52 +723,7 @@ fi
 <details open>
 <summary><b>So that:</b></summary>
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-    start [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    end [
-        label  = ""
-        width  = 0.1
-        height = 0.1
-    ]
-    b1 [color = "#88ffbb", fillcolor = "#bbffdd"]
-    b2 [color = "#ff8888", fillcolor = "#ffbbbb"]
-    b3 [color = "#ff8888", fillcolor = "#ffbbbb"]
-    start -> b1 -> end
-    start -> b2 -> end
-    start -> b3 -> end
-}
-```
+<object class="diagram" data="user_facing_automation_part_1/process_b2_b3_failed.svg" type="image/svg+xml"></object>
 
 <pre id="accumulate_output_1" class="terminal" style="height: 120px; overflow: scroll;"
   onload="document.querySelector('#accumulate_output_1').scrollTo(0, 316);">

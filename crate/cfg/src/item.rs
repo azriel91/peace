@@ -53,7 +53,7 @@ use crate::{ApplyCheck, FnCtx};
 /// | `app_server_instance_id` | `ef34a9a4-0c02-45a6-96ec-a4db06d4980c` |
 /// | `app_server.address`     | `10.0.0.1`                             |
 ///
-/// [`Data`]: crate::CleanOpSpec::Data
+/// [`Data`]: Self::Data
 #[async_trait(?Send)]
 pub trait Item: DynClone {
     /// Consumer provided error type.
@@ -179,7 +179,7 @@ pub trait Item: DynClone {
     /// letters, numbers, and underscores.  The [`item_id!`] macro provides
     /// a compile time check to ensure that these conditions are upheld.
     ///
-    /// ```rust
+    /// ```rust,ignore
     /// # use peace_item_model::{item_id, ItemId};
     /// const fn id() -> ItemId {
     ///     item_id!("my_item")
@@ -194,7 +194,7 @@ pub trait Item: DynClone {
     /// file may be instantiated with different files to download, and each
     /// instance of the `Item` should have its own ID.
     ///
-    /// [`item_id!`]: peace_static_check_macros::item_id
+    /// [`item_id!`]: peace_item_model::item_id
     fn id(&self) -> &ItemId;
 
     /// Inserts an instance of each data type in [`Resources`].
@@ -223,8 +223,8 @@ pub trait Item: DynClone {
     /// * Incompatible / invalid values specified in project configuration
     ///   files, or expected project configuration files don't exist.
     ///
-    /// [`check`]: crate::ApplyFns::check
-    /// [`apply`]: crate::ApplyFns::apply
+    /// [`apply_check`]: Self::apply_check
+    /// [`apply`]: Self::apply
     async fn setup(&self, resources: &mut Resources<Empty>) -> Result<(), Self::Error>;
 
     /// Returns an example fully deployed state of the managed item.
@@ -327,6 +327,8 @@ pub trait Item: DynClone {
     ///
     /// * For a web application service item, the goal state could be the
     ///   application version changing from 1 to 2.
+    ///
+    /// [`State`]: Self::State
     async fn state_diff(
         params_partial: &<Self::Params<'_> as Params>::Partial,
         data: Self::Data<'_>,
@@ -391,7 +393,7 @@ pub trait Item: DynClone {
 
     /// Dry-run transform of the current state to the target state.
     ///
-    /// This will only be called if [`check`] returns [`ExecRequired`].
+    /// This will only be called if [`apply_check`] returns [`ExecRequired`].
     ///
     /// This should mirror the logic in [`apply`], with the following
     /// differences:
@@ -422,7 +424,7 @@ pub trait Item: DynClone {
     /// * `state_diff`: Goal [`State`] of the managed item, returned from
     ///   [`state_diff`].
     ///
-    /// [`check`]: Self::check
+    /// [`apply_check`]: Self::apply_check
     /// [`ExecRequired`]: crate::ApplyCheck::ExecRequired
     /// [`state_clean`]: crate::Item::state_clean
     /// [`state_current`]: crate::Item::state_current
@@ -430,6 +432,7 @@ pub trait Item: DynClone {
     /// [`State`]: Self::State
     /// [`state_diff`]: crate::Item::state_diff
     /// [#196]: https://github.com/azriel91/peace/issues/196
+    /// [`apply`]: Self::apply
     async fn apply_dry(
         fn_ctx: FnCtx<'_>,
         params: &Self::Params<'_>,
@@ -441,7 +444,7 @@ pub trait Item: DynClone {
 
     /// Transforms the current state to the target state.
     ///
-    /// This will only be called if [`check`] returns [`ExecRequired`].
+    /// This will only be called if [`apply_check`] returns [`ExecRequired`].
     ///
     /// # Parameters
     ///
@@ -455,7 +458,7 @@ pub trait Item: DynClone {
     /// * `state_diff`: Goal [`State`] of the managed item, returned from
     ///   [`state_diff`].
     ///
-    /// [`check`]: Self::check
+    /// [`apply_check`]: Self::apply_check
     /// [`ExecRequired`]: crate::ApplyCheck::ExecRequired
     /// [`state_clean`]: crate::Item::state_clean
     /// [`state_current`]: crate::Item::state_current

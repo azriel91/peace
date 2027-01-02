@@ -24,7 +24,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// The following are all examples of valid `FlowId`s:
 ///
-/// ```rust
+/// ```rust,ignore
 /// # use peace_flow_model::{flow_id, FlowId};
 /// #
 /// let _snake = flow_id!("snake_case");

@@ -7,12 +7,12 @@ use peace_resource_rt::type_reg::untagged::{BoxDtDisplay, TypeReg};
 ///
 /// This is used to deserialize [`StatesCurrentFile`] and [`StatesGoalFile`].
 ///
-/// Note: [`ItemParamsTypeReg`] uses [`BoxDt`], whereas this uses
+/// Note: [`ParamsSpecsTypeReg`] uses [`AnySpecRtBoxed`], whereas this uses
 /// [`BoxDtDisplay`].
 ///
-/// [`BoxDt`]: peace_resource_rt::type_reg::untagged::BoxDt
+/// [`AnySpecRtBoxed`]: peace_params::AnySpecRtBoxed
 /// [`BoxDtDisplay`]: peace_resource_rt::type_reg::untagged::BoxDtDisplay
-/// [`ItemParamsTypeReg`]: crate::ItemParamsTypeReg
+/// [`ParamsSpecsTypeReg`]: crate::ParamsSpecsTypeReg
 /// [`Params`]: peace_cfg::Item::Params
 /// [`StatesGoalFile`]: peace_resource_rt::paths::StatesGoalFile
 /// [`StatesCurrentFile`]: peace_resource_rt::paths::StatesCurrentFile

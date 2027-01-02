@@ -27,7 +27,8 @@ impl<CmdCtxTypesT> EnsureCmd<CmdCtxTypesT>
 where
     CmdCtxTypesT: CmdCtxTypes,
 {
-    /// Conditionally runs [`Item::apply_exec_dry`] for each [`Item`].
+    /// Conditionally runs [`ItemRt::apply_exec_dry`] for each
+    /// [`Item`].
     ///
     /// In practice this runs [`Item::apply_check`], and only runs
     /// [`apply_exec_dry`] if execution is required.
@@ -46,9 +47,9 @@ where
     /// 2. For `Item`s that return `ApplyCheck::ExecRequired`, run
     ///    `Item::apply_exec_dry`.
     ///
-    /// [`apply_exec_dry`]: peace_cfg::Item::apply_exec_dry
+    /// [`apply_exec_dry`]: peace_rt_model::ItemRt::apply_exec_dry
     /// [`Item::apply_check`]: peace_cfg::Item::apply_check
-    /// [`Item::apply_exec_dry`]: peace_cfg::ItemRt::apply_exec_dry
+    /// [`ItemRt::apply_exec_dry`]: peace_rt_model::ItemRt::apply_exec_dry
     /// [`Item`]: peace_cfg::Item
     pub async fn exec_dry<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
@@ -62,12 +63,16 @@ where
         Self::exec_dry_with(cmd_ctx, ApplyStoredStateSync::Both).await
     }
 
-    /// Conditionally runs [`Item::apply_exec_dry`] for each [`Item`].
+    /// Conditionally runs [`ItemRt::apply_exec_dry`] for each
+    /// [`Item`].
     ///
     /// See [`Self::exec_dry`] for full documentation.
     ///
     /// This function exists so that this command can be executed as sub
     /// functionality of another command.
+    ///
+    /// [`ItemRt::apply_exec_dry`]: peace_rt_model::ItemRt::apply_exec_dry
+    /// [`Item`]: peace_cfg::Item
     pub async fn exec_dry_with<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
         apply_stored_state_sync: ApplyStoredStateSync,
@@ -96,7 +101,8 @@ where
         Ok(cmd_outcome)
     }
 
-    /// Conditionally runs [`Item::apply_exec`] for each [`Item`].
+    /// Conditionally runs [`ItemRt::apply_exec`] for each
+    /// [`Item`].
     ///
     /// In practice this runs [`Item::apply_check`], and only runs
     /// [`apply_exec`] if execution is required.
@@ -115,9 +121,9 @@ where
     /// 2. For `Item`s that return `ApplyCheck::ExecRequired`, run
     ///    `Item::apply_exec`.
     ///
-    /// [`apply_exec`]: peace_cfg::Item::apply_exec
+    /// [`apply_exec`]: peace_rt_model::ItemRt::apply_exec
     /// [`Item::apply_check`]: peace_cfg::Item::apply_check
-    /// [`Item::apply_exec`]: peace_cfg::ItemRt::apply_exec
+    /// [`ItemRt::apply_exec`]: peace_rt_model::ItemRt::apply_exec
     /// [`Item`]: peace_cfg::Item
     pub async fn exec<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
@@ -131,12 +137,16 @@ where
         Self::exec_with(cmd_ctx, ApplyStoredStateSync::Both).await
     }
 
-    /// Conditionally runs [`Item::apply_exec`] for each [`Item`].
+    /// Conditionally runs [`ItemRt::apply_exec`] for each
+    /// [`Item`].
     ///
     /// See [`Self::exec`] for full documentation.
     ///
     /// This function exists so that this command can be executed as sub
     /// functionality of another command.
+    ///
+    /// [`ItemRt::apply_exec`]: peace_rt_model::ItemRt::apply_exec
+    /// [`Item`]: peace_cfg::Item
     pub async fn exec_with<'ctx>(
         cmd_ctx: &mut CmdCtxSpsf<'ctx, CmdCtxTypesT>,
         apply_stored_state_sync: ApplyStoredStateSync,
@@ -156,8 +166,8 @@ where
         } = cmd_ctx.fields_mut();
         let item_graph = flow.graph();
 
-        // We shouldn't serialize current or goal if we returned from an interruption /
-        // error handler.
+        // We shouldn't serialize current or goal if we returned from an
+        // interruption / error handler.
         let cmd_outcome = cmd_outcome
             .map_async(|ensure_exec_change| async move {
                 match ensure_exec_change {
@@ -281,11 +291,12 @@ where
         // i.e. is it part of `ApplyFns::exec`'s contract to return the state.
         //
         // * It may be duplication of code.
-        // * `FileDownloadItem` needs to know the ETag from the last request, which:
+        // * `FileDownloadItem` needs to know the ETag from the last request,
+        //   which:
         //     - in `StatesCurrentFn` comes from `StatesCurrent`
         //     - in `EnsureCmd` comes from `Ensured`
-        // * `ShCmdItem` doesn't return the state in the apply script, so in the item we
-        //   run the state current script after the apply exec script.
+        // * `ShCmdItem` doesn't return the state in the apply script, so in the
+        //   item we run the state current script after the apply exec script.
 
         Ok(ensure_exec_change)
     }

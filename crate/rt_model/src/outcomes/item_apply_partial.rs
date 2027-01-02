@@ -15,8 +15,8 @@ use crate::outcomes::ItemApplyPartialRt;
 ///     - [`Item::state_current`]
 ///     - [`Item::state_goal`] or [`Item::state_clean`]
 ///     - [`Item::state_diff`]
-///     - [`ApplyFns::check`]
-///     - [`ApplyFns::exec`]
+///     - [`Item::apply_check`]
+///     - [`Item::apply`]
 ///     - [`Item::state_current`]
 ///
 /// 2. Each function call *may* fail.
@@ -28,9 +28,10 @@ use crate::outcomes::ItemApplyPartialRt;
 ///
 /// [`Item::state_current`]: peace_cfg::Item::state_current
 /// [`Item::state_goal`]: peace_cfg::Item::state_goal
+/// [`Item::state_clean`]: peace_cfg::Item::state_clean
 /// [`Item::state_diff`]: peace_cfg::Item::state_diff
-/// [`ApplyFns::check`]: peace_cfg::Item::ApplyFns
-/// [`ApplyFns::exec`]: peace_cfg::Item::ApplyFns
+/// [`Item::apply_check`]: peace_cfg::Item::apply_check
+/// [`Item::apply`]: peace_cfg::Item::apply
 #[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
 pub struct ItemApplyPartial<State, StateDiff> {
     /// Current state stored on disk before the execution.

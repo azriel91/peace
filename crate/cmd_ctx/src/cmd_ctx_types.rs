@@ -29,6 +29,7 @@ pub trait CmdCtxTypes: Debug + Unpin + 'static {
     /// use serde::{Deserialize, Serialize};
     ///
     /// #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+    /// #[serde(rename_all = "snake_case")]
     /// pub enum WorkspaceParam {
     ///     UserEmail,
     ///     Profile,
@@ -55,6 +56,7 @@ pub trait CmdCtxTypes: Debug + Unpin + 'static {
     /// use serde::{Deserialize, Serialize};
     ///
     /// #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+    /// #[serde(rename_all = "snake_case")]
     /// pub enum ProfileParam {
     ///     /// Default instance type to use across all flows within the same profile.
     ///     InstanceType,
@@ -81,6 +83,7 @@ pub trait CmdCtxTypes: Debug + Unpin + 'static {
     /// use serde::{Deserialize, Serialize};
     ///
     /// #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+    /// #[serde(rename_all = "snake_case")]
     /// pub enum FlowParam {
     ///     /// Instance type to use within this flow.
     ///     ///

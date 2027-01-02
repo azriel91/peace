@@ -14,15 +14,15 @@ fn clone() {
 fn deserialize() {
     assert_eq!(
         ProgressComplete::Success,
-        serde_yaml::from_str("Success\n").unwrap()
+        serde_saphyr::from_str("success\n").unwrap()
     )
 }
 
 #[test]
 fn serialize() {
     assert_eq!(
-        "Success\n",
-        serde_yaml::to_string(&ProgressComplete::Success).unwrap()
+        "success\n",
+        serde_saphyr::to_string(&ProgressComplete::Success).unwrap()
     )
 }
 

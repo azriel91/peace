@@ -1,0 +1,44 @@
+things:
+  a: {}
+  b: {}
+  c: {}
+thing_names:
+  a: "a: 📥 file download"
+  b: "b: 🪣 s3 bucket"
+  c: "c: 📤 s3 object"
+thing_dependencies:
+  edge_a__c:
+    kind: "sequence"
+    things: [a, c]
+  edge_b__c:
+    kind: "sequence"
+    things: [b, c]
+entity_types:
+  a: [type_node, type_green]
+  b: [type_node, type_in_progress]
+  c: [type_node]
+  edge_a__c__0: [type_edge_green]
+  edge_b__c__0: [type_edge_blue]
+theme_types_styles:
+  type_node:
+    node_defaults:
+      padding: "8"
+      margin_x: "8"
+      margin_y: "2"
+  type_green:
+    node_defaults:
+      shape_color: "green"
+  type_in_progress:
+    node_defaults:
+      shape_color: "blue"
+      stroke_style: "dashed"
+  type_edge_blue:
+    edge_defaults:
+      shape_color: "blue"
+  type_edge_green:
+    edge_defaults:
+      shape_color: "green"
+css: "svg { color-scheme: light dark; }"
+render_options:
+  rank_dir: "top_to_bottom"
+  dependency_edge_curvature: "curved"

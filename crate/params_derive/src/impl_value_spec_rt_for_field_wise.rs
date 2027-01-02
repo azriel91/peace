@@ -42,7 +42,7 @@ pub fn impl_value_spec_rt_for_field_wise(
             )
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_resolve(
                 params_name,
@@ -78,7 +78,7 @@ pub fn impl_value_spec_rt_for_field_wise(
             )
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_resolve(
                 params_name,
@@ -377,7 +377,8 @@ fn fields_resolution(
                     |mut tokens, (field_index, field)| {
                         let field_ident = Ident::new(&format!("_{field_index}"), Span::call_site());
                         // Need to convert this to a `LitInt`,
-                        // because `quote` outputs the index as `0usize` instead of `0`
+                        // because `quote` outputs the index as `0usize` instead
+                        // of `0`
                         let field_index = LitInt::new(&format!("{field_index}"), Span::call_site());
                         let field_ty = &field.ty;
                         let resolve_value =

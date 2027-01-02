@@ -29,7 +29,7 @@ fn clone() {
         cmd_progress_update
     );
     let error = progress_rx.try_recv().unwrap_err();
-    assert_eq!(TryRecvError::Empty, error);
+    assert_eq!(TryRecvError::Disconnected, error);
 }
 
 #[test]
@@ -80,7 +80,7 @@ fn inc_is_received_if_sent_before_progress_channel_is_closed(
         cmd_progress_update
     );
     let error = progress_rx.try_recv().unwrap_err();
-    assert_eq!(TryRecvError::Empty, error);
+    assert_eq!(TryRecvError::Disconnected, error);
     Ok(())
 }
 
@@ -94,7 +94,7 @@ fn inc_does_not_panic_when_progress_channel_is_closed() -> Result<(), Box<dyn st
     progress_sender.inc(123, ProgressMsgUpdate::NoChange);
 
     let error = progress_rx.try_recv().unwrap_err();
-    assert_eq!(TryRecvError::Empty, error);
+    assert_eq!(TryRecvError::Disconnected, error);
     Ok(())
 }
 
@@ -146,7 +146,7 @@ fn tick_is_received_if_sent_before_progress_channel_is_closed(
         cmd_progress_update
     );
     let error = progress_rx.try_recv().unwrap_err();
-    assert_eq!(TryRecvError::Empty, error);
+    assert_eq!(TryRecvError::Disconnected, error);
     Ok(())
 }
 
@@ -160,7 +160,7 @@ fn tick_does_not_panic_when_progress_channel_is_closed() -> Result<(), Box<dyn s
     progress_sender.tick(ProgressMsgUpdate::NoChange);
 
     let error = progress_rx.try_recv().unwrap_err();
-    assert_eq!(TryRecvError::Empty, error);
+    assert_eq!(TryRecvError::Disconnected, error);
     Ok(())
 }
 

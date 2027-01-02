@@ -5,6 +5,7 @@ documentation = "https://docs.rs/peace_webi_components/"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 homepage.workspace = true
 repository.workspace = true
 readme.workspace = true
@@ -20,12 +21,9 @@ doctest = true
 test = false
 
 [dependencies]
-dot_ix = { workspace = true, features = ["rt", "web_components"] }
+dioxus = { workspace = true, features = ["fullstack", "launch", "lib"] }
 futures = { workspace = true }
 gloo-timers = { workspace = true, features = ["futures"] }
-leptos = { workspace = true }
-leptos_meta = { workspace = true }
-leptos_router = { workspace = true }
 peace_cmd_model = { workspace = true }
 peace_core = { workspace = true }
 peace_flow_model = { workspace = true }
@@ -36,9 +34,6 @@ peace_rt_model = { workspace = true }
 peace_webi_model = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }
-
-# Used to print serialized info graph for debugging.
-serde_yaml = { workspace = true }
 
 [features]
 default = []
@@ -51,9 +46,4 @@ item_state_example = [
     "peace_rt_model/item_state_example",
 ]
 
-ssr = [
-    "dot_ix/ssr",
-    "leptos/ssr",
-    "leptos_meta/ssr",
-    "leptos_router/ssr",
-]
+server = ["dioxus/server"]

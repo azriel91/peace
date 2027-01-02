@@ -36,20 +36,21 @@ pub enum WebiError {
         error: std::io::Error,
     },
 
-    /// Failed to read leptos configuration.
-    ///
-    /// This may be a bug in the Peace framework or `leptos`.
-    #[error("Failed to read leptos configuration. This may be a bug in the Peace framework or `leptos`.")]
+    /// The web application has not been built for the browser.
+    #[error("Web application `index.html` not found in directory: `{public_dir}`")]
     #[cfg_attr(
         feature = "error_reporting",
         diagnostic(
-            code(peace_webi_model::leptos_config_read),
-            help("Ask for help on Discord.")
+            code(peace_webi_model::webi_public_dir_not_found),
+            help(
+                "Build both the browser and server sides with `dx build --web`, and run the built \
+                server binary."
+            )
         )
     )]
-    LeptosConfigRead {
-        /// The underlying error.
-        error: leptos_config::errors::LeptosConfigError,
+    PublicDirNotFound {
+        /// The directory that was expected to contain `index.html`.
+        public_dir: PathBuf,
     },
 
     /// Failed to start web server for Web interface.

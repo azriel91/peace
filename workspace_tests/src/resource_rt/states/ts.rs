@@ -63,71 +63,71 @@ mod serde {
 
     #[test]
     fn clean() {
-        let s = serde_yaml::to_string(&Clean).unwrap();
+        let s = serde_saphyr::to_string(&Clean).unwrap();
 
-        assert!(serde_yaml::from_str::<Clean>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<Clean>(&s).is_ok());
     }
 
     #[test]
     fn current_stored() {
-        let s = serde_yaml::to_string(&CurrentStored).unwrap();
+        let s = serde_saphyr::to_string(&CurrentStored).unwrap();
 
-        assert!(serde_yaml::from_str::<CurrentStored>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<CurrentStored>(&s).is_ok());
     }
 
     #[test]
     fn current() {
-        let s = serde_yaml::to_string(&Current).unwrap();
+        let s = serde_saphyr::to_string(&Current).unwrap();
 
-        assert!(serde_yaml::from_str::<Current>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<Current>(&s).is_ok());
     }
 
     #[test]
     fn goal_stored() {
-        let s = serde_yaml::to_string(&GoalStored).unwrap();
+        let s = serde_saphyr::to_string(&GoalStored).unwrap();
 
-        assert!(serde_yaml::from_str::<GoalStored>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<GoalStored>(&s).is_ok());
     }
 
     #[test]
     fn goal() {
-        let s = serde_yaml::to_string(&Goal).unwrap();
+        let s = serde_saphyr::to_string(&Goal).unwrap();
 
-        assert!(serde_yaml::from_str::<Goal>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<Goal>(&s).is_ok());
     }
 
     #[test]
     fn ensured() {
-        let s = serde_yaml::to_string(&Ensured).unwrap();
+        let s = serde_saphyr::to_string(&Ensured).unwrap();
 
-        assert!(serde_yaml::from_str::<Ensured>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<Ensured>(&s).is_ok());
     }
 
     #[test]
     fn ensured_dry() {
-        let s = serde_yaml::to_string(&EnsuredDry).unwrap();
+        let s = serde_saphyr::to_string(&EnsuredDry).unwrap();
 
-        assert!(serde_yaml::from_str::<EnsuredDry>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<EnsuredDry>(&s).is_ok());
     }
 
     #[test]
     fn cleaned() {
-        let s = serde_yaml::to_string(&Cleaned).unwrap();
+        let s = serde_saphyr::to_string(&Cleaned).unwrap();
 
-        assert!(serde_yaml::from_str::<Cleaned>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<Cleaned>(&s).is_ok());
     }
 
     #[test]
     fn cleaned_dry() {
-        let s = serde_yaml::to_string(&CleanedDry).unwrap();
+        let s = serde_saphyr::to_string(&CleanedDry).unwrap();
 
-        assert!(serde_yaml::from_str::<CleanedDry>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<CleanedDry>(&s).is_ok());
     }
 
     #[test]
     fn previous() {
-        let s = serde_yaml::to_string(&Previous).unwrap();
+        let s = serde_saphyr::to_string(&Previous).unwrap();
 
-        assert!(serde_yaml::from_str::<Previous>(&s).is_ok());
+        assert!(serde_saphyr::from_str::<Previous>(&s).is_ok());
     }
 }

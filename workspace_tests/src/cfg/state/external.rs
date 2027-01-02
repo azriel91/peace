@@ -20,20 +20,23 @@ fn debug() {
 
 #[test]
 fn serialize() -> Result<(), Box<dyn std::error::Error>> {
-    assert_eq!("!Tbd null\n", serde_yaml::to_string(&External::<u8>::Tbd)?);
     assert_eq!(
-        "!Value 123\n",
-        serde_yaml::to_string(&External::<u8>::Value(123))?
+        "tbd: null\n",
+        serde_saphyr::to_string(&External::<u8>::Tbd)?
+    );
+    assert_eq!(
+        "value: 123\n",
+        serde_saphyr::to_string(&External::<u8>::Value(123))?
     );
     Ok(())
 }
 
 #[test]
 fn deserialize() -> Result<(), Box<dyn std::error::Error>> {
-    let external = serde_yaml::from_str::<External<u8>>("!Tbd null\n")?;
+    let external = serde_saphyr::from_str::<External<u8>>("!tbd null\n")?;
     assert_eq!(External::<u8>::Tbd, external);
 
-    let external = serde_yaml::from_str::<External<u8>>("!Value 123\n")?;
+    let external = serde_saphyr::from_str::<External<u8>>("!value 123\n")?;
     assert_eq!(External::<u8>::Value(123), external);
     Ok(())
 }

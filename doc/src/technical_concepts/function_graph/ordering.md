@@ -20,93 +20,14 @@ let fn5: Fn5 = |a, b, c   | println!("{a} + {b} = {c}");
 
 Even though it is possible to order these sequentially, we also want to be able to achieve concurrency to increase performance.
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-
-    fn1 [label = <<b>fn1</b>>]
-    fn2 [label = <<b>fn2</b>>]
-    fn3 [label = <<b>fn3</b>>]
-    fn4 [label = <<b>fn4</b>>]
-    fn5 [label = <<b>fn5</b>>]
-
-    fn1 -> fn2 -> fn3 -> fn4 -> fn5
-}
-```
+<object class="diagram" data="ordering/order_sequential.svg" type="image/svg+xml"></object>
 
 
 ## Logical Dependencies
 
 To encode this into a function graph, logical dependencies can be specified through edges:
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.5
-        ranksep   = 0.4
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#555555"
-        fontcolor = "#555555"
-    ]
-
-    fn1 [label = <<b>fn1</b>>]
-    fn2 [label = <<b>fn2</b>>]
-    fn3 [label = <<b>fn3</b>>]
-    fn4 [label = <<b>fn4</b>>]
-    fn5 [label = <<b>fn5</b>>]
-
-    fn1 -> fn2
-    fn1 -> fn3
-    fn2 -> fn4
-    fn3 -> fn4
-    fn2 -> fn5
-    fn3 -> fn5
-}
-```
+<object class="diagram" data="ordering/order_branching.svg" type="image/svg+xml"></object>
 
 For correctness, `fn1` must be executed before both `fn2` and `fn3`, and those must complete before `fn4` and `fn5` are executed.
 
@@ -117,51 +38,7 @@ Note that `fn4` and `fn5` can both be executed in parallel, as there is no overl
 
 However, `fn2` and `fn3` both require mutable access to `C`. Since it is not possible to safely provide both `fn2` and `fn3` with mutable access, `fn_graph` automatically introduces a data dependency between those functions to ensure consistent ordering:
 
-```dot process
-digraph {
-    graph [
-        penwidth  = 0
-        nodesep   = 0.25
-        ranksep   = 0.3
-        bgcolor   = "transparent"
-        fontcolor = "#555555"
-        splines   = line
-        rankdir   = LR
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 10
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.4
-        height    = 0.4
-        margin    = 0.04
-        color     = "#aaaabb"
-        fillcolor = "#eeeef5"
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#5555553f"
-        fontcolor = "#555555"
-    ]
-
-    fn1 [label = <<b>fn1</b>>]
-    fn3 [label = <<b>fn3</b>>]
-    fn2 [label = <<b>fn2</b>>]
-    fn5 [label = <<b>fn5</b>>]
-    fn4 [label = <<b>fn4</b>>]
-
-    fn1 -> fn2 [weight = 2]
-    fn1 -> fn3 [weight = 2, minlen = 2]
-    fn2 -> fn4 [weight = 5, minlen = 2]
-    fn3 -> fn4
-    fn2 -> fn5
-    fn3 -> fn5 [weight = 2]
-
-    fn2 -> fn3 [style = "dashed", color = "#555555"]
-}
-```
+<object class="diagram" data="ordering/order_with_data.svg" type="image/svg+xml"></object>
 
 
 [`fn_graph`]: https://github.com/azriel91/fn_graph

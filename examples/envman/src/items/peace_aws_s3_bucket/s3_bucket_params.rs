@@ -1,6 +1,6 @@
 use std::marker::PhantomData;
 
-use derivative::Derivative;
+use educe::Educe;
 use peace::params::Params;
 use serde::{Deserialize, Serialize};
 
@@ -13,8 +13,8 @@ use serde::{Deserialize, Serialize};
 ///
 /// * `Id`: A zero-sized type used to distinguish different S3 bucket parameters
 ///   from each other.
-#[derive(Derivative, Params, PartialEq, Eq, Deserialize, Serialize)]
-#[derivative(Clone, Debug)]
+#[derive(Educe, Params, PartialEq, Eq, Deserialize, Serialize)]
+#[educe(Clone, Debug)]
 #[serde(bound = "")]
 pub struct S3BucketParams<Id> {
     /// Name for both the S3 bucket and role.

@@ -1,6 +1,6 @@
 use std::fmt;
 
-use derivative::Derivative;
+use educe::Educe;
 use peace::cfg::State;
 use serde::{Deserialize, Serialize};
 
@@ -10,8 +10,8 @@ use crate::{ShCmdExecutionRecord, ShCmdStateLogical};
 use peace::item_interaction_model::ItemLocationState;
 
 /// Newtype wrapper for `State<ShCmdStatePhysical<Id>, ShCmdExecutionRecord>`.
-#[derive(Derivative, Serialize, Deserialize)]
-#[derivative(Clone(bound = ""), Debug(bound = ""), PartialEq(bound = ""))]
+#[derive(Educe, Serialize, Deserialize)]
+#[educe(Clone(bound(false)), Debug(bound(false)), PartialEq(bound(false)))]
 #[serde(bound(serialize = "", deserialize = ""))]
 pub struct ShCmdState<Id>(pub State<ShCmdStateLogical<Id>, ShCmdExecutionRecord>);
 

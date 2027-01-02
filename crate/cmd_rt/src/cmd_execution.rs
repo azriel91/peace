@@ -28,8 +28,8 @@ mod cmd_execution_error_builder;
 
 /// List of [`CmdBlock`]s to run for a `*Cmd`.
 ///
-/// A `CmdExecution` is interruptible if [`CmdExecutionBuilder::interruptible`]
-/// is called during construction.
+/// A `CmdExecution` is interruptible if the command context that it is executed
+/// with has an interruptibility that can receive an interrupt signal.
 ///
 /// # Design
 ///
@@ -169,8 +169,8 @@ where
 
         cmd_outcome
     } else {
-        // When `progress_render_enabled` is false, still consumes progress updates
-        // and drop them.
+        // When `progress_render_enabled` is false, still consumes progress
+        // updates and drop them.
         let progress_render_task = async move { while cmd_progress_rx.recv().await.is_some() {} };
 
         let (cmd_outcome, ()) = futures::join!(cmd_outcome_task, progress_render_task);
@@ -207,8 +207,8 @@ where
             #[cfg(feature = "output_progress")]
             cmd_progress_tx,
         },
-        // `progress_tx` is moved into this closure, and dropped at the very end, so
-        // that `progress_render_task` will actually end.
+        // `progress_tx` is moved into this closure, and dropped at the very
+        // end, so that `progress_render_task` will actually end.
         |cmd_ctx_spsf_fields_and_progress, (cmd_block_index, cmd_block_rt)| async move {
             let CmdViewAndProgress {
                 cmd_ctx_spsf_fields,

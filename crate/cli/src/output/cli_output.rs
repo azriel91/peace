@@ -57,7 +57,7 @@ cfg_if::cfg_if! {
 /// progress bars, which uses sync Rust. I didn't figure out how to write the
 /// in-memory term contents to the `W` writer correctly.
 ///
-/// [`with_colorized`]: CliOutputBuilder::with_colorized
+/// [`with_colorize`]: CliOutputBuilder::with_colorize
 /// [`with_progress_format`]: CliOutputBuilder::with_progress_format
 /// [`with_progress_target`]: CliOutputBuilder::with_progress_target
 #[cfg_attr(not(unix), derive(Debug))]
@@ -166,8 +166,8 @@ where
     /// # Examples
     ///
     /// ```rust
-    /// # use peace_rt_model_native::CliOutput;
-    /// // use peace::rt_model::CliOutput;
+    /// # use peace_cli::output::CliOutput;
+    /// // use peace::cli::output::CliOutput;
     ///
     /// let mut buffer = Vec::<u8>::new();
     /// let cli_output = CliOutput::new_with_writer(&mut buffer);
@@ -237,9 +237,9 @@ where
     async fn output_yaml<T, F>(&mut self, t: &T, fn_error: F) -> Result<(), Error>
     where
         T: Serialize + ?Sized,
-        F: FnOnce(serde_yaml::Error) -> Error,
+        F: FnOnce(serde_saphyr::SerializeError) -> Error,
     {
-        let t_serialized = serde_yaml::to_string(t).map_err(fn_error)?;
+        let t_serialized = serde_saphyr::to_string(&t).map_err(fn_error)?;
 
         self.writer
             .write_all(t_serialized.as_bytes())
@@ -385,7 +385,8 @@ where
                         ProgressStatus::UserPending => console::style("{bar:40.75}"),
                         ProgressStatus::Complete(progress_complete) => match progress_complete {
                             // Ideally we just use `"{bar:40.35}"`,
-                            // and the `ProgressBar` renders the filled green bar.
+                            // and the `ProgressBar` renders the filled green
+                            // bar.
                             //
                             // However, it's still rendered as blue because
                             // the `ProgressBar` is abandoned before getting one
@@ -411,9 +412,9 @@ where
                         ProgressStatus::UserPending => console::style("{spinner:40.75}"),
                         ProgressStatus::Complete(progress_complete) => match progress_complete {
                             // Ideally we just use `"{spinner:40.35}"`,
-                            // and the `ProgressBar` renders the filled green spinner.
-                            // However, for a spinner, it just renders it empty for some
-                            // reason.
+                            // and the `ProgressBar` renders the filled green
+                            // spinner. However, for a spinner, it just renders
+                            // it empty for some reason.
                             ProgressComplete::Success => {
                                 console::style(SPINNER_FULL).color256(GREEN_LIGHT)
                             }
@@ -641,8 +642,10 @@ where
                 // Don't need to write anything, as `indicatif` handles output
                 // to terminal.
 
-                // * Need to update progress bar colour on the first delta (grey to blue)
-                // * Need to update progress bar colour on finish (blue to green)
+                // * Need to update progress bar colour on the first delta (grey
+                //   to blue)
+                // * Need to update progress bar colour on finish (blue to
+                //   green)
                 // * Need to update progress bar colour on error (blue to red)
 
                 if let Some(message) = progress_tracker.message().cloned() {
@@ -661,7 +664,8 @@ where
                         progress_bar.abandon();
                     }
                     ProgressUpdate::Limit(_progress_limit) => {
-                        // Note: `progress_tracker` also carries the `progress_limit`
+                        // Note: `progress_tracker` also carries the
+                        // `progress_limit`
                         self.progress_bar_style_update(progress_tracker);
                     }
                     ProgressUpdate::Delta(_delta) => {
@@ -670,8 +674,8 @@ where
                         //
                         // We don't have the previous status though.
                         //
-                        // TODO: Is this too much of a performance hit, and we send another message
-                        // for spinners?
+                        // TODO: Is this too much of a performance hit, and we
+                        // send another message for spinners?
                         self.progress_bar_style_update(progress_tracker);
                     }
                     ProgressUpdate::Complete(progress_complete) => match progress_complete {
@@ -693,14 +697,14 @@ where
             CliProgressFormat::Outcome => {
                 let progress_bar = progress_tracker.progress_bar();
                 match self.outcome_format {
-                    // Note: outputting yaml for Text output, because we aren't sending much
-                    // progress information.
+                    // Note: outputting yaml for Text output, because we aren't
+                    // sending much progress information.
                     //
-                    // We probably need to send more information in the `ProgressUpdate`, i.e. which
-                    // item it came from.
+                    // We probably need to send more information in the
+                    // `ProgressUpdate`, i.e. which item it came from.
                     OutputFormat::Text | OutputFormat::Yaml => {
                         let _progress_display_unused =
-                            serde_yaml::to_string(progress_update_and_id).map(|t_serialized| {
+                            serde_saphyr::to_string(progress_update_and_id).map(|t_serialized| {
                                 progress_bar.println("---");
                                 progress_bar.println(t_serialized);
                             });
@@ -780,7 +784,7 @@ where
             OutputFormat::Yaml => {
                 // TODO: proper parsable structure with error code.
                 let error_serialized =
-                    serde_yaml::to_string(&format!("{error}")).map_err(Error::ErrorSerialize)?;
+                    serde_saphyr::to_string(&format!("{error}")).map_err(Error::ErrorSerialize)?;
                 self.writer
                     .write_all(error_serialized.as_bytes())
                     .await
@@ -851,7 +855,7 @@ where
             OutputFormat::Yaml => {
                 // TODO: proper parsable structure with error code.
                 let error_serialized =
-                    serde_yaml::to_string(&format!("{error}")).map_err(Error::ErrorSerialize)?;
+                    serde_saphyr::to_string(&format!("{error}")).map_err(Error::ErrorSerialize)?;
                 self.writer
                     .write_all(error_serialized.as_bytes())
                     .await

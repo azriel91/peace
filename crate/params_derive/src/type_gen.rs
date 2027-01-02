@@ -113,10 +113,13 @@ impl TypeGen {
 
                 let variants_clone = Self::variants_clone(&variants);
                 let variants_debug = Self::variants_debug(&variants);
+                let serde_rename_attr = generated_type_is_serializable
+                    .then(|| quote!(#[serde(rename_all = "snake_case")]));
 
                 quote! {
                     #(#attrs_to_add)*
                     #(#serde_bound_attrs)*
+                    #serde_rename_attr
                     pub enum #type_name #ty_generics
                     #where_clause
                     {
@@ -143,7 +146,7 @@ impl TypeGen {
                 }
             }
             syn::Data::Union(data_union) => {
-                let mut fields = Fields::from(data_union.fields.clone());
+                let mut fields = Fields::Named(data_union.fields.clone());
                 fields_map(&mut fields);
 
                 quote! {
@@ -440,16 +443,16 @@ impl TypeGen {
         // match self {
         //     Self::Variant1 => f.debug_struct("Variant1").finish(),
         //     Self::Variant2 => f.debug_tuple("Variant2").finish(),
-        //     Self::Variant3 { .. } => f.debug_struct("Variant3").field(..).finish(),
-        // }
+        //     Self::Variant3 { .. } =>
+        // f.debug_struct("Variant3").field(..).finish(), }
         let self_ident = Ident::new("Self", Span::call_site());
 
         let variant_debug_arms =
             variants
                 .iter()
                 .fold(proc_macro2::TokenStream::new(), |mut tokens, variant| {
-                    // This differs from `crate::util::fields_deconstruct` in that
-                    // this retains `PhantomData` fields.
+                    // This differs from `crate::util::fields_deconstruct` in
+                    // that this retains `PhantomData` fields.
                     let variant_fields = fields_deconstruct_retain(&variant.fields, true);
 
                     let variant_fields_debug = Self::fields_debug(&variant.ident, &variant.fields);

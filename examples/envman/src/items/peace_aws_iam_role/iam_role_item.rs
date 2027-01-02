@@ -87,7 +87,8 @@ where
 
         let name = params.name().to_string();
         let path = params.path().to_string();
-        let aws_account_id = "123456789012"; // Can this be looked up without calling AWS?
+        let aws_account_id = "123456789012"; // Can this be looked up without
+                                             // calling AWS?
         let role_id_and_arn = {
             let id = String::from("iam_role_example_id");
             let arn = format!("arn:aws:iam::{aws_account_id}:role/{name}");

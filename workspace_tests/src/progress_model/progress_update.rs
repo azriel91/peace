@@ -13,15 +13,15 @@ fn clone() {
 fn deserialize() {
     assert_eq!(
         ProgressUpdate::Delta(ProgressDelta::Inc(3)),
-        serde_yaml::from_str("!Delta\nInc: 3\n").unwrap()
+        serde_saphyr::from_str("!delta\ninc: 3\n").unwrap()
     )
 }
 
 #[test]
 fn serialize() {
     assert_eq!(
-        "!Delta\nInc: 3\n",
-        serde_yaml::to_string(&ProgressUpdate::Delta(ProgressDelta::Inc(3))).unwrap()
+        "delta:\n  inc: 3\n",
+        serde_saphyr::to_string(&ProgressUpdate::Delta(ProgressDelta::Inc(3))).unwrap()
     )
 }
 
@@ -29,14 +29,14 @@ fn serialize() {
 fn deserialize_json() {
     assert_eq!(
         ProgressUpdate::Delta(ProgressDelta::Inc(3)),
-        serde_json::from_str(r#"{"Delta":{"Inc":3}}"#).unwrap()
+        serde_json::from_str(r#"{"delta":{"inc":3}}"#).unwrap()
     )
 }
 
 #[test]
 fn serialize_json() {
     assert_eq!(
-        r#"{"Delta":{"Inc":3}}"#,
+        r#"{"delta":{"inc":3}}"#,
         serde_json::to_string(&ProgressUpdate::Delta(ProgressDelta::Inc(3))).unwrap()
     )
 }

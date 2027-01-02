@@ -23,8 +23,6 @@ use type_reg::untagged::{BoxDtDisplay, TypeMap};
 /// [`Data`]: peace_data::Data
 /// [`Goal<T>`]: peace_data::marker::Goal
 /// [`Resources`]: crate::Resources
-/// [`StatesCurrent`]: crate::StatesCurrent
-/// [`StatesRw`]: crate::StatesRw
 #[derive(Debug, Serialize)]
 pub struct StatesMut<TS>(TypeMap<ItemId, BoxDtDisplay>, PhantomData<TS>);
 

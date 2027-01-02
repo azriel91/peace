@@ -1,7 +1,7 @@
 use std::time::Duration;
 
-use chrono::{DateTime, Utc};
 use indicatif::ProgressBar;
+use jiff::Timestamp;
 
 use crate::{ProgressLimit, ProgressStatus};
 
@@ -19,13 +19,13 @@ pub struct ProgressTracker {
     /// Timestamp of last progress update.
     ///
     /// This is useful to determine if execution has stalled.
-    last_update_dt: DateTime<Utc>,
+    last_update_dt: Timestamp,
 }
 
 impl ProgressTracker {
     /// Returns a new `ProgressTracker`.
     pub fn new(progress_bar: ProgressBar) -> Self {
-        let last_update_dt = Utc::now();
+        let last_update_dt = Timestamp::now();
 
         Self {
             progress_status: ProgressStatus::Initialized,
@@ -45,7 +45,7 @@ impl ProgressTracker {
         self.progress_bar.set_length(0);
         self.progress_bar.set_position(0);
         self.progress_bar.reset();
-        self.last_update_dt = Utc::now();
+        self.last_update_dt = Timestamp::now();
     }
 
     /// Resets the progress tracker to `ExecPending`.
@@ -57,7 +57,7 @@ impl ProgressTracker {
         self.progress_bar.set_length(0);
         self.progress_bar.set_position(0);
         self.progress_bar.reset();
-        self.last_update_dt = Utc::now();
+        self.last_update_dt = Timestamp::now();
     }
 
     /// Resets the progress tracker to `ExecPending`.
@@ -70,7 +70,7 @@ impl ProgressTracker {
                 self.progress_status = ProgressStatus::Interrupted;
                 self.message = Some(String::from("interrupted"));
                 self.progress_limit = None;
-                self.last_update_dt = Utc::now();
+                self.last_update_dt = Timestamp::now();
             }
             ProgressStatus::Interrupted
             | ProgressStatus::Queued
@@ -173,13 +173,13 @@ impl ProgressTracker {
     }
 
     /// Returns the timestamp a progress update was last made.
-    pub fn last_update_dt(&self) -> DateTime<Utc> {
+    pub fn last_update_dt(&self) -> Timestamp {
         self.last_update_dt
     }
 
     /// Returns the timestamp a progress update was last made.
     #[inline]
     fn last_update_dt_update(&mut self) {
-        self.last_update_dt = Utc::now();
+        self.last_update_dt = Timestamp::now();
     }
 }

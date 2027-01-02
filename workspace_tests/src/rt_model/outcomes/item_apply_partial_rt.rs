@@ -162,13 +162,13 @@ fn serialize() -> Result<(), Box<dyn std::error::Error>> {
     };
     let item_apply_partial_boxed = Box::new(item_apply_partial) as Box<dyn ItemApplyPartialRt>;
 
-    let serialized = serde_yaml::to_string(&item_apply_partial_boxed)?;
+    let serialized = serde_saphyr::to_string(&item_apply_partial_boxed)?;
     assert_eq!(
         r#"state_current_stored: 456
 state_current: 123
 state_target: 789
 state_diff: 8
-apply_check: ExecNotRequired
+apply_check: exec_not_required
 "#,
         serialized
     );

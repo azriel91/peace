@@ -6,6 +6,9 @@
 //! * The [`Workspace`] of a project that the command is built for.
 //! * A [`Profile`] (or namespace) for that project.
 //! * A workflow that the command is executing, identified by the [`FlowId`].
+//!
+//! [`Profile`]: https://docs.rs/peace_profile_model/latest/peace_profile_model/struct.Profile.html
+//! [`FlowId`]: https://docs.rs/peace_flow_model/latest/peace_flow_model/struct.FlowId.html
 
 use peace_core::AppName;
 use peace_resource_rt::internal::WorkspaceDirs;

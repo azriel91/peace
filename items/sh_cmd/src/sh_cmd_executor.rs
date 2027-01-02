@@ -1,6 +1,6 @@
 use std::{marker::PhantomData, process::Stdio};
 
-use chrono::Utc;
+use jiff::Timestamp;
 use tokio::process::Command;
 
 use crate::{ShCmd, ShCmdError, ShCmdExecutionRecord, ShCmdState, ShCmdStateLogical};
@@ -12,7 +12,7 @@ pub(crate) struct ShCmdExecutor<Id>(PhantomData<Id>);
 impl<Id> ShCmdExecutor<Id> {
     /// Executes the provided `ShCmd` and returns execution information.
     pub async fn exec(sh_cmd: &ShCmd) -> Result<ShCmdState<Id>, ShCmdError> {
-        let start_datetime = Utc::now();
+        let start_datetime = Timestamp::now();
         let mut command: Command = sh_cmd.into();
         let output = command
             .stdin(Stdio::null())
@@ -30,7 +30,7 @@ impl<Id> ShCmdExecutor<Id> {
                     error,
                 }
             })?;
-        let end_datetime = Utc::now();
+        let end_datetime = Timestamp::now();
 
         let stdout = String::from_utf8(output.stdout).map_err(|from_utf8_error| {
             let stdout_lossy = String::from_utf8_lossy(from_utf8_error.as_bytes()).to_string();
@@ -90,7 +90,7 @@ impl<Id> ShCmdExecutor<Id> {
     /// Executes the provided `ShCmd` and returns execution information.
     #[cfg(feature = "item_state_example")]
     pub fn exec_blocking(sh_cmd: &ShCmd) -> Result<ShCmdState<Id>, ShCmdError> {
-        let start_datetime = Utc::now();
+        let start_datetime = Timestamp::now();
         let mut command: std::process::Command = sh_cmd.into();
         let output = command.stdin(Stdio::null()).output().map_err(|error| {
             #[cfg(feature = "error_reporting")]
@@ -103,7 +103,7 @@ impl<Id> ShCmdExecutor<Id> {
                 error,
             }
         })?;
-        let end_datetime = Utc::now();
+        let end_datetime = Timestamp::now();
 
         let stdout = String::from_utf8(output.stdout).map_err(|from_utf8_error| {
             let stdout_lossy = String::from_utf8_lossy(from_utf8_error.as_bytes()).to_string();

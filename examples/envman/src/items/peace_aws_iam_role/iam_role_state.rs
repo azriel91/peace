@@ -10,6 +10,7 @@ use peace::item_interaction_model::ItemLocationState;
 
 /// IAM role state.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum IamRoleState {
     /// Instance profile does not exist.
     None,

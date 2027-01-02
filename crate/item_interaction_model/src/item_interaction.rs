@@ -15,6 +15,7 @@ pub use self::{
 /// accessed. For example, a file is read from the user's computer, and uploaded
 /// / written to a file server.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ItemInteraction {
     /// Represents a location-to-location push interaction.
     ///

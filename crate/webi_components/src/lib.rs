@@ -2,15 +2,8 @@
 
 //! Web interface components for the peace automation framework.
 
-pub use leptos;
+pub use crate::{flow_graph::FlowGraph, flow_graph_current::FlowGraphCurrent, webi_head::WebiHead};
 
-pub use crate::{
-    app::App, children_fn::ChildrenFn, flow_graph::FlowGraph, flow_graph_current::FlowGraphCurrent,
-    shell::Shell,
-};
-
-mod app;
-mod children_fn;
 mod flow_graph;
 mod flow_graph_current;
-mod shell;
+mod webi_head;

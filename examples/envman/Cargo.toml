@@ -3,6 +3,7 @@ name = "envman"
 version = "0.0.15"
 authors = ["Azriel Hoh <azriel91@gmail.com>"]
 edition = "2021"
+rust-version.workspace = true
 description = "Peace framework web application lifecycle example"
 repository = "https://github.com/azriel91/peace"
 license = "MIT OR Apache-2.0"
@@ -15,64 +16,47 @@ test = false
 [lib]
 doctest = false
 test = false
-crate-type = ["cdylib", "rlib"]
 
 [lints.clippy]
 result_large_err = "allow"
 
 [dependencies]
-aws-config = { version = "1.8.10", optional = true }
-aws-sdk-iam = { version = "1.96.0", optional = true }
-aws-sdk-s3 = { version = "1.112.0", optional = true }
-aws-smithy-types = { version = "1.3.4", optional = true } # used to reference error type, otherwise not recommended for direct usage
-base64 = { version = "0.22.1", optional = true }
-cfg-if = "1.0.4"
-chrono = { version = "0.4.42", default-features = false, features = [
-    "clock",
-    "serde",
-], optional = true }
-derivative = { version = "2.2.0", optional = true }
-futures = { version = "0.3.31", optional = true }
+aws-config = { version = "1.15.1", optional = true }
+aws-sdk-iam = { version = "1.147.0", optional = true }
+aws-sdk-s3 = { version = "1.168.0", optional = true }
+aws-smithy-types = { version = "1.10.1", optional = true } # used to reference error type, otherwise not recommended for direct usage
+base64 = { version = "0.23.1", optional = true }
+cfg-if = "1.0.5"
+educe = { workspace = true, optional = true }
+futures = { version = "0.3.34", optional = true }
+jiff = { version = "1.2.0", features = ["js", "serde"], optional = true }
 md5-rs = { version = "0.1.5", optional = true } # WASM compatible, and reads bytes as stream
 peace = { path = "../..", default-features = false }
 peace_items = { path = "../../items", features = ["file_download"] }
-semver = { version = "1.0.27", optional = true }
-serde = { version = "1.0.228", features = ["derive"] }
-thiserror = { version = "2.0.17", optional = true }
-url = { version = "2.5.7", features = ["serde"] }
+semver = { version = "1.0.28", optional = true }
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = { version = "2.0.31", optional = true }
+url = { version = "2.5.9", features = ["serde"] }
 urlencoding = { version = "2.1.3", optional = true }
-whoami = { version = "1.6.1", optional = true }
+whoami = { version = "2.1.3", optional = true }
 
-# web_server
-# ssr
-axum = { version = "0.8.7", optional = true }
-hyper = { version = "1.8.1", optional = true }
-leptos = { version = "0.8.12", default-features = false }
-leptos_axum = { version = "0.8.6", optional = true }
-leptos_meta = { version = "0.8.5", default-features = false }
-leptos_router = { version = "0.8.9", default-features = false }
-tower = { version = "0.5.2", optional = true }
-tower-http = { version = "0.6.6", optional = true, features = ["fs"] }
-tracing = { version = "0.1.41", optional = true }
+# web
+dioxus = { version = "0.8.0-alpha.4", default-features = false, features = [
+    "fullstack",
+    "launch",
+    "lib",
+    "logger",
+    "router",
+] }
+gloo-timers = { version = "0.4.1", features = ["futures"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-clap = { version = "4.5.52", features = ["derive"], optional = true }
-tokio = { version = "1.48.0", features = [
+clap = { version = "4.6.10", features = ["derive"], optional = true }
+tokio = { version = "1.55.1", features = [
     "rt",
     "rt-multi-thread",
     "signal",
 ], optional = true }
-
-[target.'cfg(target_arch = "wasm32")'.dependencies]
-console_error_panic_hook = "0.1.7"
-console_log = { version = "1.0.0", features = ["color"] }
-log = "0.4.28"
-serde-wasm-bindgen = "0.6.5"
-tokio = "1.48.0"
-wasm-bindgen = "0.2.106"
-wasm-bindgen-futures = "0.4.55"
-js-sys = "0.3.82"
-web-sys = "0.3.82"
 
 [features]
 default = []
@@ -88,33 +72,19 @@ cli = [
 
     "peace/cli",
 ]
-# The `"ssr"` feature is used for two purposes:
-#
-# * To enable web server features.
-# * Without the `"cli"` feature enabled, that this is a plain web server binary.
-#
-# The reason we use "ssr" to enable web server features is because:
-#
-# * we need them enabled when the application is built as a CLI tool with web server capabilities.
-# * we need them enabled when the application is built as a plain web server.
-# * `cargo-leptos` enables the `"ssr"` feature.
-# * proc macros from `leptos` *probably* depend on `#[cfg(feature = "ssr")]`, which don't get
-#   enabled when we use `"web_server"` as the web server feature without enabling `"ssr"` as well.
-ssr = [
+# Builds the server side of the web interface.
+server = [
+    "error_reporting",
     "flow_logic",
-    "dep:axum",
-    "dep:hyper",
-    "dep:leptos_axum",
+    "item_interactions",
+    "item_state_example",
+    "output_progress",
     "dep:tokio",
-    "dep:tower",
-    "dep:tower-http",
-    "leptos/ssr",
-    "leptos_meta/ssr",
-    "leptos_router/ssr",
+    "dioxus/server",
+    "peace/cli",
     "peace/webi",
-    "peace/ssr",
+    "peace/server",
 ]
-csr = ["peace/webi"]
 
 # === peace passthrough features === #
 error_reporting = ["peace/error_reporting", "peace_items/error_reporting"]
@@ -132,10 +102,10 @@ flow_logic = [
     "dep:aws-sdk-s3",
     "dep:aws-smithy-types",
     "dep:base64",
-    "dep:chrono",
     "dep:clap",
-    "dep:derivative",
+    "dep:educe",
     "dep:futures",
+    "dep:jiff",
     "dep:md5-rs",
     "dep:semver",
     "dep:thiserror",
@@ -145,71 +115,11 @@ flow_logic = [
 ]
 
 # web related
-web_server = [
-    "ssr", # leptos generates functions that depend on this feature in the application crate.
-]
+web_server = ["server"]
 
-# leptos csr
-hydrate = ["dep:tracing", "leptos/hydrate", "peace/webi"]
+# Builds the client side of the web interface, which runs in the browser.
+web = ["dioxus/web", "peace/webi"]
 
 [package.metadata.cargo-all-features]
-denylist = ["axum", "tower", "tower-http", "tokio", "leptos_axum"]
-skip_feature_sets = [["csr", "ssr"], ["csr", "hydrate"], ["ssr", "hydrate"]]
-
-[package.metadata.leptos]
-# See <https://github.com/leptos-rs/cargo-leptos/blob/main/README.md>
-# The name used by wasm-bindgen/cargo-leptos for the JS/WASM bundle. Defaults to the crate name
-output-name = "envman"
-# The site root folder is where cargo-leptos generate all output. WARNING: all content of this folder will be erased on a rebuild. Use it in your server setup.
-site-root = "target/web/envman"
-# The site-root relative folder where all compiled output (JS, WASM and CSS) is written
-# Defaults to pkg
-site-pkg-dir = "pkg"
-
-# The source style file. If it ends with _.sass_ or _.scss_ then it will be compiled by `dart-sass`
-# into CSS and processed by lightning css. When release is set, then it will also be minified.
-#
-# Optional. Env: LEPTOS_STYLE_FILE.
-# style-file = "../../target/web/envman/public/css/tailwind.css"
-# tailwind-input-file = "src/web/tailwind.css"
-# tailwind-config-file = "src/web/tailwind.config.js"
-
-# Assets source dir. All files found here will be copied and synchronized to site-root.
-# The assets-dir cannot have a sub directory with the same name/path as site-pkg-dir.
-#
-# Optional. Env: LEPTOS_ASSETS_DIR.
-# assets-dir = "assets"
-# The IP and port (ex: 127.0.0.1:3000) where the server serves the content. Use it in your server setup.
-site-addr = "127.0.0.1:7890"
-# The port to use for automatic reload monitoring
-reload-port = 7891
-# [Optional] Command to use when running end2end tests. It will run in the end2end dir.
-#   [Windows] for non-WSL use "npx.cmd playwright test"
-#   This binary name can be checked in Powershell with Get-Command npx
-# end2end-cmd = "npx playwright test"
-# end2end-dir = "end2end"
-#  The browserlist query used for optimizing the CSS.
-browserquery = "defaults"
-# Set by cargo-leptos watch when building with that tool. Controls whether autoreload JS will be included in the head
-watch = true
-# The environment Leptos will run in, usually either "DEV" or "PROD"
-env = "DEV"
-# The features to use when compiling the bin target
-#
-# Optional. Can be over-ridden with the command line parameter --bin-features
-bin-features = ["ssr"]
-
-# Whether default features should be enabled when compiling the bin target
-#
-# Optional. Defaults to false.
-bin-default-features = false
-
-# The features to use when compiling the lib target
-#
-# Optional. Can be over-ridden with the command line parameter --lib-features
-lib-features = ["hydrate"]
-
-# Whether default features should be enabled when compiling the lib target
-#
-# Optional. Defaults to false.
-lib-default-features = false
+denylist = ["tokio"]
+skip_feature_sets = [["cli", "web"], ["server", "web"], ["web", "web_server"]]

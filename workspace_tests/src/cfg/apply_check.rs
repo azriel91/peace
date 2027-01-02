@@ -1,19 +1,19 @@
 use peace::cfg::ApplyCheck;
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     assert_eq!(
-        "ExecNotRequired\n",
-        serde_yaml::to_string(&ApplyCheck::ExecNotRequired)?
+        "exec_not_required\n",
+        serde_saphyr::to_string(&ApplyCheck::ExecNotRequired)?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
+fn deserialize() -> Result<(), serde_saphyr::Error> {
     assert_eq!(
         ApplyCheck::ExecNotRequired,
-        serde_yaml::from_str("ExecNotRequired")?
+        serde_saphyr::from_str("exec_not_required")?
     );
     Ok(())
 }

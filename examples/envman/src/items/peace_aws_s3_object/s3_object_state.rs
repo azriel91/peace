@@ -8,6 +8,7 @@ use peace::item_interaction_model::ItemLocationState;
 
 /// S3 object state.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
 pub enum S3ObjectState {
     /// S3 object does not exist.
     None,

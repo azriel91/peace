@@ -42,7 +42,7 @@ pub fn impl_from_params_for_params_field_wise(
             )
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_map_to_value(
                 params_name,

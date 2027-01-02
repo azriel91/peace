@@ -57,21 +57,21 @@ fn debug() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     let either: Either<Bold<_>, CodeInline> = Bold::new("abc").left_presentable();
 
-    assert_eq!("!Left abc\n", serde_yaml::to_string(&either)?);
+    assert_eq!("left: abc\n", serde_saphyr::to_string(&either)?);
 
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
+fn deserialize() -> Result<(), serde_saphyr::Error> {
     let either = CodeInline::new("abc".into()).right_presentable();
 
     assert_eq!(
         either,
-        serde_yaml::from_str::<Either<Bold<&'static str>, CodeInline>>("!Right abc")?
+        serde_saphyr::from_str::<Either<Bold<&'static str>, CodeInline>>("!right abc")?
     );
 
     Ok(())

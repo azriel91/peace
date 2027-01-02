@@ -13,5 +13,7 @@
 pub struct Empty;
 
 /// `Item::setup` has been run over [`Resources`].
+///
+/// [`Resources`]: crate::Resources
 #[derive(Debug)]
 pub struct SetUp;

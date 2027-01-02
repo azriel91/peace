@@ -137,7 +137,7 @@ fn partial_eq_ne() -> Result<(), AppNameInvalidFmt<'static>> {
 fn serialize() -> Result<(), Box<dyn std::error::Error>> {
     let app_name = AppName::new("app_name")?;
 
-    assert_eq!("app_name\n", serde_yaml::to_string(&app_name)?);
+    assert_eq!("app_name\n", serde_saphyr::to_string(&app_name)?);
     Ok(())
 }
 
@@ -145,6 +145,6 @@ fn serialize() -> Result<(), Box<dyn std::error::Error>> {
 fn deserialize() -> Result<(), Box<dyn std::error::Error>> {
     let app_name = AppName::new("app_name")?;
 
-    assert_eq!(app_name, serde_yaml::from_str("app_name")?);
+    assert_eq!(app_name, serde_saphyr::from_str("app_name")?);
     Ok(())
 }

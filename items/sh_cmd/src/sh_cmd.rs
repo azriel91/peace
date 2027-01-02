@@ -23,9 +23,9 @@ impl ShCmd {
     /// * Inherit stdin/stdout/stderr for [`spawn`] or [`status`], but create
     ///   pipes for [`output`]
     ///
-    /// [`spawn`]: Self::spawn
-    /// [`status`]: Self::status
-    /// [`output`]: Self::output
+    /// [`spawn`]: tokio::process::Command::spawn
+    /// [`status`]: tokio::process::Command::status
+    /// [`output`]: tokio::process::Command::output
     ///
     /// Builder methods are provided to change these defaults and
     /// otherwise configure the process.

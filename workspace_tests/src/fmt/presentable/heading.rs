@@ -71,24 +71,24 @@ fn debug() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     assert_eq!(
         "\
-        level: Level1\n\
+        level: level1\n\
         presentable: abc\n\
         ",
-        serde_yaml::to_string(&Heading::new(HeadingLevel::Level1, "abc"))?
+        serde_saphyr::to_string(&Heading::new(HeadingLevel::Level1, "abc"))?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
+fn deserialize() -> Result<(), serde_saphyr::Error> {
     assert_eq!(
         Heading::new(HeadingLevel::Level1, "abc"),
-        serde_yaml::from_str(
+        serde_saphyr::from_str(
             "\
-            level: Level1\n\
+            level: level1\n\
             presentable: abc\n\
             "
         )?,

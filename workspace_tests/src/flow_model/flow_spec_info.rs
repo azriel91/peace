@@ -1,15 +1,12 @@
 use peace::{
     data::fn_graph::{Edge, WouldCycle},
     flow_model::{
-        dot_ix::{
-            self,
-            model::{
-                common::{Edges, NodeHierarchy, NodeNames},
-                edge_id,
-                info_graph::{GraphDir, GraphStyle, InfoGraph},
-                node_id,
-            },
+        disposition_input_model::{
+            edge::{EdgeGroup, EdgeKind},
+            theme::{CssClassPartials, IdOrDefaults, StyleAlias},
+            thing::{ThingHierarchy, ThingId},
         },
+        disposition_model_common::{edge::EdgeGroupId, Id},
         flow_id, FlowSpecInfo,
     },
     flow_rt::{Flow, ItemGraph, ItemGraphBuilder},
@@ -20,46 +17,62 @@ use peace_items::blank::BlankItem;
 use crate::PeaceTestError;
 
 #[test]
-fn to_progress_info_graph() -> Result<(), Box<dyn std::error::Error>> {
+fn to_progress_input_diagram() -> Result<(), Box<dyn std::error::Error>> {
     let flow_spec_info = flow_spec_info()?;
 
-    let info_graph = flow_spec_info.to_progress_info_graph();
+    let input_diagram = flow_spec_info.to_progress_input_diagram();
 
-    let info_graph_expected = {
-        let mut node_hierarchy = NodeHierarchy::new();
-        node_hierarchy.insert(node_id!("a"), NodeHierarchy::new());
-        node_hierarchy.insert(node_id!("b"), NodeHierarchy::new());
-        node_hierarchy.insert(node_id!("c"), NodeHierarchy::new());
-        node_hierarchy.insert(node_id!("d"), NodeHierarchy::new());
-        node_hierarchy.insert(node_id!("e"), NodeHierarchy::new());
-        node_hierarchy.insert(node_id!("f"), NodeHierarchy::new());
+    let thing_ids = ["a", "b", "c", "d", "e", "f"];
+    let thing_hierarchy_expected = thing_ids
+        .iter()
+        .map(|thing_id| (thing_id_new(thing_id), ThingHierarchy::new()))
+        .collect::<ThingHierarchy<'static>>();
+    assert_eq!(thing_hierarchy_expected, input_diagram.things);
 
-        let mut edges = Edges::new();
-        edges.insert(edge_id!("a__b"), [node_id!("a"), node_id!("b")]);
-        edges.insert(edge_id!("a__c"), [node_id!("a"), node_id!("c")]);
-        edges.insert(edge_id!("b__e"), [node_id!("b"), node_id!("e")]);
-        edges.insert(edge_id!("c__d"), [node_id!("c"), node_id!("d")]);
-        edges.insert(edge_id!("d__e"), [node_id!("d"), node_id!("e")]);
-        edges.insert(edge_id!("f__e"), [node_id!("f"), node_id!("e")]);
+    thing_ids.iter().for_each(|thing_id| {
+        let thing_name = input_diagram.thing_names.get(&thing_id_new(thing_id));
+        assert_eq!(Some(*thing_id), thing_name.map(String::as_str));
 
-        let mut node_names = NodeNames::new();
-        node_names.insert(node_id!("a"), String::from("a"));
-        node_names.insert(node_id!("b"), String::from("b"));
-        node_names.insert(node_id!("c"), String::from("c"));
-        node_names.insert(node_id!("d"), String::from("d"));
-        node_names.insert(node_id!("e"), String::from("e"));
-        node_names.insert(node_id!("f"), String::from("f"));
+        let id = thing_id_new(thing_id).into_inner();
+        let css_class_partials = input_diagram
+            .theme_default
+            .base_styles
+            .get(&IdOrDefaults::Id(id));
+        let style_aliases_applied = css_class_partials.map(CssClassPartials::style_aliases_applied);
+        assert_eq!(Some(&[StyleAlias::CircleMd][..]), style_aliases_applied);
+    });
 
-        InfoGraph::default()
-            .with_graph_style(GraphStyle::Circle)
-            .with_direction(GraphDir::Vertical)
-            .with_hierarchy(node_hierarchy)
-            .with_node_names(node_names)
-            .with_edges(edges)
-    };
-
-    assert_eq!(info_graph_expected, info_graph);
+    let edges = input_diagram
+        .thing_dependencies
+        .iter()
+        .map(|(edge_group_id, edge_group)| (edge_group_id.clone(), edge_group.clone()))
+        .collect::<Vec<_>>();
+    let edges_expected = [
+        ("a", "c"),
+        ("a", "b"),
+        ("b", "e"),
+        ("c", "d"),
+        ("d", "e"),
+        ("f", "e"),
+    ];
+    assert_eq!(edges_expected.len(), edges.len());
+    edges_expected.iter().for_each(|(from, to)| {
+        let edge_group_id = format!("{from}__{to}");
+        let edge_group_id = Id::try_from(edge_group_id).expect("Expected valid `Id`.");
+        let edge_group_id = EdgeGroupId::from(edge_group_id);
+        let things = vec![thing_id_new(from), thing_id_new(to)];
+        let edge_group = EdgeGroup::new(EdgeKind::Sequence, things);
+        assert!(
+            edges.contains(&(edge_group_id, edge_group)),
+            "Expected an edge from `{from}` to `{to}`."
+        );
+    });
     Ok(())
+}
+
+fn thing_id_new(thing_id: &str) -> ThingId<'static> {
+    let id = Id::try_from(thing_id.to_string()).expect("Expected valid `Id`.");
+    ThingId::from(id)
 }
 
 #[test]
@@ -132,7 +145,7 @@ graph_info:
       - 5
       - Data
 "#,
-        serde_yaml::to_string(&flow_spec_info)?
+        serde_saphyr::to_string(&flow_spec_info)?
     );
     Ok(())
 }
@@ -143,7 +156,7 @@ fn deserialize() -> Result<(), Box<dyn std::error::Error>> {
 
     assert_eq!(
         flow_spec_info,
-        serde_yaml::from_str(
+        serde_saphyr::from_str(
             r#"flow_id: flow_id
 graph_info:
   graph:

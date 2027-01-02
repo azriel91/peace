@@ -32,7 +32,8 @@ async fn builds_error_for_missing_input_tuple_first_parameter() -> Result<(), Pe
 
     let mut cmd_execution = CmdExecution::<StateDiffs, TestCctNoOpOutput>::builder()
         .with_cmd_block(CmdBlockWrapper::new(
-            // Note: deliberately don't discover `Current`, so error will occur in `DiffCmdBlock`.
+            // Note: deliberately don't discover `Current`, so error will occur
+            // in `DiffCmdBlock`.
             StatesDiscoverCmdBlock::goal(),
             // Should we support diffing the accumulated states?
             // Requires passing through `cmd_view` to here.
@@ -126,7 +127,8 @@ async fn builds_error_for_missing_input_tuple_second_parameter() -> Result<(), P
 
     let mut cmd_execution = CmdExecution::<StateDiffs, TestCctNoOpOutput>::builder()
         .with_cmd_block(CmdBlockWrapper::new(
-            // Note: deliberately don't discover `Goal`, so error will occur in `DiffCmdBlock`.
+            // Note: deliberately don't discover `Goal`, so error will occur in
+            // `DiffCmdBlock`.
             StatesDiscoverCmdBlock::current(),
             // Should we support diffing the accumulated states?
             // Requires passing through `cmd_view` to here.

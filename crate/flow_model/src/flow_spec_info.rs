@@ -1,7 +1,10 @@
-use dot_ix::model::{
-    common::{EdgeId, Edges, NodeHierarchy, NodeId, NodeNames},
-    info_graph::{GraphDir, GraphStyle, InfoGraph},
+use disposition_input_model::{
+    edge::{EdgeGroup, EdgeKind},
+    theme::{CssClassPartials, IdOrDefaults, StyleAlias},
+    thing::{ThingDependencies, ThingHierarchy, ThingId},
+    InputDiagram,
 };
+use disposition_model_common::{edge::EdgeGroupId, Id};
 use fn_graph::{daggy::Walker, Edge, GraphInfo};
 use serde::{Deserialize, Serialize};
 
@@ -11,14 +14,21 @@ cfg_if::cfg_if! {
     if #[cfg(feature = "output_progress")] {
         use std::collections::HashMap;
 
-        use dot_ix::model::{
-            common::AnyId,
-            theme::{AnyIdOrDefaults, CssClassPartials, Theme, ThemeAttr},
-        };
+        use disposition_input_model::theme::ThemeAttr;
+        use disposition_model_common::theme::Css;
         use peace_item_model::ItemId;
         use peace_progress_model::{ProgressComplete, ProgressStatus};
     }
 }
+
+/// Keyframes for the outline of an item that is executing.
+#[cfg(feature = "output_progress")]
+const CSS_PROGRESS_KEYFRAMES: &str = r#"
+@keyframes progress-stroke-dashoffset-move {
+  0%   { stroke-dashoffset: 30; }
+  100% { stroke-dashoffset: 0; }
+}
+"#;
 
 /// Serializable representation of how a [`Flow`] is configured.
 ///
@@ -40,143 +50,138 @@ impl FlowSpecInfo {
         }
     }
 
-    /// Returns an [`InfoGraph`] that represents the progress of the flow's
+    /// Returns an [`InputDiagram`] that represents the progress of the flow's
     /// execution.
-    pub fn to_progress_info_graph(&self) -> InfoGraph {
-        self.to_progress_info_graph_internal(
+    pub fn to_progress_input_diagram(&self) -> InputDiagram<'static> {
+        self.to_progress_input_diagram_internal(
             #[cfg(feature = "output_progress")]
             &HashMap::new(),
         )
     }
 
-    /// Returns an [`InfoGraph`] that represents the progress of the flow's
-    /// execution.
+    /// Returns an [`InputDiagram`] that represents the progress of the flow's
+    /// execution, with each item styled by its progress status.
     #[cfg(feature = "output_progress")]
-    pub fn to_progress_info_graph_with_statuses(
+    pub fn to_progress_input_diagram_with_statuses(
         &self,
         item_progress_statuses: &HashMap<ItemId, ProgressStatus>,
-    ) -> InfoGraph {
-        self.to_progress_info_graph_internal(item_progress_statuses)
+    ) -> InputDiagram<'static> {
+        self.to_progress_input_diagram_internal(item_progress_statuses)
     }
 
-    fn to_progress_info_graph_internal(
+    fn to_progress_input_diagram_internal(
         &self,
         #[cfg(feature = "output_progress")] item_progress_statuses: &HashMap<
             ItemId,
             ProgressStatus,
         >,
-    ) -> InfoGraph {
+    ) -> InputDiagram<'static> {
         let graph_info = &self.graph_info;
-        let item_count = graph_info.node_count();
+        let mut input_diagram = InputDiagram::new();
 
-        let hierarchy = graph_info.iter_insertion_with_indices().fold(
-            NodeHierarchy::with_capacity(item_count),
-            |mut hierarchy, (_node_index, item_spec_info)| {
-                let node_id = item_spec_info_to_node_id(item_spec_info);
-                // Progress nodes have no nested nodes.
-                hierarchy.insert(node_id, NodeHierarchy::new());
-                hierarchy
-            },
-        );
+        graph_info
+            .iter_insertion_with_indices()
+            .for_each(|(_node_index, item_spec_info)| {
+                let thing_id = item_spec_info_to_thing_id(item_spec_info);
+                // Progress nodes don't have nested nodes.
+                let thing_hierarchy = ThingHierarchy::new();
+                input_diagram
+                    .things
+                    .insert(thing_id.clone(), thing_hierarchy);
 
-        let edges = progress_node_edges(graph_info);
-        let node_names = node_names(graph_info);
+                // Note: This does not have to be the ID, it can be a human
+                // readable name.
+                let thing_name = item_spec_info.item_id.to_string();
+                input_diagram
+                    .thing_names
+                    .insert(thing_id.clone(), thing_name);
 
-        let info_graph = InfoGraph::default()
-            .with_graph_style(GraphStyle::Circle)
-            .with_direction(GraphDir::Vertical)
-            .with_hierarchy(hierarchy)
-            .with_edges(edges)
-            .with_node_names(node_names);
+                // Every item is rendered as a circle.
+                let mut css_class_partials = CssClassPartials::new();
+                css_class_partials
+                    .style_aliases_applied
+                    .push(StyleAlias::CircleMd);
 
+                #[cfg(feature = "output_progress")]
+                if let Some(progress_status) = item_progress_statuses.get(&item_spec_info.item_id) {
+                    item_progress_css_class_partials_add(&mut css_class_partials, progress_status);
+                }
+
+                let id = thing_id.into_inner();
+                let id_or_defaults = IdOrDefaults::Id(id);
+                input_diagram
+                    .theme_default
+                    .base_styles
+                    .insert(id_or_defaults, css_class_partials);
+            });
+
+        input_diagram.thing_dependencies = progress_thing_dependencies(graph_info);
+
+        // The `css` of an `InputDiagram` replaces the `css` of the base
+        // diagram, so the base keyframes are included.
         #[cfg(feature = "output_progress")]
         {
-            if !item_progress_statuses.is_empty() {
-                let theme = graph_info.iter_insertion_with_indices().fold(
-                    Theme::new(),
-                    |mut theme, (_node_index, item_spec_info)| {
-                        let item_id = &item_spec_info.item_id;
-
-                        if let Some(progress_status) = item_progress_statuses.get(item_id) {
-                            let css_class_partials =
-                                item_progress_css_class_partials(progress_status);
-
-                            let any_id = AnyId::try_from(item_id.as_str().to_string()).expect(
-                                "Expected `peace` `ItemId`s to be valid `dot_ix` `AnyId`s.`",
-                            );
-
-                            if !css_class_partials.is_empty() {
-                                theme
-                                    .styles
-                                    .insert(AnyIdOrDefaults::AnyId(any_id), css_class_partials);
-                            }
-                        }
-                        theme
-                    },
-                );
-
-                return info_graph.with_theme(theme).with_css(String::from(
-                    r#"
-@keyframes ellipse-stroke-dashoffset-move {
-  0%   { stroke-dashoffset: 30; }
-  100% { stroke-dashoffset: 0; }
-}
-"#,
-                ));
-            }
+            let css_base = InputDiagram::base().css;
+            let css_base = css_base.as_str();
+            let css = format!("{css_base}{CSS_PROGRESS_KEYFRAMES}");
+            input_diagram.css = Css::from_string(css);
         }
 
-        info_graph
+        input_diagram
     }
 }
 
 #[cfg(feature = "output_progress")]
-fn item_progress_css_class_partials(progress_status: &ProgressStatus) -> CssClassPartials {
-    let mut css_class_partials = CssClassPartials::with_capacity(4);
+fn item_progress_css_class_partials_add(
+    css_class_partials: &mut CssClassPartials<'static>,
+    progress_status: &ProgressStatus,
+) {
+    let mut attr_insert = |theme_attr: ThemeAttr, value: &str| {
+        let value = value.to_string();
+        css_class_partials.insert(theme_attr, value);
+    };
 
     match progress_status {
         ProgressStatus::Initialized => {}
         ProgressStatus::Interrupted => {
-            css_class_partials.insert(ThemeAttr::ShapeColor, "yellow".to_string());
+            attr_insert(ThemeAttr::ShapeColor, "yellow");
         }
         ProgressStatus::ExecPending | ProgressStatus::Queued => {
-            css_class_partials.insert(ThemeAttr::ShapeColor, "indigo".to_string());
+            attr_insert(ThemeAttr::ShapeColor, "indigo");
         }
         ProgressStatus::Running => {
-            css_class_partials.insert(ThemeAttr::StrokeStyle, "dashed".to_string());
-            css_class_partials.insert(ThemeAttr::StrokeWidth, "[2px]".to_string());
-            css_class_partials.insert(ThemeAttr::ShapeColor, "blue".to_string());
-            css_class_partials.insert(
+            attr_insert(ThemeAttr::StrokeStyle, "dashed");
+            attr_insert(ThemeAttr::StrokeWidth, "2");
+            attr_insert(ThemeAttr::ShapeColor, "blue");
+            attr_insert(
                 ThemeAttr::Animate,
-                "[ellipse-stroke-dashoffset-move_1s_linear_infinite]".to_string(),
+                "[progress-stroke-dashoffset-move_1s_linear_infinite]",
             );
         }
         ProgressStatus::RunningStalled => {
-            css_class_partials.insert(ThemeAttr::ShapeColor, "amber".to_string());
+            attr_insert(ThemeAttr::ShapeColor, "amber");
         }
         ProgressStatus::UserPending => {
-            css_class_partials.insert(ThemeAttr::ShapeColor, "purple".to_string());
+            attr_insert(ThemeAttr::ShapeColor, "purple");
         }
         ProgressStatus::Complete(ProgressComplete::Success) => {
-            css_class_partials.insert(ThemeAttr::ShapeColor, "green".to_string());
+            attr_insert(ThemeAttr::ShapeColor, "green");
         }
         ProgressStatus::Complete(ProgressComplete::Fail) => {
-            css_class_partials.insert(ThemeAttr::ShapeColor, "red".to_string());
+            attr_insert(ThemeAttr::ShapeColor, "red");
         }
     }
-    css_class_partials
 }
 
-/// Returns the list of edges between items in the graph for progress.
+/// Returns the edges between items in the graph for progress.
 ///
 /// For progress graphs, an edge is rendered between pairs of predecessor and
 /// successor items, regardless of whether their dependency is `Edge::Logic`
 /// (adjacent) or `Edge::Contains` (nested).
-fn progress_node_edges(graph_info: &GraphInfo<ItemSpecInfo>) -> Edges {
+fn progress_thing_dependencies(graph_info: &GraphInfo<ItemSpecInfo>) -> ThingDependencies<'static> {
     graph_info.iter_insertion_with_indices().fold(
-        Edges::with_capacity(graph_info.node_count()),
-        |mut edges, (node_index, item_spec_info)| {
-            //
+        ThingDependencies::with_capacity(graph_info.node_count()),
+        |mut thing_dependencies, (node_index, item_spec_info)| {
             let children = graph_info.children(node_index);
             children
                 .iter(graph_info)
@@ -186,8 +191,8 @@ fn progress_node_edges(graph_info: &GraphInfo<ItemSpecInfo>) -> Edges {
                     // * are contained by parents nodes
                     // * reference data from parent nodes
                     //
-                    // are both represented by forward edges, since this is their sequential
-                    // ordering.
+                    // are both represented by forward edges, since this is
+                    // their sequential ordering.
                     if matches!(
                         graph_info.edge_weight(edge_index).copied(),
                         Some(Edge::Logic | Edge::Contains)
@@ -198,37 +203,26 @@ fn progress_node_edges(graph_info: &GraphInfo<ItemSpecInfo>) -> Edges {
                     }
                 })
                 .for_each(|child_node_index| {
-                    let item_id = item_spec_info_to_node_id(item_spec_info);
-                    let child_item_id = item_spec_info_to_node_id(&graph_info[child_node_index]);
-                    let edge_id = EdgeId::try_from(format!("{item_id}__{child_item_id}")).expect(
-                        "Expected concatenated `peace` `ItemId`s to be valid `dot_ix` `EdgeId`s.",
+                    let thing_id = item_spec_info_to_thing_id(item_spec_info);
+                    let child_thing_id = item_spec_info_to_thing_id(&graph_info[child_node_index]);
+                    let edge_group_id = format!("{thing_id}__{child_thing_id}");
+                    let edge_group_id = Id::try_from(edge_group_id).expect(
+                        "Expected concatenated `peace` `ItemId`s to be valid `disposition` `Id`s.",
                     );
-                    edges.insert(edge_id, [item_id, child_item_id]);
+                    let edge_group_id = EdgeGroupId::from(edge_group_id);
+                    let things = vec![thing_id, child_thing_id];
+                    let edge_group = EdgeGroup::new(EdgeKind::Sequence, things);
+                    thing_dependencies.insert(edge_group_id, edge_group);
                 });
 
-            edges
+            thing_dependencies
         },
     )
 }
 
-/// Returns the list of edges between items in the graph.
-fn node_names(graph_info: &GraphInfo<ItemSpecInfo>) -> NodeNames {
-    graph_info.iter_insertion_with_indices().fold(
-        NodeNames::with_capacity(graph_info.node_count()),
-        |mut node_names, (_node_index, item_spec_info)| {
-            let item_id = item_spec_info_to_node_id(item_spec_info);
-
-            // Note: This does not have to be the ID, it can be a human readable name.
-            let node_name = item_id.to_string();
-
-            node_names.insert(item_id, node_name);
-
-            node_names
-        },
-    )
-}
-
-fn item_spec_info_to_node_id(item_spec_info: &ItemSpecInfo) -> NodeId {
-    NodeId::try_from(item_spec_info.item_id.to_string())
-        .expect("Expected `peace` `ItemId`s to be valid `dot_ix` `NodeId`s.`")
+fn item_spec_info_to_thing_id(item_spec_info: &ItemSpecInfo) -> ThingId<'static> {
+    let item_id = item_spec_info.item_id.to_string();
+    let id =
+        Id::try_from(item_id).expect("Expected `peace` `ItemId`s to be valid `disposition` `Id`s.");
+    ThingId::from(id)
 }

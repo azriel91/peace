@@ -56,8 +56,8 @@ async fn resources_ensured_dry_does_not_alter_state() -> Result<(), Box<dyn std:
     StatesDiscoverCmd::current_and_goal(&mut cmd_ctx).await?;
 
     // Dry-ensured states.
-    // The returned states are currently the same as `StatesCurrentStored`, but it
-    // would be useful to return simulated ensured states.
+    // The returned states are currently the same as `StatesCurrentStored`, but
+    // it would be useful to return simulated ensured states.
     let CmdOutcome::Complete {
         value: states_ensured_dry,
         cmd_blocks_processed: _,
@@ -66,8 +66,8 @@ async fn resources_ensured_dry_does_not_alter_state() -> Result<(), Box<dyn std:
         panic!("Expected `EnsureCmd::exec_dry` to complete successfully.");
     };
 
-    // TODO: When EnsureCmd returns the execution report, assert on the state that
-    // was discovered.
+    // TODO: When EnsureCmd returns the execution report, assert on the state
+    // that was discovered.
     //
     // ```rust,ignore
     // let states = resources.borrow::<StatesCurrent>();
@@ -159,8 +159,8 @@ async fn resources_ensured_contains_state_ensured_for_each_item_when_state_not_y
         panic!("Expected `StatesCurrentReadCmd::exec` to complete successfully.");
     };
 
-    // TODO: When EnsureCmd returns the execution report, assert on the state that
-    // was discovered.
+    // TODO: When EnsureCmd returns the execution report, assert on the state
+    // that was discovered.
     //
     // ```rust,ignore
     // let ensured_states_before = resources_ensured.borrow::<StatesCurrent>();
@@ -281,8 +281,8 @@ async fn resources_ensured_contains_state_ensured_for_each_item_when_state_alrea
         panic!("Expected `StatesCurrentReadCmd::exec` to complete successfully.");
     };
 
-    // TODO: When EnsureCmd returns the execution report, assert on the state that
-    // was discovered.
+    // TODO: When EnsureCmd returns the execution report, assert on the state
+    // that was discovered.
     //
     // ```rust,ignore
     // let ensured_states_before = // StatesCurrent passed in(?) to EnsureCmd

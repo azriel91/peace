@@ -3,7 +3,7 @@ use peace::miette::{self, SourceSpan};
 
 /// Error parsing a [`RepoSlug`].
 ///
-/// [`RepoSlug`]: crate::RepoSlug
+/// [`RepoSlug`]: crate::model::RepoSlug
 #[cfg_attr(feature = "error_reporting", derive(peace::miette::Diagnostic))]
 #[derive(Debug, thiserror::Error)]
 pub enum RepoSlugError {

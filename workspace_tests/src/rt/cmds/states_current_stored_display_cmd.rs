@@ -78,7 +78,7 @@ async fn reads_states_current_stored_from_disk_when_present(
     assert_eq!(
         vec![FnInvocation::new(
             "present",
-            vec![Some(serde_yaml::to_string(
+            vec![Some(serde_saphyr::to_string(
                 states_current_stored_from_read
             )?)],
         )],

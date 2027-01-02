@@ -90,19 +90,19 @@ mod partial_eq {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     assert_eq!(
-        "Unknown\n\
+        "unknown\n\
         ",
-        serde_yaml::to_string(&Tracked::<u8>::Unknown)?
+        serde_saphyr::to_string(&Tracked::<u8>::Unknown)?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
+fn deserialize() -> Result<(), serde_saphyr::Error> {
     assert!(matches!(
-        serde_yaml::from_str("Unknown")?,
+        serde_saphyr::from_str("unknown")?,
         Tracked::<u8>::Unknown
     ));
     Ok(())

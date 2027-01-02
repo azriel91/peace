@@ -5,6 +5,7 @@ documentation = "https://docs.rs/peace_rt/"
 authors.workspace = true
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 homepage.workspace = true
 readme.workspace = true
@@ -43,7 +44,6 @@ peace_rt_model_core = { workspace = true }
 peace_state_rt = { workspace = true }
 peace_value_traits = { workspace = true }
 serde = { workspace = true }
-serde_yaml = { workspace = true }
 tynm = { workspace = true }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]

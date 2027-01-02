@@ -81,7 +81,8 @@ where
                 path_diff: path_diff.clone(),
             }),
             IamPolicyStateDiff::InSyncExists => {
-                // Hack: Remove this when referential param values is implemented.
+                // Hack: Remove this when referential param values is
+                // implemented.
                 let IamPolicyState::Some {
                     policy_id_arn_version,
                     ..
@@ -223,7 +224,8 @@ where
                                 ProgressMsgUpdate::Set(String::from("policy versions discovered")),
                             );
 
-                            // Need to delete all of the non-default versions individually.
+                            // Need to delete all of the non-default versions
+                            // individually.
                             match list_policy_versions_result {
                                 Ok(list_policy_versions_output) => {
                                     let policy_versions = list_policy_versions_output.versions();
@@ -331,7 +333,8 @@ where
                                 }
                             };
 
-                            // The default version is deleted along with the policy.
+                            // The default version is deleted along with the
+                            // policy.
                             #[cfg(feature = "output_progress")]
                             progress_sender
                                 .tick(ProgressMsgUpdate::Set(String::from("deleting policy")));

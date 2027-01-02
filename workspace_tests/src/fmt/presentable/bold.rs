@@ -26,17 +26,17 @@ fn debug() {
 }
 
 #[test]
-fn serialize() -> Result<(), serde_yaml::Error> {
+fn serialize() -> Result<(), serde_saphyr::SerializeError> {
     assert_eq!(
         "abc\n\
         ",
-        serde_yaml::to_string(&Bold::new("abc"))?
+        serde_saphyr::to_string(&Bold::new("abc"))?
     );
     Ok(())
 }
 
 #[test]
-fn deserialize() -> Result<(), serde_yaml::Error> {
-    assert_eq!(Bold::new("abc"), serde_yaml::from_str("abc")?,);
+fn deserialize() -> Result<(), serde_saphyr::Error> {
+    assert_eq!(Bold::new("abc"), serde_saphyr::from_str("abc")?,);
     Ok(())
 }

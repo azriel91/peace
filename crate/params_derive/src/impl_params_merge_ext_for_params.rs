@@ -32,7 +32,7 @@ pub fn impl_params_merge_ext_for_params(
             variants_merge_partial(params_name, params_partial_name, variants)
         }
         syn::Data::Union(data_union) => {
-            let fields = Fields::from(data_union.fields.clone());
+            let fields = Fields::Named(data_union.fields.clone());
 
             struct_fields_merge_partial(params_name, params_partial_name, &fields)
         }

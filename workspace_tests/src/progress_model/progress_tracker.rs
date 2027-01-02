@@ -39,8 +39,8 @@ fn tick_ticks_progress_bar_and_updates_last_update_dt() {
     let last_update_dt_before = progress_tracker.last_update_dt();
     progress_tracker.tick();
 
-    // We can't actually check internal state, but we can check that the position
-    // hasn't changed.
+    // We can't actually check internal state, but we can check that the
+    // position hasn't changed.
     assert_eq!(1, progress_tracker.units_current());
     assert!(progress_tracker.last_update_dt() > last_update_dt_before);
 }

@@ -49,7 +49,8 @@ pub async fn wasm_init(url: String, name: String) -> Result<WorkspaceAndOutput, 
         FileDownloadParams::new(url, dest, StorageForm::Text)
     };
 
-    // Building the command context currently serializes the init params to storage.
+    // Building the command context currently serializes the init params to
+    // storage.
     let WorkspaceAndOutput {
         workspace_and_flow,
         output: _,

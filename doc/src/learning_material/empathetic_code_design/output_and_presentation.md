@@ -42,72 +42,7 @@ Using profile <span style='color:#ffafff'><b>⦗demo⦘</b></span> -- type <span
 
 <div class="column_half">
 
-```dot process
-digraph {
-    graph [
-        margin    = 0.0
-        penwidth  = 0
-        nodesep   = 0.0
-        ranksep   = 0.02
-        bgcolor   = "transparent"
-        fontname  = "helvetica"
-        fontcolor = "#7f7f7f"
-        rankdir   = TB
-        splines   = line
-    ]
-    node [
-        fontcolor = "#111111"
-        fontname  = "monospace"
-        fontsize  = 12
-        shape     = "circle"
-        style     = "filled"
-        width     = 0.3
-        height    = 0.3
-        margin    = 0.04
-        color     = "#9999aa"
-        fillcolor = "#ddddf5"
-        penwidth  = 2
-    ]
-    edge [
-        arrowsize = 0.7
-        color     = "#7f7f7f"
-        fontcolor = "#7f7f7f"
-        penwidth  = 2
-    ]
-
-    subgraph cluster_a {
-        node [color="#449966" fillcolor="#99dd99"]
-        a [label = <<b>a</b>>]
-        a_text [shape="plain" style="" fontcolor="#7f7f7f" label = <<table border="0" cellborder="0" cellpadding="0"><tr>
-            <td><font point-size="15">📥</font></td>
-            <td balign="left">file<br/>download</td>
-        </tr></table>>]
-        a -> a_text [style = invis]
-    }
-
-    subgraph cluster_b {
-        node [color="#446699" fillcolor="#99aaee"]
-        b [label = <<b>b</b>> class="item_b_in_progress" style="dashed,filled"]
-        b_text [shape="plain" style="" fontcolor="#7f7f7f" label = <<table border="0" cellborder="0" cellpadding="0"><tr>
-            <td><font point-size="15">🪣</font></td>
-            <td balign="left">s3<br/>bucket</td>
-        </tr></table>>]
-        b -> b_text [style = invis]
-    }
-
-    subgraph cluster_c {
-        c [label = <<b>c</b>>]
-        c_text [shape="plain" style="" fontcolor="#7f7f7f" label = <<table border="0" cellborder="0" cellpadding="0"><tr>
-            <td><font point-size="15">📤</font></td>
-            <td balign="left">s3<br/>object</td>
-        </tr></table>>]
-        c -> c_text [style = invis]
-    }
-
-    a_text -> c [minlen = 9, color="#66aa66"]
-    b_text -> c [minlen = 9, color="#6688bb"]
-}
-```
+<object class="diagram" data="output_and_presentation/output_progress.svg" type="image/svg+xml"></object>
 
 </div><div class="column_half">
 
