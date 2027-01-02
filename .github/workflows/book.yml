@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
 
       - name: "Install `wasm-pack`"
@@ -29,7 +29,7 @@ jobs:
 
       - name: mdbook-graphviz cache restore
         id: mdbook_graphviz_cache_restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cargo/bin/mdbook-graphviz
           key: ${{ runner.os }}-mdbook-graphviz
@@ -39,7 +39,7 @@ jobs:
 
       - name: mdbook-graphviz cache save
         id: mdbook_graphviz_cache_save
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: always() && steps.mdbook_graphviz_cache_restore.outputs.cache-hit != 'true'
         with:
           path: ~/.cargo/bin/mdbook-graphviz
@@ -61,7 +61,7 @@ jobs:
 
       - name: mdbook cache restore
         id: mdbook_cache_restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cargo/bin/mdbook
           key: ${{ runner.os }}-mdbook
@@ -73,7 +73,7 @@ jobs:
 
       - name: mdbook cache save
         id: mdbook_cache_save
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: always() && steps.mdbook_cache_restore.outputs.cache-hit != 'true'
         with:
           path: ~/.cargo/bin/mdbook

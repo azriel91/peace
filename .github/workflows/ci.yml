@@ -14,42 +14,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: "Generate Cargo.lock"
         run: cargo generate-lockfile
 
-      - name: cargo-audit cache restore
-        id: cargo-audit_cache_restore
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cargo/bin/cargo-audit
-          key: ${{ runner.os }}-cargo-audit
-
-      - run: cargo install cargo-audit
-        if: steps.cargo-audit_cache_restore.outputs.cache-hit != 'true'
-
-      - name: cargo-audit cache save
-        id: cargo-audit_cache_save
-        uses: actions/cache/save@v4
-        if: always() && steps.cargo-audit_cache_restore.outputs.cache-hit != 'true'
-        with:
-          path: ~/.cargo/bin/cargo-audit
-          key: ${{ runner.os }}-cargo-audit
-
-      - uses: rustsec/audit-check@v2
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: rustsec/actions/cargo-audit-install@main
+      - run: cargo audit
 
   licenses:
     name: Licenses
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: EmbarkStudios/cargo-deny-action@v2
 
       - name: cargo-about cache restore
         id: cargo_about_cache_restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cargo/bin/cargo-about
           key: ${{ runner.os }}-cargo-about
@@ -59,7 +40,7 @@ jobs:
 
       - name: cargo-about cache save
         id: cargo_about_cache_save
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: always() && steps.cargo_about_cache_restore.outputs.cache-hit != 'true'
         with:
           path: ~/.cargo/bin/cargo-about
@@ -73,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: nightly
@@ -89,7 +70,7 @@ jobs:
       RUSTDOCFLAGS: "-Dwarnings"
     steps:
       - name: Checkout Actions Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Check spelling
@@ -102,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: nightly
@@ -143,7 +124,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: nightly
@@ -162,7 +143,7 @@ jobs:
         run: du -sh target/coverage target/llvm-cov-target
 
       - name: Upload to codecov.io
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: ./target/coverage/lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -172,7 +153,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
 
       - uses: taiki-e/install-action@nextest
@@ -188,7 +169,7 @@ jobs:
       - name: Prepare symlink configuration
         run: git config --global core.symlinks true
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
 
       - uses: taiki-e/install-action@nextest
@@ -200,7 +181,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
 
       - name: "Example: download (native)"
@@ -214,7 +195,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: stable
@@ -230,7 +211,7 @@ jobs:
       # Since cargo-leptos 0.2.47, an external `wasm-bindgen` is used.
       - name: wasm-bindgen cache restore
         id: wasm_bindgen_cache_restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cargo/bin/wasm-bindgen
           key: ${{ runner.os }}-wasm-bindgen-0-2-106
@@ -240,7 +221,7 @@ jobs:
 
       - name: wasm-bindgen cache save
         id: wasm_bindgen_cache_save
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: always() && steps.wasm_bindgen_cache_restore.outputs.cache-hit != 'true'
         with:
           path: ~/.cargo/bin/wasm-bindgen
@@ -248,7 +229,7 @@ jobs:
 
       - name: cargo-leptos cache restore
         id: cargo_leptos_cache_restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.cargo/bin/cargo-leptos
           key: ${{ runner.os }}-cargo-leptos
@@ -258,7 +239,7 @@ jobs:
 
       - name: cargo-leptos cache save
         id: cargo_leptos_cache_save
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: always() && steps.cargo_leptos_cache_restore.outputs.cache-hit != 'true'
         with:
           path: ~/.cargo/bin/cargo-leptos
