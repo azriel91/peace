@@ -5,6 +5,7 @@ documentation = "https://docs.rs/peace_webi_output/"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 homepage.workspace = true
 repository.workspace = true
 readme.workspace = true

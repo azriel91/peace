@@ -5,6 +5,7 @@ documentation = "https://docs.rs/peace/"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 homepage.workspace = true
 readme.workspace = true
@@ -107,6 +108,7 @@ members = ["crate/*", "items", "workspace_tests", "examples/*"]
 version = "0.0.15"
 authors = ["Azriel Hoh <azriel91@gmail.com>"]
 edition = "2021"
+rust-version = "1.101"
 homepage = "https://peace.mk"
 repository = "https://github.com/azriel91/peace"
 readme = "README.md"
@@ -170,7 +172,7 @@ base64 = "0.23.1"
 bytes = "1.12.2"
 cfg-if = "1.0.5"
 console = "0.16.8"
-derivative = "2.2.0"
+educe = { version = "0.8.2", default-features = false, features = ["Clone", "Debug", "PartialEq"] }
 dioxus = { version = "0.8.0-alpha.4", default-features = false }
 diff-struct = "0.5.3"
 disposition_input_ir_model = "0.5.0"

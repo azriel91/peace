@@ -5,6 +5,7 @@ documentation = "https://docs.rs/peace_item_file_download/"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 homepage.workspace = true
 readme.workspace = true

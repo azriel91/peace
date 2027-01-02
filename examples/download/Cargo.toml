@@ -3,6 +3,7 @@ name = "download"
 version = "0.0.15"
 authors = ["Azriel Hoh <azriel91@gmail.com>"]
 edition = "2021"
+rust-version.workspace = true
 description = "Peace framework file download example"
 repository = "https://github.com/azriel91/peace"
 license = "MIT OR Apache-2.0"

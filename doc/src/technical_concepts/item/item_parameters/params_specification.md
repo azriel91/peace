@@ -232,6 +232,6 @@ cargo expand --package peace_item_blank blank_params \
   | sd -f cm '^    #\[serde\(bound = ""\)\]' '    #[derive(Serialize, Deserialize)]\n    #[serde(bound = "")]' \
   | sd -f cm '^    extern crate test;[\n](^[ ]{4}.*[\n])+^\}' '}' \
   | sd -f cm '^(    pub struct [A-Za-z0-9_]+Partial)' '    #[derive(PartialEq, Eq)]\n$1' \
-  | sd -f cm '^(    #\[derivative\()' '    #[derive(derivative::Derivative)]\n$1' \
+  | sd -f cm '^(    #\[educe\()' '    #[derive(educe::Educe)]\n$1' \
   | xclip -se c
 ```

@@ -1,6 +1,6 @@
 use std::marker::PhantomData;
 
-use derivative::Derivative;
+use educe::Educe;
 use peace::params::Params;
 use serde::{Deserialize, Serialize};
 
@@ -15,8 +15,8 @@ use crate::ShCmd;
 ///
 /// * `Id`: A zero-sized type used to distinguish different command execution
 ///   parameters from each other.
-#[derive(Derivative, Params, PartialEq, Eq, Deserialize, Serialize)]
-#[derivative(Clone, Debug)]
+#[derive(Educe, Params, PartialEq, Eq, Deserialize, Serialize)]
+#[educe(Clone, Debug)]
 #[serde(bound = "")]
 pub struct ShCmdParams<Id> {
     /// Shell command to run to discover the example state.
