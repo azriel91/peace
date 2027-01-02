@@ -147,6 +147,10 @@ pub enum EnvManError {
     ),
 
     // === Scaffolding errors === //
+    /// Failed to read the current user's username.
+    #[error("Failed to read the current user's username.")]
+    UsernameRead(#[source] whoami::Error),
+
     #[error("Failed to initialize tokio runtime.")]
     TokioRuntimeInit(#[source] std::io::Error),
 
