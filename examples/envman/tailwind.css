@@ -3,7 +3,12 @@
 @source "./src";
 @source "../../crate/webi_components/src";
 
-/* Classes whose names are built from a tab's ID. */
-@source inline("peer/tab_environment_{example,current}");
-@source inline("peer-checked/tab_environment_{example,current}:border-t-4");
-@source inline("peer-checked/tab_environment_{example,current}:border-t-blue-500");
+/*
+ * `disposition` diagrams use dark colours when the operating system is in dark
+ * mode, so the page does too.
+ */
+@layer base {
+    body {
+        @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+    }
+}

@@ -13,6 +13,11 @@
     --color-slate-300: oklch(86.9% 0.022 252.894);
     --color-slate-400: oklch(70.4% 0.04 256.788);
     --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-900: oklch(21% 0.034 264.665);
+    --color-gray-950: oklch(13% 0.028 261.692);
+    --color-white: #fff;
     --spacing: 0.25rem;
     --text-base: 1rem;
     --text-base--line-height: calc(1.5 / 1);
@@ -169,29 +174,17 @@
   }
 }
 @layer utilities {
-  .invisible {
-    visibility: hidden;
-  }
   .fixed {
     position: fixed;
   }
   .static {
     position: static;
   }
-  .clear-both {
-    clear: both;
-  }
   .flex {
     display: flex;
   }
-  .hidden {
-    display: none;
-  }
   .inline-block {
     display: inline-block;
-  }
-  .h-0 {
-    height: 0px;
   }
   .h-7 {
     height: calc(var(--spacing) * 7);
@@ -220,8 +213,15 @@
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
   }
+  .border-t-4 {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 4px;
+  }
   .border-slate-400 {
     border-color: var(--color-slate-400);
+  }
+  .border-t-blue-500 {
+    border-top-color: var(--color-blue-500);
   }
   .bg-gradient-to-b {
     --tw-gradient-position: to bottom in oklab;
@@ -248,31 +248,8 @@
     font-size: var(--text-base);
     line-height: var(--tw-leading, var(--text-base--line-height));
   }
-  :is(:where(.peer\/tab_environment_current):checked ~ .peer-checked\/tab_environment_current\:visible) {
-    visibility: visible;
-  }
-  :is(:where(.peer\/tab_environment_current):checked ~ .peer-checked\/tab_environment_current\:h-full) {
-    height: 100%;
-  }
-  :is(:where(.peer\/tab_environment_current):checked ~ .peer-checked\/tab_environment_current\:border-t-4) {
-    border-top-style: var(--tw-border-style);
-    border-top-width: 4px;
-  }
-  :is(:where(.peer\/tab_environment_current):checked ~ .peer-checked\/tab_environment_current\:border-t-blue-500) {
-    border-top-color: var(--color-blue-500);
-  }
-  :is(:where(.peer\/tab_environment_example):checked ~ .peer-checked\/tab_environment_example\:visible) {
-    visibility: visible;
-  }
-  :is(:where(.peer\/tab_environment_example):checked ~ .peer-checked\/tab_environment_example\:h-full) {
-    height: 100%;
-  }
-  :is(:where(.peer\/tab_environment_example):checked ~ .peer-checked\/tab_environment_example\:border-t-4) {
-    border-top-style: var(--tw-border-style);
-    border-top-width: 4px;
-  }
-  :is(:where(.peer\/tab_environment_example):checked ~ .peer-checked\/tab_environment_example\:border-t-blue-500) {
-    border-top-color: var(--color-blue-500);
+  .text-slate-900 {
+    color: var(--color-slate-900);
   }
   @media (hover: hover) {
     .hover\:border-slate-300:hover {
@@ -301,6 +278,18 @@
   @media (width >= 64rem) {
     .lg\:h-9 {
       height: calc(var(--spacing) * 9);
+    }
+  }
+}
+@layer base {
+  body {
+    background-color: var(--color-white);
+    color: var(--color-gray-900);
+    @media (prefers-color-scheme: dark) {
+      background-color: var(--color-gray-950);
+    }
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-gray-100);
     }
   }
 }

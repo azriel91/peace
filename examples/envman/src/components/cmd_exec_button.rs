@@ -22,6 +22,7 @@ pub fn CmdExecButton(cmd_exec_request: CmdExecRequest, label: &'static str) -> E
                 px-4 \
                 py-3 \
                 text-base \
+                text-slate-900 \
                 \
                 border-slate-400 \
                 bg-gradient-to-b \
